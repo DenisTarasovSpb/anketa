@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Короткая анкета для разбора запроса по квартире">
+<meta property="og:description" content="Ответьте на несколько вопросов за 3–4 минуты — сравним покупку сейчас и летом и подберём варианты под Ваш ритм жизни. Денис Тарасов, «Адвекс Юнит»">
+<meta property="og:image" content="https://denistarasovspb.github.io/anketa/evgeniy/og.png">
+<meta property="og:url" content="https://denistarasovspb.github.io/anketa/evgeniy/">
+<meta property="og:type" content="website">
+<title>Подбор квартиры для Евгения — короткая анкета</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Короткая анкета покупателя (шаблон, 09.12.2026). Сборка — sobrat.py: настройки объекта и агента — в анкеты/<slug>.json.
+   VOICE: на «Вы», от лица агента, коротко, без давления. Обещаем только то, что агент точно сделает (название, цены, планировки, варианты).
+   LAYOUT: один столбец; телефон — «Назад / Дальше» снизу. Цвет — синий «Адвекс Юнит» #294D9D, Manrope, как анкета Давида. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F3F5FA,#0F1422);--card:light-dark(#fff,#182036);--ink:light-dark(#16203A,#E7ECF7);--mute:light-dark(#5B6680,#9AA6C2);
+ --line:light-dark(#D8DEEC,#2A3553);--blue:light-dark(#294D9D,#86A8F2);--bink:light-dark(#fff,#0F1422);--soft:light-dark(#E6ECF8,#1F2B4A);
+ --ok:light-dark(#2E8B57,#5CC48A);--bad:light-dark(#B3261E,#F2867E)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,3vw)}
+.top{position:sticky;top:0;z-index:10;background:#1E3A7B radial-gradient(120% 160% at 85% 0%,#3A63BE,#1E3A7B);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px}
+.top b{font-size:17px;font-weight:800}
+.top span{font-size:14px;opacity:.88;white-space:nowrap}
+.prog{height:4px;background:rgba(255,255,255,.2)}
+.prog i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+main{display:grid;gap:16px;padding-block:24px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.intro h1{margin:0 0 10px;font-size:clamp(25px,4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.intro p{margin:0;max-width:62ch}
+.intro p+p{margin-top:8px}
+.intro .mute{font-size:15px}
+.intro .who{margin-top:12px;font-size:14px;color:var(--mute)}
+.vcards{display:grid;gap:10px;margin:14px 0}
+.vcard{background:var(--soft);border:1px solid var(--line);border-left:3.5px solid var(--blue);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.vcard b{font-size:15.5px;font-weight:800;line-height:1.3}
+.vcard .vm{font-size:13.5px;color:var(--mute);font-weight:600}
+.vcard p{margin:2px 0 0;font-size:14.5px;line-height:1.45;max-width:none}
+.sk{margin:0;font-size:13.5px;font-weight:700;color:var(--mute)}
+h2{margin:2px 0 4px;font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h2+.q{margin-top:12px}
+.q{display:grid;gap:10px}
+.q+.q{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.q h3{margin:0;font-size:18px;font-weight:700;line-height:1.3;text-wrap:pretty}
+.q .h{margin:-4px 0 0;font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);font-size:15px;font-weight:600;cursor:pointer;text-align:left;line-height:1.3}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bink)}
+.chip .x{font-size:19px;line-height:1;opacity:.85;margin-right:-4px;padding:0 2px}
+.chip.addc{border-style:dashed;color:var(--blue);background:transparent}
+.own{display:flex;gap:8px;flex-wrap:wrap}
+.own input{flex:1 1 220px;min-height:44px;border:1.5px solid var(--blue);border-radius:12px;padding:8px 12px;font-size:15px;background:var(--card)}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:1.5px solid var(--blue);background:var(--blue);color:var(--bink);font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14.5px}
+.bnav{display:flex;justify-content:space-between;gap:12px}
+.bnav .btn:only-child{margin-left:auto}
+.fld{display:grid;gap:6px}
+.fld+.fld{margin-top:14px}
+.fld label{font-size:16px;font-weight:700}
+.fld input{min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--card)}
+.fld input:focus{border-color:var(--blue)}
+.fld.err input{border-color:var(--bad)}
+.em{margin:0;font-size:14px;color:var(--bad);font-weight:600}
+.why{margin:0 0 14px;color:var(--mute);font-size:15px}
+.cons{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15.5px;font-weight:600;cursor:pointer}
+.cons input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.cons.err{color:var(--bad)}
+details.ctext{margin:6px 0 0 32px;font-size:14px;color:var(--mute)}
+details.ctext summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+details.ctext p{margin:6px 0 0}
+textarea{width:100%;min-height:100px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;background:var(--card);resize:vertical}
+details.sum{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+details.sum>summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:40px;display:flex;align-items:center}
+.sb{display:grid;gap:4px;margin-top:10px}
+.sbh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sbh h3{margin:0;font-size:16px;font-weight:800}
+.edit{background:none;border:0;color:var(--blue);font-weight:700;font-size:14.5px;cursor:pointer;padding:6px 0;min-height:40px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;font-size:15px;padding-block:3px}
+.row span{color:var(--mute)}
+.row b{font-weight:700}
+.row .no{color:var(--mute);font-weight:500}
+.mine{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:var(--soft);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ok{margin:0;font-size:14.5px;color:var(--ok);font-weight:700}
+.fin{margin:18px 0 0;font-size:17px;font-weight:700;line-height:1.4}
+.tgbox{margin-top:14px;padding:16px;border:1.5px solid var(--blue);border-radius:14px;background:var(--soft)}
+.tgbox ol{margin:8px 0 14px;padding-left:22px;font-size:15.5px;line-height:1.5}
+.tgbox .btn{width:100%}
+.tgbox textarea{margin-bottom:12px;min-height:160px;font-size:14px}
+.reset{background:none;border:0;color:var(--mute);font-size:14px;text-decoration:underline;cursor:pointer;padding:8px 0;margin-top:10px}
+.mute{color:var(--mute)}
+footer{padding-block:4px 30px;font-size:13.5px;color:var(--mute)}
+@media (max-width:820px){
+ main{gap:14px;padding-block:14px 100px}
+ .card{padding:16px;border-radius:14px}
+ .bnav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(20,32,70,.08)}
+ .bnav .btn{flex:1}
+ .row{grid-template-columns:1fr;gap:0;padding-block:5px}
+ .acts .btn{width:100%}
+ footer{padding-bottom:100px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Подбор квартиры</b><span id="stepno"></span></div><div class="prog"><i id="bar"></i></div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap" id="foot"></footer>
+<script>
+const CFG={"slug": "evgeniy", "key": "anketa-evgeniy-v1", "name": "Разбор запроса Евгения (от Юры)", "title": "Подбор квартиры для Евгения — короткая анкета", "og": {"title": "Короткая анкета для разбора запроса по квартире", "description": "Ответьте на несколько вопросов за 3–4 минуты — сравним покупку сейчас и летом и подберём варианты под Ваш ритм жизни. Денис Тарасов, «Адвекс Юнит»"}, "agent": {"first": "Денис", "first_dat": "Денису", "full": "Денис Тарасов", "dat": "Тарасову Денису Викторовичу", "agency": "агентство недвижимости «Адвекс Юнит»", "tg": "DenisTarasovSpb"}, "intro": {"h1": "Евгений, короткая анкета, чтобы разобрать Ваш запрос", "p": ["Юра рассказал, что Вы решаете, заходить ли в покупку квартиры сейчас или спокойно подкопить до лета. Чтобы дать честный расчёт и не гадать с вариантами, ответьте, пожалуйста, на несколько вопросов — это займёт 3–4 минуты.", "Здесь есть и нестандартные вопросы про обычный будний день, запас прочности и выбор приоритетов: именно они помогают не ошибиться с районом, домом и графиком платежей."], "note": "В конце укажите ФИО и телефон. Ответы придут напрямую мне, без рассылок и звонков от застройщиков."}, "kont_why": "Укажите ФИО и актуальный номер телефона — по ним при необходимости смогу закрепить Вас у застройщиков и прислать расчёт с планировками.", "fin": "Отправьте ответы — разберу расчёт «сейчас или летом» и вернусь с понятными вариантами под Ваш запрос.", "opts": {}, "blocks": [{"id": "life", "t": "Задача, ритм дня и район", "qs": [{"id": "goal", "t": "Для чего Вы рассматриваете покупку квартиры?", "h": "От цели зависит, смотреть ли дом для комфортной жизни или ликвидный вариант под продажу и аренду.", "o": ["Для себя — планирую переехать", "Для семьи", "Сохранить деньги и на перспективу (сдать или продать позже)", "Пока не решил — зависит от расчёта"]}, {"id": "who", "t": "Кто будет жить в квартире и кто ещё участвует в решении?", "h": "Можно несколько. Если решение принимается вместе с близкими, лучше учесть их критерии сразу.", "multi": true, "ex": ["Живу один, решаю полностью самостоятельно"], "o": ["Живу один, решаю полностью самостоятельно", "Живём вдвоём", "Семья с детьми", "Супруга или близкие тоже скажут своё слово", "Советуюсь с партнёром по бизнесу"]}, {"id": "morning", "t": "Будний день, 8 утра: куда и на чём Вы обычно едете?", "h": "Можно несколько. Показывает настоящую привязку к дорогам, дамбе и метро — это важнее названия района.", "multi": true, "o": ["На автомобиле по делам и на производство", "Нужен быстрый выезд на КАД или ЗСД", "Регулярно езжу в центр Петербурга", "Пользуюсь метро или общественным транспортом", "Вожу детей в детский сад или школу", "Работаю в основном из дома"]}, {"id": "where", "t": "Какие направления Вам действительно удобны?", "h": "Можно несколько. Юра упомянул Ломоносов, а в подборке был Лисий Нос — уточните, какой берег и какие районы Вам подходят.", "multi": true, "any": true, "o": ["Ломоносов, Петергоф, Стрельна (южный берег)", "Лисий Нос, Сестрорецк, Курортный район (северный берег)", "Приморский район", "Юг и юго-запад Петербурга", "Рассмотрю другие районы, если сойдутся бюджет и дорога"]}, {"id": "rooms", "t": "Какой формат квартиры Вам нужен?", "h": "Можно несколько, чтобы сравнить разницу по бюджету.", "multi": true, "o": ["Однокомнатная или кухня-гостиная со спальней", "Двухкомнатная (две отдельные спальни)", "Три спальни и больше", "Нужно отдельное место для работы дома"]}]}, {"id": "money", "t": "Деньги, график и запас прочности", "qs": [{"id": "down_now", "t": "Какую сумму Вы готовы направить на первый взнос сейчас?", "h": "Речь о свободной сумме — без ущерба для рабочего оборота и финансовой подушки.", "o": ["До 1 млн руб.", "1–2 млн руб.", "2–3,5 млн руб.", "Более 3,5 млн руб.", "Планирую продать имеющуюся недвижимость или автомобиль"]}, {"id": "down_summer", "t": "Если подождать полгода (до лета 2027 года), какая сумма будет свободна для покупки?", "h": "Поможет честно сравнить покупку сейчас и летом — с учётом скидок при оплате и стоимости денег.", "o": ["Примерно столько же", "Около 2–3 млн руб.", "Около 3–5 млн руб.", "Более 5 млн руб.", "Трудно прогнозировать — зависит от сезона в делах"]}, {"id": "rhythm", "t": "Какой график платежей Вам комфортнее?", "h": "У застройщиков разные схемы: ровные ежемесячные суммы или крупные взносы по графику.", "o": ["Ровная предсказуемая сумма каждый месяц", "Небольшой ежемесячный платёж и крупные взносы, когда приходят деньги с проектов", "Внести максимум сразу, чтобы не тянуть большой долг"]}, {"id": "month", "t": "Какой ежемесячный платёж останется для Вас спокойным?", "h": "Комфортный платёж важнее максимальной цены квартиры — от него зависят подходящие программы.", "o": ["До 40 тыс. руб. в месяц", "40–70 тыс. руб. в месяц", "70–120 тыс. руб. в месяц", "120–180 тыс. руб. в месяц", "Более 180 тыс. руб. в месяц"]}, {"id": "dip", "t": "Сценарий: в один из месяцев доход пришёл ниже обычного. Что будет с платежом?", "h": "Показывает запас прочности, чтобы не предлагать рискованные графики с крупным остатком.", "o": ["Есть подушка на полгода и больше — ничего не поменяется", "Платёж внесу спокойно, сокращу лишние траты", "Будет напряжённо, придётся сдвигать другие планы", "Придётся занимать или выводить деньги из бизнеса"]}, {"id": "lgota", "t": "Есть ли у Вас право на льготные программы ипотеки?", "h": "Можно несколько. Ставка по семейной или IT-ипотеке меняет весь расчёт и открывает другие варианты.", "multi": true, "ex": ["Льготных программ нет"], "o": ["Семейная ипотека (есть ребёнок до 6 лет включительно)", "IT-ипотека", "Материнский капитал или сертификат", "Не уверен — нужно проверить", "Льготных программ нет"]}]}, {"id": "prio", "t": "Приоритеты и выбор «если нельзя оба»", "qs": [{"id": "timing", "t": "Что Вам ближе по срокам сделки?", "h": "Помогает понять, искать ли вариант прямо сейчас или выстраивать план на лето.", "o": ["Решить вопрос в ближайшие 1–3 месяца, даже если пойти на компромисс по этажу или условиям", "Спокойно подкопить 6–12 месяцев и зайти со скидкой и выбором этажей и планировок", "Готов выйти на сделку сейчас, только если расчёт покажет явную выгоду"]}, {"id": "trade_place", "t": "Если нельзя совместить всё сразу, что перевесит?", "h": "В одном доме редко совпадает всё сразу — этот выбор точнее всего сужает поиск.", "o": ["Тишина, природа, вода и малоэтажный дом — даже если дорога дольше и без автомобиля тяжело", "Меньше времени в пути и готовая инфраструктура рядом — даже если район живее", "Золотая середина: спокойный двор внутри обжитого района"]}, {"id": "trade_fin", "t": "Как Вы относитесь к ремонту и сроку сдачи дома?", "h": "Ремонт квартиры без отделки обычно требует дополнительно 1,5–2,5 млн руб. и несколько месяцев времени.", "o": ["Нужен готовый или почти готовый дом с чистовой отделкой — въехать без ремонта", "Готов подождать стройку 1–2 года ради цены ниже", "Ремонт сделаю по своему вкусу, главное — удачный дом и планировка"]}, {"id": "fear", "t": "О чём больше всего не хочется пожалеть через 2–3 года после покупки?", "h": "Можно несколько. Показывает, от каких рисков нужно защитить сделку в первую очередь.", "multi": true, "o": ["Платежи или остаток долга оказались тяжелее, чем казалось", "Переплатил на старте и потерял в цене", "Неудобно выезжать каждый день, далеко от нужных мест", "Квартиру трудно продать, если поменяются планы", "Дом сдали с задержкой или хуже ожиданий"]}, {"id": "veto", "t": "Что в квартире или доме Вы точно не примете?", "h": "Можно несколько. Одно неучтённое «нет» часто делает бессмысленными десятки вариантов.", "multi": true, "any": true, "o": ["Первый этаж", "Отсутствие балкона или лоджии", "Высотный дом на 20 и более этажей", "Тяжёлый выезд и пробки", "Ожидание ключей дольше 2028 года", "Отсутствие парковки у дома"]}]}]};
+const AG=CFG.agent,NV="не важно",KEY=CFG.key;
+const opt=(id,def)=>(CFG.opts&&CFG.opts[id])||def;
+const Q=(id,t,o,x)=>Object.assign({id,t,h:"",o,multi:false,any:false,ex:[],cond:null},x||{});
+/* Набор вопросов — общий для всех объектов. Под объект меняются только варианты в CFG.opts (бюджет, взнос, платёж, сроки, где).
+   10.12: добавлены вопросы о скрытой потребности из концепции «Анкета истинной потребности»: выбор из двух (старт дешевле или ключи раньше),
+   платёж в месяц и график (деньги в месяц), кто ещё решает. Первый вариант «keys» — «как можно скорее»: при нём выбор из двух не задаём. */
+const KEYS=opt("keys",["как можно скорее: дом сдан или сдаётся в 2027 году","в 2028 году","могу подождать до 2030 года"]);
+const BL=(CFG.blocks&&CFG.blocks.length)?CFG.blocks.map(b=>({id:b.id,t:b.t,qs:b.qs.map(q=>Q(q.id,q.t,q.o||[],q))})):[
+ {id:"kv",t:"Квартира",qs:[
+  Q("goal","Для чего покупаете квартиру?",["для жизни","для вложения","и то, и другое"]),
+  Q("aim","Что важнее во вложении?",["сдавать и получать доход","продать дороже позже","и то, и другое"],{cond:{q:"goal",op:"≠",v:["для жизни"]}}),
+  Q("rooms","Какая квартира нужна?",["студия","одна спальня","две спальни","три спальни и больше"],{h:"можно несколько; «одна спальня» — это и однокомнатная квартира, и кухня-гостиная со спальней",multi:true}),
+  Q("where","Где ищете квартиру?",opt("where",["в Петербурге","в Ленобласти рядом с Петербургом"]),{h:"можно несколько; район или метро можно вписать через «＋ свой ответ»",multi:true,any:true})]},
+ {id:"dn",t:"Бюджет и оплата",qs:[
+  Q("bud","На какую сумму рассчитываете?",opt("bud",["до 5 млн ₽","до 7 млн ₽","до 10 млн ₽","до 15 млн ₽","больше 15 млн ₽"])),
+  Q("pay","Как планируете платить?",["сразу всей суммой","ипотека","рассрочка от застройщика","материнский капитал или сертификат","продам свою недвижимость","пока не знаю"],{h:"можно несколько",multi:true,ex:["пока не знаю"]}),
+  Q("down","Сколько готовы внести сразу?",opt("down",["до 500 тыс. ₽","до 1 млн ₽","до 2 млн ₽","больше 2 млн ₽"]),{h:"первый взнос, если платите не всей суммой сразу",cond:{q:"pay",op:"=",v:["ипотека","рассрочка от застройщика","материнский капитал или сертификат","продам свою недвижимость"]}}),
+  Q("month","Сколько в месяц Вам спокойно платить?",opt("month",["до 30 тыс. ₽","до 50 тыс. ₽","до 80 тыс. ₽","до 120 тыс. ₽","больше 120 тыс. ₽"]),{h:"после первого взноса — чтобы платёж не давил",cond:{q:"pay",op:"=",v:["ипотека","рассрочка от застройщика"]}}),
+  Q("rhythm","Как Вам удобнее платить по рассрочке?",["равными суммами каждый месяц","крупными суммами, когда приходят деньги"],{h:"у застройщиков разные графики: ежемесячные платежи или несколько крупных взносов",cond:{q:"pay",op:"=",v:["рассрочка от застройщика"]}})]},
+ {id:"sr",t:"Сроки и решение",qs:[
+  Q("keys","Когда нужны ключи?",KEYS,{any:true}),
+  Q("start","Что Вам ближе?",["купить дешевле на старте продаж и подождать стройку","заплатить больше, но получить ключи раньше"],{h:"так поймём, что показывать: дома на старте стройки или почти готовые",cond:{q:"keys",op:"≠",v:[KEYS[0]]}}),
+  Q("deal","Когда готовы выйти на сделку?",["в ближайший месяц","в течение 3 месяцев","пока присматриваюсь"]),
+  Q("who","Кто ещё участвует в решении?",["только я","супруга или супруг","родители или дети","партнёр по бизнесу"],{h:"можно несколько; так поймём, кого позвать на показ и кому отправить подборку",multi:true,ex:["только я"]})]}
+];
+const solo=(q,v)=>v===NV||q.ex.includes(v);
+const blank=()=>({A:{},C:{},fio:"",tel:"",ok:false,note:"",sent:false});
+let st=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")st=Object.assign(st,s)}catch(e){}
+let ADD=null,COPIED=false,TRIED=false;
+const E=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const allQ=()=>BL.flatMap(b=>b.qs);
+const findQ=id=>allQ().find(q=>q.id===id);
+/* ответы на варианты, которых больше нет, не тянем в итог */
+allQ().forEach(q=>{let a=st.A[q.id];if(a==null)return;
+ if(q.multi&&!Array.isArray(a))a=st.A[q.id]=a?[a]:[];else if(!q.multi&&Array.isArray(a))a=st.A[q.id]=a[0]||"";
+ const ok=v=>(v===NV&&q.any)||q.o.includes(v)||(st.C[q.id]||[]).includes(v);
+ if(Array.isArray(a))st.A[q.id]=a.filter(ok);else if(a&&!ok(a))st.A[q.id]=""});
+const has=a=>Array.isArray(a)?a.length>0:(a!=null&&a!=="");
+/* условие показа: «=» — ответ совпал хоть с одним из v, «≠» — ни с одним */
+function visible(q){if(!q.cond)return true;const a=st.A[q.cond.q];if(!has(a))return false;
+ const arr=Array.isArray(a)?a:[a];const hit=arr.some(x=>q.cond.v.includes(x));return q.cond.op==="="?hit:!hit}
+const qsOf=b=>b.qs.filter(visible);
+const STEPS=BL.map(b=>({k:"b",b,t:b.t})).concat([{k:"kont",t:"Контакты и отправка"}]);
+const digits=s=>String(s||"").replace(/\D/g,"");
+function telNorm(s){let d=digits(s);if(d.length===11&&(d[0]==="8"||d[0]==="7"))d="7"+d.slice(1);else if(d.length===10&&d[0]==="9")d="7"+d;
+ if(d.length===11&&d[0]==="7")return `+7 ${d.slice(1,4)} ${d.slice(4,7)}-${d.slice(7,9)}-${d.slice(9)}`;return String(s||"").trim()}
+const fioOk=()=>st.fio.trim().split(/\s+/).filter(w=>w.length>1).length>=2;
+const telOk=()=>{const d=digits(st.tel);return d.length>=10&&d.length<=15};
+const cur=()=>{const m=location.hash.match(/^#shag\/(\d+)$/);const i=m?+m[1]:0;return Math.max(0,Math.min(i,STEPS.length-1))};
+function go(i){ADD=null;const h="#shag/"+i;if(location.hash===h)render();else location.hash=h;window.scrollTo(0,0)}
+function chipsHtml(q){const a=st.A[q.id],mine=st.C[q.id]||[];
+ const opts=q.o.concat(mine.filter(x=>!q.o.includes(x)),q.any?[NV]:[]);
+ const sel=o=>q.multi?(a||[]).includes(o):a===o;
+ let h=`<div class="chips" role="group" aria-label="${E(q.t)}">`+opts.map(o=>{const s=sel(o),m=mine.includes(o);
+  return `<button type="button" class="chip" data-q="${q.id}" data-v="${E(o)}" aria-pressed="${s}">${E(o)}${m?`<span class="x" data-del="${q.id}" data-v="${E(o)}" role="button" aria-label="Убрать свой ответ">×</span>`:""}</button>`}).join("");
+ if(ADD!==q.id)h+=`<button type="button" class="chip addc" data-add="${q.id}">＋ свой ответ</button>`;
+ h+=`</div>`;
+ if(ADD===q.id)h+=`<div class="own"><input id="owninp" maxlength="120" placeholder="Напишите свой ответ" aria-label="Свой ответ на вопрос «${E(q.t)}»"><button type="button" class="btn sm" data-ok="${q.id}">Добавить</button><button type="button" class="btn sm ghost" data-cancel="1">Отмена</button></div>`;
+ return h}
+const qHtml=q=>`<div class="q" id="q-${q.id}"><h3>${E(q.t)}</h3>${q.h?`<p class="h">${E(q.h)}</p>`:""}${chipsHtml(q)}</div>`;
+function ansText(q){const a=st.A[q.id];if(!has(a))return"";const mine=st.C[q.id]||[];
+ return(Array.isArray(a)?a:[a]).map(o=>mine.includes(o)&&!q.o.includes(o)?o+" (свой ответ)":o).join(", ")}
+function ansHtml(q){const a=st.A[q.id];if(!has(a))return `<b class="no">нет ответа</b>`;const mine=st.C[q.id]||[];
+ return `<b>${(Array.isArray(a)?a:[a]).map(o=>E(o)+(mine.includes(o)&&!q.o.includes(o)?`<span class="mine">свой</span>`:"")).join(", ")}</b>`}
+const missN=()=>BL.flatMap(b=>qsOf(b).filter(q=>!has(st.A[q.id]))).length;
+function msg(){const L=[`${AG.first}, здравствуйте! Мои ответы по анкете «${CFG.name}»:`,"",
+  "ФИО: "+st.fio.trim().replace(/\s+/g," "),"Телефон: "+telNorm(st.tel),"Согласие на обработку ФИО и телефона: даю"];
+ BL.forEach(b=>{const ok=qsOf(b).filter(q=>has(st.A[q.id]));if(!ok.length)return;L.push("",b.t.toUpperCase());
+  ok.forEach(q=>L.push("• "+q.t.replace(/\?$/,"")+": "+ansText(q)))});
+ const m=missN();if(m)L.push("","Без ответа: "+m);
+ if(st.note.trim())L.push("","Ещё важно: "+st.note.trim());
+ return L.join("\n")}
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c;
+function render(){const i=cur(),s=STEPS[i],main=document.getElementById("main");
+ document.getElementById("stepno").textContent=`Шаг ${i+1} из ${STEPS.length}`;
+ document.getElementById("bar").style.width=Math.round(i/(STEPS.length-1)*100)+"%";
+ let h="";
+ if(s.k==="b"){
+  if(i===0){const vc=CFG.intro.cards&&CFG.intro.cards.length?`<div class="vcards">`+CFG.intro.cards.map(c=>`<div class="vcard"><b>${E(c.title)}</b>${c.meta?`<span class="vm">${E(c.meta)}</span>`:""}<p>${E(c.text)}</p></div>`).join("")+`</div>`:"";
+   const aft=CFG.intro.after?`<p>${E(CFG.intro.after)}</p>`:"";
+   const note=CFG.intro.note!=null?CFG.intro.note:"В конце — ФИО и телефон: по ним застройщик запишет, что Вы пришли через меня. Для Вас это бесплатно и ни к чему не обязывает: цена та же, что у застройщика.";
+   h+=`<section class="card intro"><h1>${E(CFG.intro.h1)}</h1>${CFG.intro.p.map(p=>`<p>${E(p)}</p>`).join("")}${vc}${aft}${note?`<p class="mute">${E(note)}</p>`:""}<p class="who">${E(AG.full)}, ${E(AG.agency)}</p></section>`}
+  h+=`<section class="card"><h2>${E(s.t)}</h2>`+qsOf(s.b).map(qHtml).join("")+`</section>`;
+  h+=`<div class="bnav">${i>0?`<button type="button" class="btn ghost" data-go="${i-1}">Назад</button>`:""}<button type="button" class="btn" data-go="${i+1}">Дальше</button></div>`}
+ else{
+  const m=missN(),fe=TRIED&&!fioOk(),te=TRIED&&!telOk(),ce=TRIED&&!st.ok;
+  const why=CFG.kont_why!=null?CFG.kont_why:"По ним застройщик запишет, что Вы пришли через меня. Для Вас это бесплатно и ни к чему не обязывает: цена та же, что у застройщика.";
+  h+=`<section class="card"><h2>Последний шаг: ФИО и телефон</h2>${why?`<p class="why">${E(why)}</p>`:""}
+   <div class="fld${fe?" err":""}"><label for="fio">Фамилия, имя и отчество</label><input id="fio" autocomplete="name" maxlength="120" placeholder="Иванов Иван Иванович" value="${E(st.fio)}">${fe?`<p class="em">${st.fio.trim()?"Напишите фамилию и имя полностью":"Напишите фамилию, имя и отчество"}</p>`:""}</div>
+   <div class="fld${te?" err":""}"><label for="tel">Телефон</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+7 900 000-00-00" value="${E(st.tel)}">${te?`<p class="em">${st.tel.trim()?"Проверьте номер: нужно 10 цифр после +7":"Напишите номер телефона"}</p>`:""}</div>
+   <label class="cons${ce?" err":""}"><input type="checkbox" id="ok" ${st.ok?"checked":""}><span>Даю согласие на обработку ФИО и телефона</span></label>
+   <details class="ctext"><summary>Текст согласия</summary><p>Даю согласие ${E(AG.dat)} (${E(AG.agency)}) на обработку моих фамилии, имени, отчества и номера телефона: хранение, использование и передачу застройщику жилого комплекса, о котором я спрашиваю, и застройщикам других подходящих мне комплексов. Цель — подобрать мне квартиры, связаться со мной по телефону или в мессенджере и закрепить меня у застройщика как клиента агента. Согласие действует, пока я его не отзову; отозвать можно сообщением ${E(AG.first_dat)} в Telegram.</p></details>
+   ${ce?`<p class="em" style="margin:6px 0 0 32px">Без согласия я не смогу передать данные застройщику</p>`:""}
+   <div class="q" style="margin-top:20px"><h3>Что ещё важно? Напишите своими словами</h3><p class="h">Необязательно. Например, район, этаж, вид из окна или что не подходит в нынешней квартире</p><textarea id="note" placeholder="Необязательно">${E(st.note)}</textarea></div>
+   <details class="sum"${m?" open":""}><summary>Проверить ответы${m?` — ${m} ${plural(m,"вопрос","вопроса","вопросов")} без ответа, можно отправить и так`:""}</summary>`+
+   BL.map((b,j)=>`<div class="sb"><div class="sbh"><h3>${E(b.t)}</h3><button type="button" class="edit" data-go="${j}">Изменить</button></div>`+
+    qsOf(b).map(q=>`<div class="row"><span>${E(q.t)}</span>${ansHtml(q)}</div>`).join("")+`</div>`).join("")+`</details>
+   <p class="fin">${E(CFG.fin)}</p>
+   <div class="acts" style="margin-top:14px"><button type="button" class="btn" id="send">Отправить ${E(AG.first_dat)} в Telegram</button><button type="button" class="btn ghost" id="copy">Скопировать ответы</button></div>
+   <div class="tgbox" id="tgbox" hidden><p class="ok" id="tgok">Ответы скопированы</p>
+    <textarea id="tgtext" readonly hidden></textarea>
+    <ol><li>Нажмите «Открыть Telegram» — откроется чат со мной.</li><li id="tgstep">Нажмите и удерживайте поле сообщения, затем выберите «Вставить».</li><li>Отправьте сообщение.</li></ol>
+    <a class="btn" id="tgopen" href="https://t.me/${E(AG.tg)}" target="_blank" rel="noopener">Открыть Telegram</a></div>
+   <p class="ok" id="okmsg" ${st.sent||COPIED?"":"hidden"}>${COPIED?"Ответы скопированы — вставьте их в чат со мной в Telegram.":"Спасибо! Если сообщение не ушло, нажмите «Отправить» ещё раз."}</p>
+   <button type="button" class="reset" id="reset">Стереть ответы и начать заново</button></section>`;
+  h+=`<div class="bnav"><button type="button" class="btn ghost" data-go="${i-1}">Назад</button></div>`}
+ main.innerHTML=h;
+ if(s.k==="kont")wireKont();
+ const inp=document.getElementById("owninp");
+ if(inp){inp.focus();inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addOwn(ADD,inp.value)}else if(e.key==="Escape"){ADD=null;render()}})}}
+/* Ответы не кладём в ссылку t.me/…?text=: Telegram отвечает «400 Bad Request», если в тексте больше ~700 русских букв (ссылка длиннее ~4 тысяч знаков).
+   Копируем текст и открываем чат — человек вставляет и отправляет. Запись в буфер ждём не больше 1,2 с, потом запасной способ. */
+const copyText=async t=>{try{await Promise.race([navigator.clipboard.writeText(t),new Promise((_,r)=>setTimeout(r,1200))]);return true}catch(e){
+  const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;opacity:0";
+  document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}};
+function wireKont(){
+ const on=(id,ev,f)=>document.getElementById(id).addEventListener(ev,f);
+ on("fio","input",e=>{st.fio=e.target.value;keep()});
+ on("tel","input",e=>{st.tel=e.target.value;keep()});
+ on("tel","blur",e=>{if(telOk()){st.tel=telNorm(st.tel);e.target.value=st.tel;keep()}});
+ on("ok","change",e=>{st.ok=e.target.checked;keep();if(TRIED)render()});
+ on("note","input",e=>{st.note=e.target.value;keep()});
+ const valid=()=>{TRIED=true;if(fioOk()&&telOk()&&st.ok)return true;render();
+  const f=document.querySelector(".fld.err input,.cons.err input");if(f){f.scrollIntoView({block:"center"});f.focus()}return false};
+ on("send","click",async()=>{if(!valid())return;st.tel=telNorm(st.tel);keep();const t=msg(),box=document.getElementById("tgbox"),ta=document.getElementById("tgtext");
+  document.getElementById("okmsg").hidden=true;box.hidden=false;document.getElementById("tgok").textContent="Копирую ответы…";
+  const ok=await copyText(t);
+  document.getElementById("tgok").textContent=ok?"Ответы скопированы":"Скопируйте ответы: нажмите на текст и удерживайте, затем «Выделить всё» и «Копировать»";
+  document.getElementById("tgstep").textContent=ok?"Нажмите и удерживайте поле сообщения, затем выберите «Вставить».":"Нажмите и удерживайте поле сообщения, выберите «Вставить» и проверьте, что ответы вставились.";
+  ta.hidden=ok;ta.value=ok?"":t;document.getElementById("tgok").style.color=ok?"":"var(--blue)";box.scrollIntoView({block:"center"})});
+ on("tgopen","click",()=>{st.sent=true;keep();setTimeout(()=>{COPIED=false;render()},1500)});
+ on("copy","click",async()=>{if(!valid())return;st.tel=telNorm(st.tel);keep();const ok=await copyText(msg());
+  COPIED=ok;document.getElementById("tgbox").hidden=true;const m=document.getElementById("okmsg");m.hidden=false;
+  m.textContent=ok?"Ответы скопированы — вставьте их в чат со мной в Telegram.":"Не получилось скопировать — нажмите «Отправить в Telegram»."});
+ on("reset","click",()=>{if(!confirm("Стереть все ответы и начать заново?"))return;st=blank();TRIED=false;COPIED=false;keep();go(0)})}
+function pick(q,v){const a=st.A[q.id];
+ if(q.multi){let s=(a||[]).slice();
+  if(solo(q,v))s=s.includes(v)?[]:[v];
+  else{s=s.filter(x=>!solo(q,x));s=s.includes(v)?s.filter(x=>x!==v):s.concat(v)}
+  st.A[q.id]=s}
+ else st.A[q.id]=a===v?"":v}
+function addOwn(id,val){const q=findQ(id),v=(val||"").trim().replace(/\s+/g," ");if(!q)return;
+ if(v){if(!q.o.includes(v)&&v!==NV)st.C[id]=(st.C[id]||[]).filter(x=>x!==v).concat(v);
+  const a=st.A[id];
+  if(q.multi){const s=(a||[]).filter(x=>!solo(q,x));if(!s.includes(v))s.push(v);st.A[id]=s}else st.A[id]=v;
+  keep()}
+ ADD=null;render();const el=document.getElementById("q-"+id);if(el)el.scrollIntoView({block:"nearest"})}
+document.addEventListener("click",e=>{
+ const del=e.target.closest("[data-del]");
+ if(del){e.preventDefault();e.stopPropagation();const id=del.dataset.del,v=del.dataset.v;st.C[id]=(st.C[id]||[]).filter(x=>x!==v);
+  const a=st.A[id];if(Array.isArray(a))st.A[id]=a.filter(x=>x!==v);else if(a===v)st.A[id]="";keep();render();return}
+ const t=e.target.closest("[data-go],[data-q],[data-add],[data-ok],[data-cancel]");if(!t)return;
+ if(t.dataset.go!=null){go(+t.dataset.go);return}
+ if(t.dataset.add){ADD=t.dataset.add;render();return}
+ if(t.dataset.ok){const i=document.getElementById("owninp");addOwn(t.dataset.ok,i?i.value:"");return}
+ if(t.dataset.cancel){ADD=null;render();return}
+ if(t.dataset.q){const q=findQ(t.dataset.q);if(!q)return;pick(q,t.dataset.v);keep();
+  const y=t.getBoundingClientRect().top;render();const n=document.querySelector(`[data-q="${CSS.escape(q.id)}"][data-v="${CSS.escape(t.dataset.v)}"]`);
+  if(n){const d=n.getBoundingClientRect().top-y;if(Math.abs(d)>2)window.scrollBy(0,d)}}});
+document.getElementById("foot").textContent="Ответы хранятся только в Вашем браузере, пока Вы сами их не отправите.";
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
