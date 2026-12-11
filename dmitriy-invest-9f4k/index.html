@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="Дмитрий · Полный инвест-разбор 5 жилых комплексов (открытая версия)">
+<meta property="og:title" content="Дмитрий · Полный инвест-разбор 5 жилых комплексов">
 <meta property="og:description" content="Названия комплексов, фасады, планировки, градпланы и расчёт условий оплаты на 11 декабря 2026. Денис Тарасов, «Адвекс Юнит»">
 <meta property="og:image" content="https://denistarasovspb.github.io/anketa/dmitriy-invest-9f4k/og.png">
 <meta property="og:url" content="https://denistarasovspb.github.io/anketa/dmitriy-invest-9f4k/">
@@ -1530,27 +1530,30 @@ function renderSim() {
     metro30: {
       name: "Дом в 7 мин от м. «Московские ворота» (первый взнос 30%)",
       down: 3586320,
+      monthlyNum: 0,
+      tranches: [{m: 6, sum: 2390880}, {m: 12, sum: 2390880}],
       monthly: "0 руб. в месяц",
       months: 20,
-      extraPayments: 4781760,
       finalPay: "3,59 млн руб. в августе 2028 (плюс два взноса в 2027 г.)",
       rent: "38–55 тыс. руб./мес (чистовая отделка включена)"
     },
     metro50: {
       name: "Дом в 7 мин от м. «Московские ворота» (половина сразу)",
       down: 5977200,
+      monthlyNum: 0,
+      tranches: [],
       monthly: "0 руб. в месяц",
       months: 22,
-      extraPayments: 0,
       finalPay: "5,98 млн руб. в октябре 2028 года",
       rent: "38–55 тыс. руб./мес (чистовая отделка включена)"
     },
     metro15: {
       name: "Дом в 5–8 мин от м. «Бухарестская» (первый взнос 15%)",
       down: 1660974,
+      monthlyNum: 25000,
+      tranches: [],
       monthly: "25 000 руб. в месяц",
       months: 17,
-      extraPayments: 425000,
       finalPay: "8,99 млн руб. в мае 2028 года (ввод во 2-м кв. 2028)",
       rent: "35–43 тыс. руб./мес (чистовая отделка включена)"
     }
@@ -1559,10 +1562,16 @@ function renderSim() {
   const instReserve = Math.max(0, cap - p.down);
   const instNeedAdd = Math.max(0, p.down - cap);
 
-  // Расчётная отдача среднего свободного остатка за период стройки
-  const avgWorking = Math.max(0, instReserve - (p.extraPayments * 0.45));
-  const estEffect = Math.round(avgWorking * (simRate / 100) * (p.months / 12));
-  const fullEffect = Math.round(fullReserve * (simRate / 100) * (20 / 12));
+  // Помесячный расчёт работы свободного остатка с учётом графика платежей
+  let bal = instReserve;
+  let estEffect = 0;
+  for (let m = 1; m <= p.months; m++) {
+    estEffect += Math.max(0, bal) * (simRate / 100 / 12);
+    bal -= p.monthlyNum;
+    p.tranches.forEach(tr => { if (tr.m === m) bal -= tr.sum; });
+  }
+  estEffect = Math.round(estEffect);
+  const fullEffect = Math.round(fullReserve * (simRate / 100) * (p.months / 12));
 
   document.getElementById("simCompare").innerHTML = `
     <div class="sim-col">
