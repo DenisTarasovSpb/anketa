@@ -142,12 +142,14 @@
     font-size: 13.5px;
     font-weight: 600;
     color: var(--ink-2);
-    padding: 7px 12px;
+    padding: 7px 13px;
     border-radius: 999px;
     white-space: nowrap;
-    transition: background 0.35s var(--ease), color 0.35s var(--ease);
+    border: 1px solid transparent;
+    transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
   }
-  .nav-links a:hover { background: var(--soft); color: var(--ink); }
+  .nav-links a:hover { background: var(--accent-soft); color: var(--accent); border-color: rgba(29, 78, 216, 0.16); }
+  .nav-links a.is-cur { background: var(--accent-soft); color: var(--accent); border-color: rgba(29, 78, 216, 0.28); font-weight: 700; }
   .nav-cta {
     text-decoration: none;
     display: inline-flex;
@@ -459,27 +461,47 @@
     justify-content: space-between;
     gap: 18px;
   }
+  /* Подсказка над интерактивными переключателями */
+  .ctrl-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.2px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .ctrl-hint svg { flex: none; color: var(--accent); }
+
   .obj-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 9px;
   }
   .obj-pill {
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--soft);
+    padding: 9px 15px;
+    border-radius: 12px;
+    border: 1.5px solid #B8CEF8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 100%);
+    color: var(--ink);
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s var(--ease);
+    box-shadow: 0 3px 0 #D6E4FD, 0 5px 12px -6px rgba(29, 78, 216, 0.22);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
   }
-  .obj-pill:hover { border-color: var(--accent); }
-  .obj-pill[aria-selected="true"] {
-    background: var(--accent);
+  .obj-pill:hover {
     border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #BFDBFE, 0 8px 16px -6px rgba(29, 78, 216, 0.28);
+  }
+  .obj-pill:active { transform: translateY(1px); box-shadow: 0 1px 0 #BFDBFE; }
+  .obj-pill[aria-selected="true"] {
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    border-color: #1D4ED8;
     color: #FFFFFF;
-    box-shadow: 0 8px 20px -8px rgba(29, 78, 216, 0.5);
+    box-shadow: 0 3px 0 #1E3A8A, 0 10px 20px -8px rgba(29, 78, 216, 0.52), inset 0 1px 0 rgba(255,255,255,0.28);
   }
   .bars-list {
     display: grid;
@@ -543,29 +565,54 @@
     vertical-align: top;
   }
   .matrix-table tr:last-child td { border-bottom: none; }
+  .matrix-table tbody tr {
+    transition: background 0.2s var(--ease);
+  }
+  .matrix-table tbody tr:hover { background: #F1F6FF; }
   .matrix-table tr.is-active { background: var(--accent-soft); }
+  .matrix-table tr.is-active td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+  .matrix-hint {
+    padding: 10px 16px 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    background: #FAFBFD;
+  }
 
   /* ЭТАЖ 3: КАРТОЧКИ 5 ОБЪЕКТОВ */
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 24px;
   }
   .flt-btn {
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: #FFFFFF;
+    padding: 11px 18px;
+    border-radius: 14px;
+    border: 1.5px solid #B8CEF8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 100%);
+    color: var(--ink);
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s var(--ease);
+    box-shadow: 0 3px 0 #D6E4FD, 0 5px 12px -6px rgba(15, 23, 42, 0.16);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
   }
+  .flt-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #BFDBFE, 0 8px 16px -6px rgba(29, 78, 216, 0.25);
+  }
+  .flt-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #BFDBFE; }
   .flt-btn[aria-pressed="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
+    background: linear-gradient(180deg, #1E293B 0%, #0D1526 100%);
+    border-color: #0D1526;
     color: #FFFFFF;
+    box-shadow: 0 3px 0 #020617, 0 10px 20px -8px rgba(13, 21, 38, 0.45), inset 0 1px 0 rgba(255,255,255,0.2);
   }
 
   .cards-stack {
@@ -583,33 +630,90 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    position: sticky;
+    top: 80px;
+  }
+  .lot-switcher {
+    background: #F4F7FD;
+    border: 1px solid #D9E5FB;
+    border-radius: 16px;
+    padding: 12px;
   }
   .lot-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
   }
   .lot-tab {
-    padding: 7px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--soft);
-    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid #B8CEF8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+    color: var(--ink);
+    font-size: 12.8px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.25s var(--ease);
+    box-shadow: 0 3px 0 #D6E4FD, 0 4px 10px -4px rgba(29, 78, 216, 0.16);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .lot-tab:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #BFDBFE, 0 8px 14px -6px rgba(29, 78, 216, 0.26);
+  }
+  .lot-tab:active { transform: translateY(1px); box-shadow: 0 1px 0 #BFDBFE; }
+  .lot-tab .lt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  .lot-tab .lt-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid #93B4F5;
+    background: #FFFFFF;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: transparent;
+  }
+  .lot-tab .lt-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
   }
   .lot-tab[aria-selected="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    border-color: #1D4ED8;
     color: #FFFFFF;
+    box-shadow: 0 3px 0 #1E3A8A, 0 10px 18px -8px rgba(29, 78, 216, 0.55), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .lot-tab[aria-selected="true"] .lt-dot {
+    border-color: rgba(255,255,255,0.85);
+    background: #FFFFFF;
+    color: #1D4ED8;
+  }
+  .lot-tab[aria-selected="true"] .lt-price {
+    color: #DBEAFE;
   }
   .plan-stage {
     background: #FAFBFD;
-    border: 1px solid var(--line);
+    border: 1.5px solid #D8E2F0;
     border-radius: 18px;
-    padding: 16px;
-    min-height: 290px;
+    padding: 16px 16px 46px;
+    min-height: 310px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -617,10 +721,15 @@
     position: relative;
     cursor: zoom-in;
     overflow: hidden;
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+  .plan-stage:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px -14px rgba(29, 78, 216, 0.35);
   }
   .plan-stage img {
     max-width: 100%;
-    max-height: 280px;
+    max-height: 290px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -629,7 +738,7 @@
   .plan-stage.is-render { padding: 0; background: #0F172A; }
   .plan-stage.is-render img {
     width: 100%;
-    height: 290px;
+    height: 310px;
     max-height: none;
     object-fit: cover;
   }
@@ -637,13 +746,23 @@
   .zoom-hint {
     position: absolute;
     right: 12px; bottom: 12px;
-    background: rgba(13, 21, 38, 0.76);
-    color: #FFF;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(180deg, #1E293B 0%, #0D1526 100%);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 13px;
     border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 4px 12px rgba(13, 21, 38, 0.28);
     pointer-events: none;
+    transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .plan-stage:hover .zoom-hint {
+    background: var(--accent);
+    transform: translateY(-1px);
   }
   .media-cap {
     font-size: 12.5px;
@@ -732,43 +851,98 @@
   }
   .inst-box b { color: var(--ink); display: block; margin-bottom: 3px; }
 
-  /* Аккордеоны (details) */
-  .acc-group {
+  /* Объёмный переключатель разделов карточки (Градплан открыт сразу!) */
+  .info-tabs-wrap {
+    background: #F4F7FD;
+    border: 1px solid #D9E5FB;
+    border-radius: 16px;
+    padding: 12px;
     display: grid;
+    gap: 12px;
+  }
+  .info-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
-  details.acc {
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #FFFFFF;
-    padding: 0 15px;
-  }
-  details.acc summary {
-    cursor: pointer;
-    padding: 12px 0;
-    font-weight: 700;
-    font-size: 14px;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
+  .info-tab-btn {
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 10px;
+    border-radius: 12px;
+    border: 1.5px solid #B8CEF8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+    color: var(--ink);
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.2;
+    box-shadow: 0 3px 0 #D6E4FD, 0 4px 10px -4px rgba(29, 78, 216, 0.16);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
   }
-  details.acc summary::-webkit-details-marker { display: none; }
-  details.acc summary::after {
-    content: "+";
+  .info-tab-btn:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #BFDBFE, 0 8px 14px -6px rgba(29, 78, 216, 0.24);
+  }
+  .info-tab-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #BFDBFE; }
+  .info-tab-btn .it-cnt {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 17px;
-    color: var(--accent);
-    transition: transform 0.3s var(--ease);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #E2ECFE;
+    color: var(--accent-dark);
   }
-  details.acc[open] summary::after { transform: rotate(45deg); }
-  details.acc ul {
-    margin: 0 0 14px;
+  .info-tab-btn.is-promo {
+    border-color: #86DFC7;
+    background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%);
+    box-shadow: 0 3px 0 #B5F0DF, 0 4px 10px -4px rgba(15, 118, 110, 0.16);
+  }
+  .info-tab-btn.is-promo .it-cnt { background: #CCFBF1; color: var(--good); }
+  .info-tab-btn[aria-selected="true"] {
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    border-color: #1D4ED8;
+    color: #FFFFFF;
+    box-shadow: 0 3px 0 #1E3A8A, 0 10px 18px -8px rgba(29, 78, 216, 0.52), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .info-tab-btn.is-promo[aria-selected="true"] {
+    background: linear-gradient(180deg, #0D9488 0%, #0F766E 100%);
+    border-color: #0F766E;
+    color: #FFFFFF;
+    box-shadow: 0 3px 0 #115E59, 0 10px 18px -8px rgba(15, 118, 110, 0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .info-tab-btn[aria-selected="true"] .it-cnt {
+    background: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+  }
+  .info-panel {
+    background: #FFFFFF;
+    border: 1px solid #D8E2F0;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .info-panel.tone-promo { border-left-color: var(--good); }
+  .info-panel.tone-pros { border-left-color: #334155; }
+  .info-panel-head {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .info-panel ul {
+    margin: 0;
     padding-left: 18px;
-    font-size: 13.8px;
+    font-size: 13.6px;
     color: var(--ink-2);
     display: grid;
-    gap: 6px;
+    gap: 7px;
+    line-height: 1.48;
   }
 
   .card-foot {
@@ -777,31 +951,40 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding-top: 4px;
+    padding-top: 6px;
   }
   .pick-btn {
     padding: 11px 20px;
-    border-radius: 999px;
-    border: 1.5px solid var(--accent);
-    background: #FFFFFF;
-    color: var(--accent);
+    border-radius: 14px;
+    border: 1.5px solid #2563EB;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+    color: var(--accent-dark);
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: all 0.3s var(--ease);
+    box-shadow: 0 3px 0 #BFDBFE, 0 6px 14px -6px rgba(29, 78, 216, 0.25);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
   }
+  .pick-btn:hover {
+    transform: translateY(-1px);
+    background: #EFF6FF;
+    box-shadow: 0 4px 0 #93C5FD, 0 8px 16px -6px rgba(29, 78, 216, 0.35);
+  }
+  .pick-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #93C5FD; }
   .pick-btn[aria-pressed="true"] {
-    background: var(--good);
-    border-color: var(--good);
+    background: linear-gradient(180deg, #0D9488 0%, #0F766E 100%);
+    border-color: #0F766E;
     color: #FFFFFF;
+    box-shadow: 0 3px 0 #115E59, 0 8px 18px -6px rgba(15, 118, 110, 0.45), inset 0 1px 0 rgba(255,255,255,0.25);
   }
 
-  /* СИМУЛЯТОР КАПИТАЛА */
+  /* КАЛЬКУЛЯТОР БЮДЖЕТА */
   .sim-grid {
-    padding: 28px;
+    padding: 26px;
     display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 28px;
+    grid-template-columns: 0.94fr 1.06fr;
+    gap: 26px;
+    align-items: start;
   }
   .sim-controls {
     display: grid;
@@ -809,96 +992,291 @@
     align-content: start;
   }
   .ctrl-block {
+    background: #F6F8FD;
+    border: 1px solid #DDE7FA;
+    border-radius: 18px;
+    padding: 15px 16px;
     display: grid;
-    gap: 8px;
+    gap: 10px;
   }
   .ctrl-lbl {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    font-weight: 700;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
     font-size: 14.5px;
+    color: var(--ink);
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-right: 8px;
+    flex: none;
+  }
+  .cap-badge {
+    background: #FFFFFF;
+    border: 1.5px solid #93C5FD;
+    color: var(--accent-dark);
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 2px 0 #DBEAFE;
+    white-space: nowrap;
   }
   input[type="range"] {
     width: 100%;
     accent-color: var(--accent);
-    height: 6px;
+    height: 8px;
     cursor: pointer;
+  }
+  .cap-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .cap-preset {
+    padding: 8px 6px;
+    border-radius: 10px;
+    border: 1.5px solid #B8CEF8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 100%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 3px 0 #D6E4FD;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
+  }
+  .cap-preset:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .cap-preset:active { transform: translateY(1px); box-shadow: 0 1px 0 #D6E4FD; }
+  .cap-preset[aria-pressed="true"] {
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    border-color: #1D4ED8;
+    color: #FFFFFF;
+    box-shadow: 0 3px 0 #1E3A8A;
   }
   .sim-opts {
     display: grid;
-    gap: 8px;
+    gap: 9px;
   }
   .sim-opt {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    align-items: start;
     text-align: left;
-    padding: 11px 14px;
+    padding: 12px 14px;
     border-radius: 14px;
-    border: 1.5px solid var(--line);
-    background: #FAFBFD;
-    font-size: 13.5px;
+    border: 1.5px solid #B8CEF8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+    font-size: 13.4px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.25s var(--ease);
+    box-shadow: 0 3px 0 #D6E4FD, 0 5px 12px -6px rgba(29, 78, 216, 0.16);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+  .sim-opt:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #BFDBFE, 0 8px 16px -6px rgba(29, 78, 216, 0.24);
+  }
+  .sim-opt:active { transform: translateY(1px); box-shadow: 0 1px 0 #BFDBFE; }
+  .sim-opt .opt-radio {
+    width: 18px; height: 18px;
+    margin-top: 2px;
+    border-radius: 50%;
+    border: 2px solid #93B4F5;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sim-opt .opt-radio::after {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: transparent;
+  }
+  .sim-opt .opt-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .sim-opt .opt-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
   }
   .sim-opt[aria-pressed="true"] {
     border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--ink);
+    background: linear-gradient(180deg, #EFF6FF 0%, #E0ECFF 100%);
+    box-shadow: 0 3px 0 #93C5FD, 0 10px 20px -10px rgba(29, 78, 216, 0.35);
   }
-  .rate-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  .sim-opt[aria-pressed="true"] .opt-radio {
+    border-color: var(--accent);
+    background: var(--accent);
   }
-  .rate-pill {
-    flex: 1 1 auto;
-    padding: 9px 12px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line);
-    background: #FFFFFF;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .rate-pill[aria-pressed="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
+  .sim-opt[aria-pressed="true"] .opt-radio::after { background: #FFFFFF; }
+  .sim-opt[aria-pressed="true"] .opt-pill {
+    background: var(--accent);
     color: #FFFFFF;
   }
 
+  .rate-pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .rate-pill {
+    padding: 10px 8px;
+    border-radius: 12px;
+    border: 1.5px solid #B8CEF8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 100%);
+    font-size: 12.6px;
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #D6E4FD;
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
+  }
+  .rate-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .rate-pill:active { transform: translateY(1px); box-shadow: 0 1px 0 #D6E4FD; }
+  .rate-pill[aria-pressed="true"] {
+    background: linear-gradient(180deg, #1E293B 0%, #0D1526 100%);
+    border-color: #0D1526;
+    color: #FFFFFF;
+    box-shadow: 0 3px 0 #020617;
+  }
+
   .sim-out {
-    background: #FAFBFD;
-    border: 1px solid var(--line);
+    background: #F6F8FD;
+    border: 1px solid #DDE7FA;
     border-radius: 20px;
-    padding: 22px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
   }
+  /* ГЛАВНЫЙ ВЫВОД КРУПНО НАВЕРХУ */
+  .sim-hero-verdict {
+    background: linear-gradient(135deg, #0F1E42 0%, #1D4ED8 100%);
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 14px 28px -12px rgba(29, 78, 216, 0.55);
+    display: grid;
+    gap: 6px;
+  }
+  .sim-hero-verdict.is-warn {
+    background: linear-gradient(135deg, #78350F 0%, #B45309 100%);
+    box-shadow: 0 14px 28px -12px rgba(180, 83, 9, 0.45);
+  }
+  .sim-v-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #BFDBFE;
+  }
+  .sim-hero-verdict.is-warn .sim-v-kicker { color: #FDE68A; }
+  .sim-v-main {
+    font-family: 'Onest', sans-serif;
+    font-size: clamp(21px, 2.2vw, 27px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #FFFFFF;
+    letter-spacing: -0.02em;
+  }
+  .sim-v-text {
+    margin: 2px 0 0;
+    font-size: 14.2px;
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
   .sim-compare {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 12px;
   }
   .sim-col {
     background: #FFFFFF;
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--line);
     border-radius: 16px;
-    padding: 16px;
+    padding: 15px;
     display: grid;
-    gap: 10px;
+    gap: 11px;
+    align-content: start;
   }
   .sim-col.featured {
     border-color: var(--accent);
-    box-shadow: 0 12px 26px -14px rgba(29, 78, 216, 0.25);
+    box-shadow: 0 12px 24px -14px rgba(29, 78, 216, 0.28);
   }
-  .sim-col h4 { font-size: 15px; font-weight: 800; }
-  .sim-stat { display: grid; gap: 2px; }
+  .sim-col-tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink-2);
+  }
+  .sim-col.featured .sim-col-tag {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .sim-col h4 { font-size: 14.8px; font-weight: 800; line-height: 1.25; }
+  /* Полоса распределения бюджета */
+  .sim-split {
+    display: grid;
+    gap: 5px;
+  }
+  .sim-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    overflow: hidden;
+    display: flex;
+  }
+  .sim-bar-pay { background: #1D4ED8; height: 100%; transition: width 0.4s var(--ease); }
+  .sim-bar-free { background: #10B981; height: 100%; transition: width 0.4s var(--ease); }
+  .sim-bar-leg {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--mute);
+  }
+  .sim-stat { display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid #EEF2F8; }
   .sim-stat span { font-size: 12px; color: var(--mute); font-weight: 600; }
-  .sim-stat b { font-family: 'JetBrains Mono', monospace; font-size: 17px; }
+  .sim-stat b { font-family: 'JetBrains Mono', monospace; font-size: 16.5px; color: var(--ink); }
+  .sim-stat b.tone-good { color: var(--good); }
+  .sim-stat b.tone-accent { color: var(--accent); }
+  .sim-stat b.tone-warn { color: var(--warn); }
+  .sim-stat b.big-free { font-size: 19px; }
+  .sim-stat small { font-size: 12px; color: var(--ink-2); font-weight: 500; line-height: 1.35; }
   .sim-note {
-    font-size: 12.2px;
+    font-size: 11.8px;
     color: var(--mute);
     line-height: 1.45;
   }
@@ -918,19 +1296,23 @@
     margin-top: 14px;
   }
   .short-chip {
-    padding: 9px 14px;
-    border-radius: 999px;
-    border: 1.5px solid var(--line);
-    background: #FFFFFF;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 1.5px solid #B8CEF8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 100%);
     font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.25s var(--ease);
+    box-shadow: 0 3px 0 #D6E4FD, 0 4px 10px -4px rgba(29, 78, 216, 0.16);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
   }
+  .short-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .short-chip:active { transform: translateY(1px); box-shadow: 0 1px 0 #D6E4FD; }
   .short-chip[aria-pressed="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    border-color: #1D4ED8;
     color: #FFFFFF;
+    box-shadow: 0 3px 0 #1E3A8A, 0 8px 16px -8px rgba(29, 78, 216, 0.45);
   }
   .form-stack {
     display: grid;
@@ -1035,6 +1417,7 @@
     .hero-grid, .radar-bento, .obj-card, .sim-grid, .cta-box {
       grid-template-columns: 1fr;
     }
+    .media-col { position: static; }
     .action-strip { grid-template-columns: 1fr; gap: 10px; }
     .action-steps { grid-template-columns: 1fr; gap: 8px; }
   }
@@ -1046,6 +1429,11 @@
     .hero { padding-top: 18px; padding-bottom: 34px; }
     .sec { padding-block: 40px; }
     .kpi-grid, .sim-compare { grid-template-columns: 1fr; }
+    .info-tabs { grid-template-columns: 1fr; }
+    .rate-pills { grid-template-columns: 1fr; }
+    .cap-presets { grid-template-columns: repeat(2, 1fr); }
+    .ctrl-lbl { flex-wrap: wrap; gap: 8px; }
+    .cap-badge { font-size: 15px; padding: 3px 10px; }
     .obj-card, .sim-grid, .cta-box, .score-panel, .radar-box { padding: 16px; }
     .btn-pill, .btn-secondary { width: 100%; justify-content: space-between; }
     .btn-secondary { justify-content: center; }
@@ -1061,7 +1449,7 @@
       <a href="#glavnoe">Главное</a>
       <a href="#radar">Радар 5 объектов</a>
       <a href="#obekty">Планировки и градпланы</a>
-      <a href="#simulator">Симулятор капитала</a>
+      <a href="#simulator">Калькулятор бюджета</a>
     </div>
     <a class="nav-cta" href="#vybor"><span>К выбору</span><span class="cnt" id="navCnt">2</span></a>
     <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню"><span></span><span></span></button>
@@ -1072,7 +1460,7 @@
   <a href="#glavnoe" data-mob>Главное</a>
   <a href="#radar" data-mob>Радар 5 объектов</a>
   <a href="#obekty" data-mob>Планировки и градпланы</a>
-  <a href="#simulator" data-mob>Симулятор капитала</a>
+  <a href="#simulator" data-mob>Калькулятор бюджета</a>
   <a href="#vybor" data-mob>Выбрать объекты к сделке</a>
 </div>
 
@@ -1090,7 +1478,7 @@
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M6 4h6v6"/></svg>
           </span>
         </a>
-        <a class="btn-secondary" href="#simulator">Рассчитать резерв капитала</a>
+        <a class="btn-secondary" href="#simulator">Открыть калькулятор бюджета</a>
       </div>
     </div>
 
@@ -1127,7 +1515,7 @@
       <div class="action-badge">Маршрут выбора</div>
       <div class="action-steps">
         <div><b>1. Сравнить стратегию:</b> полная оплата в области или рассрочка в 5–8 минутах пешком от метро в Петербурге.</div>
-        <div><b>2. Проверить резерв:</b> в симуляторе ниже видно, сколько свободных денег остаётся у Вас в обороте до ключей.</div>
+        <div><b>2. Проверить запас денег:</b> в калькуляторе ниже видно, сколько свободных средств остаётся в Вашем деле до сдачи дома.</div>
         <div><b>3. Отметить 1–2 фаворита:</b> зафиксирую за Вами декабрьские условия у застройщика по единой цене без комиссии.</div>
       </div>
     </div>
@@ -1154,6 +1542,10 @@
 
         <div class="score-panel">
           <div>
+            <div class="ctrl-hint">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M8 10v4M2 8h4M10 8h4"/></svg>
+              Нажмите на любой объект, чтобы сравнить его с «Аквилон Виста»:
+            </div>
             <div class="obj-pills" id="radarPills" role="tablist" aria-label="Выбор объекта на радаре"></div>
             <h3 id="radarTitle" style="font-size:21px;margin-top:16px;margin-bottom:6px"></h3>
             <p id="radarSummary" style="margin:0;font-size:14.2px;color:var(--ink-2)"></p>
@@ -1162,6 +1554,10 @@
         </div>
       </div>
 
+      <div class="matrix-hint">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        Нажмите на любую строку таблицы ниже — объект сразу откроется на диаграмме выше
+      </div>
       <div class="matrix-wrap">
         <table class="matrix-table">
           <thead>
@@ -1185,24 +1581,28 @@
 <section class="sec container reveal" id="obekty">
   <div class="sec-head">
     <h2>Проверенные планировки, цены на 11 декабря и градостроительные планы локаций</h2>
-    <p>В каждой карточке можно переключать реальные свободные квартиры, открыть планировку на весь экран и развернуть честный разбор дорог, метро и ограничений района.</p>
+    <p>В каждой карточке градостроительный план уже открыт, а объёмные кнопки переключают свободные планировки, плюсы и ограничения района, а также скидки декабря.</p>
   </div>
 
+  <div class="ctrl-hint" style="margin-bottom:10px">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h12M4 8h8M6 12h4"/></svg>
+    Показать нужный сценарий покупки:
+  </div>
   <div class="filter-bar" role="group" aria-label="Фильтр по сценарию покупки">
     <button type="button" class="flt-btn" data-flt="all" aria-pressed="true">Все 5 объектов</button>
-    <button type="button" class="flt-btn" data-flt="full" aria-pressed="false">Сценарий 1 · Полная оплата 4,57–6,57 млн руб.</button>
-    <button type="button" class="flt-btn" data-flt="installment" aria-pressed="false">Сценарий 2 · Рассрочка у метро в Санкт-Петербурге</button>
+    <button type="button" class="flt-btn" data-flt="full" aria-pressed="false">Полная оплата · 4,57–6,57 млн руб.</button>
+    <button type="button" class="flt-btn" data-flt="installment" aria-pressed="false">Рассрочка у метро в Санкт-Петербурге</button>
   </div>
 
   <div class="cards-stack" id="cardsStack"></div>
 </section>
 
-<!-- СИМУЛЯТОР КАПИТАЛА -->
+<!-- КАЛЬКУЛЯТОР БЮДЖЕТА -->
 <section class="sec container reveal" id="simulator">
   <div class="sec-head">
-    <div class="eyebrow">Финансовая модель · декабрь 2026</div>
-    <h2>Симулятор капитала: заплатить всю сумму сразу или сохранить оборотный резерв</h2>
-    <p>Посмотрите, какая часть Вашего капитала остаётся свободной на руках в 2027–2028 годах, если вместо полной оплаты в области зайти в дом у метро в Санкт-Петербурге через рассрочку застройщика.</p>
+    <div class="eyebrow">Калькулятор бюджета · декабрь 2026</div>
+    <h2>Отдать всю сумму сразу в области или оставить запас денег в деле и взять дом у метро?</h2>
+    <p>Выберите сумму, которой располагаете сейчас, и программу рассрочки — справа сразу видно, сколько свободных денег остаётся у Вас в распоряжении до сдачи дома.</p>
   </div>
 
   <div class="bezel">
@@ -1210,47 +1610,62 @@
       <div class="sim-controls">
         <div class="ctrl-block">
           <div class="ctrl-lbl">
-            <label for="capRange">Ваш свободный капитал сейчас</label>
-            <span class="mono" id="capVal" style="font-size:18px;color:var(--accent)">6,00 млн руб.</span>
+            <label for="capRange" style="display:flex;align-items:center"><span class="step-num">1</span>Сколько свободных денег есть сейчас?</label>
+            <span class="mono cap-badge" id="capVal">6,00 млн руб.</span>
           </div>
-          <input type="range" id="capRange" min="2000000" max="7500000" step="100000" value="6000000">
-          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute)">
-            <span>2,0 млн руб.</span><span>5,5 млн руб.</span><span>7,5 млн руб.</span>
+          <input type="range" id="capRange" min="2000000" max="10000000" step="250000" value="6000000">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:-4px">
+            <span>2 млн руб.</span><span>6 млн руб.</span><span>10 млн руб.</span>
+          </div>
+          <div class="cap-presets" role="group" aria-label="Быстрый выбор бюджета">
+            <button type="button" class="cap-preset" data-cap="3000000" aria-pressed="false">3 млн</button>
+            <button type="button" class="cap-preset" data-cap="5000000" aria-pressed="false">5 млн</button>
+            <button type="button" class="cap-preset" data-cap="6000000" aria-pressed="true">6 млн</button>
+            <button type="button" class="cap-preset" data-cap="8000000" aria-pressed="false">8 млн</button>
           </div>
         </div>
 
         <div class="ctrl-block">
-          <div class="ctrl-lbl"><span>Какую рассрочку сравниваем с полной оплатой в Янино (5,56 млн руб.)</span></div>
+          <div class="ctrl-lbl" style="justify-content:flex-start"><span class="step-num">2</span><span>Выберите рассрочку у метро для сравнения с полной оплатой в Янино (5,56 млн руб.):</span></div>
           <div class="sim-opts" id="simProgOpts">
-            <button type="button" class="sim-opt" data-prog="metro30" aria-pressed="true">
-              <b>У м. «Московские ворота» (7 мин пешком) · первый взнос 30% стоимости</b><br>
-              <span style="color:var(--ink-2)">3,59 млн руб. сейчас · 0 руб. каждый месяц (транши в 2027–2028 гг.) · чистовая отделка</span>
+            <button type="button" class="sim-opt" data-prog="metro15" aria-pressed="true">
+              <span class="opt-radio" aria-hidden="true"></span>
+              <span>
+                <span class="opt-top"><b>У м. «Бухарестская» (5–8 мин пешком)</b><span class="opt-pill">Взнос 1,66 млн</span></span>
+                <span style="color:var(--ink-2)">15% стоимости сейчас · далее 25 000 руб./мес (17 мес.) · с готовой отделкой</span>
+              </span>
+            </button>
+            <button type="button" class="sim-opt" data-prog="metro30" aria-pressed="false">
+              <span class="opt-radio" aria-hidden="true"></span>
+              <span>
+                <span class="opt-top"><b>У м. «Московские ворота» (7 мин пешком)</b><span class="opt-pill">Взнос 3,59 млн</span></span>
+                <span style="color:var(--ink-2)">30% сейчас · 0 руб./мес · два взноса по 2,39 млн в июне и декабре 2027 г.</span>
+              </span>
             </button>
             <button type="button" class="sim-opt" data-prog="metro50" aria-pressed="false">
-              <b>У м. «Московские ворота» (7 мин пешком) · половина сейчас, половина в октябре 2028</b><br>
-              <span style="color:var(--ink-2)">5,98 млн руб. сейчас · 0 руб. в месяц на 22 месяца · чистовая отделка</span>
-            </button>
-            <button type="button" class="sim-opt" data-prog="metro15" aria-pressed="false">
-              <b>У м. «Бухарестская» (5–8 мин пешком) · первый взнос 15% стоимости (ввод в 2028 г.)</b><br>
-              <span style="color:var(--ink-2)">1,66 млн руб. сейчас · 25 000 руб. в месяц на 17 месяцев · чистовая отделка</span>
+              <span class="opt-radio" aria-hidden="true"></span>
+              <span>
+                <span class="opt-top"><b>У м. «Московские ворота» · половина сразу</b><span class="opt-pill">Взнос 5,98 млн</span></span>
+                <span style="color:var(--ink-2)">50% сейчас · 0 руб. в месяц на 22 месяца · остаток в октябре 2028 г.</span>
+              </span>
             </button>
           </div>
         </div>
 
         <div class="ctrl-block">
-          <div class="ctrl-lbl"><span>Расчётная отдача свободного остатка в Вашем деле (прогноз)</span></div>
+          <div class="ctrl-lbl" style="justify-content:flex-start"><span class="step-num">3</span><span>Если оставшиеся деньги работают в Вашем деле (по желанию):</span></div>
           <div class="rate-pills" id="ratePills">
-            <button type="button" class="rate-pill" data-rate="0" aria-pressed="false">0% годовых · просто резерв</button>
-            <button type="button" class="rate-pill" data-rate="16" aria-pressed="true">16% годовых от остатка</button>
-            <button type="button" class="rate-pill" data-rate="24" aria-pressed="false">24% годовых от остатка</button>
+            <button type="button" class="rate-pill" data-rate="0" aria-pressed="false">Просто запас<br><span style="font-weight:500;opacity:.8">без учёта оборота</span></button>
+            <button type="button" class="rate-pill" data-rate="16" aria-pressed="true">Оборот 16% в год<br><span style="font-weight:500;opacity:.8">умеренный прогноз</span></button>
+            <button type="button" class="rate-pill" data-rate="24" aria-pressed="false">Оборот 24% в год<br><span style="font-weight:500;opacity:.8">активный оборот</span></button>
           </div>
         </div>
       </div>
 
       <div class="sim-out">
+        <div class="sim-hero-verdict" id="simVerdictBox"></div>
         <div class="sim-compare" id="simCompare"></div>
-        <p class="sim-note" id="simVerdict"></p>
-        <p class="sim-note" style="border-top:1px solid var(--line);padding-top:10px;margin:0">Расчётная модель опирается на цены застройщиков и ставки длительной аренды на 11 декабря 2026 года. Расчёт носит информационный характер (прогноз, не публичная оферта и не обещание доходности). Перед окончанием рассрочки остаток закрывается собственными средствами, переходом на ипотеку или продажей по договору переуступки.</p>
+        <p class="sim-note" style="border-top:1px solid #DDE7FA;padding-top:10px;margin:0">Расчёт опирается на цены застройщиков и ставки аренды на 11 декабря 2026 года (справочный прогноз, не публичная оферта и не обещание доходности). Остаток по рассрочке перед сдачей дома закрывается собственными средствами, переходом на ипотеку или продажей по договору переуступки.</p>
       </div>
     </div>
   </div>
@@ -1339,8 +1754,9 @@ let activeRadarId = "obj4";
 let activeFilter = "all";
 let lotIndexByObj = { obj1: 0, obj2: 0, obj3: 0, obj4: 0, obj5: 0 };
 let mediaModeByObj = { obj1: "plan", obj2: "plan", obj3: "plan", obj4: "plan", obj5: "plan" };
+let infoTabByObj = { obj1: "urban", obj2: "urban", obj3: "urban", obj4: "urban", obj5: "urban" };
 let shortlist = new Set(["obj4", "obj2"]);
-let simProg = "metro30";
+let simProg = "metro15";
 let simRate = 16;
 
 const fmtRub = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " руб.";
@@ -1442,17 +1858,56 @@ function renderCards() {
     const imgCap = isRenderMode ? o.render_caption : `${lot.name} · ${lot.meta}`;
     const tagCls = o.tag_tone === "good" ? "tag-good" : (o.tag_tone === "accent" ? "tag-accent" : "tag-neutral");
     const picked = shortlist.has(o.id);
+    const activeInfo = infoTabByObj[o.id] || "urban";
+
+    const infoMap = {
+      urban: {
+        head: "Градостроительный план, дороги и метро (2026–2030)",
+        tone: "",
+        items: o.urban
+      },
+      pros: {
+        head: "Сильные стороны и честные ограничения объекта",
+        tone: "tone-pros",
+        items: o.pros_cons
+      },
+      promos: {
+        head: "Действующие скидки и акции декабря 2026 года",
+        tone: "tone-promo",
+        items: o.promos
+      }
+    };
+    const curInfo = infoMap[activeInfo];
 
     return `<article class="bezel" id="card-${o.id}">
       <div class="bezel-core obj-card">
         <div class="media-col">
-          <div class="lot-tabs" role="tablist">
-            ${o.lots.map((l, idx) => `<button type="button" class="lot-tab" data-obj="${o.id}" data-lot="${idx}" aria-selected="${!isRenderMode && idx === li}">Планировка: ${l.tab}</button>`).join("")}
-            ${hasRender ? `<button type="button" class="lot-tab" data-obj="${o.id}" data-media="render" aria-selected="${isRenderMode}">Фасад 16:9</button>` : ""}
+          <div class="lot-switcher">
+            <div class="ctrl-hint">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+              ${hasRender ? "Нажмите, чтобы переключить планировки и фасад (цены справа обновятся):" : "Нажмите, чтобы сравнить планировки (цены справа обновятся):"}
+            </div>
+            <div class="lot-tabs" role="tablist">
+              ${o.lots.map((l, idx) => {
+                const isSel = !isRenderMode && idx === li;
+                return `<button type="button" class="lot-tab" data-obj="${o.id}" data-lot="${idx}" aria-selected="${isSel}">
+                  <span class="lt-head"><span>${l.tab}</span><span class="lt-dot" aria-hidden="true">${isSel ? "✓" : ""}</span></span>
+                  <span class="lt-price">${fmtMln(l.price_full_num)}</span>
+                </button>`;
+              }).join("")}
+              ${hasRender ? `<button type="button" class="lot-tab" data-obj="${o.id}" data-media="render" aria-selected="${isRenderMode}">
+                <span class="lt-head"><span>Фасад дома</span><span class="lt-dot" aria-hidden="true">${isRenderMode ? "✓" : ""}</span></span>
+                <span class="lt-price">Фото 16:9</span>
+              </button>` : ""}
+            </div>
           </div>
+
           <div class="plan-stage ${isRenderMode ? "is-render" : ""}" data-zoom="${imgSrc}" data-cap="${imgCap.replace(/"/g, '&quot;')}">
             <img src="${imgSrc}" alt="${imgCap.replace(/"/g, '&quot;')}" loading="lazy">
-            <span class="zoom-hint">Увеличить</span>
+            <span class="zoom-hint">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.8"/><path d="M14 14l-3.2-3.2M7 5v4M5 7h4"/></svg>
+              ${isRenderMode ? "Открыть фото крупнее" : "Увеличить планировку"}
+            </span>
           </div>
           <div class="media-cap">${imgCap}</div>
         </div>
@@ -1490,25 +1945,32 @@ function renderCards() {
             </div>
           </div>
 
-          <div class="acc-group">
-            <details class="acc">
-              <summary>Градостроительный план и транспорт на 2026–2030 годы</summary>
-              <ul>${o.urban.map(x => `<li>${x}</li>`).join("")}</ul>
-            </details>
-            <details class="acc">
-              <summary>Сильные стороны и честные ограничения объекта</summary>
-              <ul>${o.pros_cons.map(x => `<li>${x}</li>`).join("")}</ul>
-            </details>
-            <details class="acc">
-              <summary>Действующие скидки декабря 2026 года</summary>
-              <ul>${o.promos.map(x => `<li>${x}</li>`).join("")}</ul>
-            </details>
+          <div class="info-tabs-wrap">
+            <div class="ctrl-hint" style="margin-bottom:-2px">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h12M2 8h12M2 12h8"/></svg>
+              Разбор объекта — переключайте разделы:
+            </div>
+            <div class="info-tabs" role="tablist">
+              <button type="button" class="info-tab-btn" data-infotab="urban" data-obj="${o.id}" aria-selected="${activeInfo === 'urban'}">
+                <span>Градплан 2026–2030</span><span class="it-cnt">${o.urban.length}</span>
+              </button>
+              <button type="button" class="info-tab-btn" data-infotab="pros" data-obj="${o.id}" aria-selected="${activeInfo === 'pros'}">
+                <span>Плюсы и риски</span><span class="it-cnt">${o.pros_cons.length}</span>
+              </button>
+              <button type="button" class="info-tab-btn is-promo" data-infotab="promos" data-obj="${o.id}" aria-selected="${activeInfo === 'promos'}">
+                <span>Скидки декабря</span><span class="it-cnt">${o.promos.length}</span>
+              </button>
+            </div>
+            <div class="info-panel ${curInfo.tone}">
+              <div class="info-panel-head">${curInfo.head}</div>
+              <ul>${curInfo.items.map(x => `<li>${x}</li>`).join("")}</ul>
+            </div>
           </div>
 
           <div class="card-foot">
             <div style="font-size:13px;color:var(--ink-2)"><b>Аренда в локации (12.2026):</b> ${o.rent_2026}</div>
             <button type="button" class="pick-btn" data-short="${o.id}" aria-pressed="${picked}">
-              ${picked ? "В Вашем шорт-листе ✓" : "Добавить в шорт-лист"}
+              ${picked ? "✓ Выбрано для расчёта" : "+ Отметить для расчёта"}
             </button>
           </div>
         </div>
@@ -1517,45 +1979,46 @@ function renderCards() {
   }).join("");
 }
 
-/* СИМУЛЯТОР КАПИТАЛА */
+/* КАЛЬКУЛЯТОР БЮДЖЕТА */
 function renderSim() {
   const cap = Number(document.getElementById("capRange").value);
   document.getElementById("capVal").textContent = fmtMln(cap);
+  document.querySelectorAll("[data-cap]").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.cap) === cap));
 
   const fullCost = 5560720; // Янино 1К 31,24 кв. м
   const fullReserve = Math.max(0, cap - fullCost);
   const fullNeedAdd = Math.max(0, fullCost - cap);
 
   const progs = {
-    metro30: {
-      name: "Дом в 7 мин от м. «Московские ворота» (первый взнос 30%)",
-      down: 3586320,
-      monthlyNum: 0,
-      tranches: [{m: 6, sum: 2390880}, {m: 12, sum: 2390880}],
-      monthly: "0 руб. в месяц",
-      months: 20,
-      finalPay: "3,59 млн руб. в августе 2028 (плюс два взноса в 2027 г.)",
-      rent: "38–55 тыс. руб./мес (чистовая отделка включена)"
-    },
-    metro50: {
-      name: "Дом в 7 мин от м. «Московские ворота» (половина сразу)",
-      down: 5977200,
-      monthlyNum: 0,
-      tranches: [],
-      monthly: "0 руб. в месяц",
-      months: 22,
-      finalPay: "5,98 млн руб. в октябре 2028 года",
-      rent: "38–55 тыс. руб./мес (чистовая отделка включена)"
-    },
     metro15: {
-      name: "Дом в 5–8 мин от м. «Бухарестская» (первый взнос 15%)",
+      shortName: "У м. «Бухарестская» (взнос 15%)",
       down: 1660974,
       monthlyNum: 25000,
       tranches: [],
-      monthly: "25 000 руб. в месяц",
+      monthlyTxt: "25 000 руб. в месяц (17 мес.)",
+      scheduleHint: "Далее остаток 8,99 млн руб. до мая 2028 г. (свои, ипотека или переуступка)",
       months: 17,
-      finalPay: "8,99 млн руб. в мае 2028 года (ввод во 2-м кв. 2028)",
-      rent: "35–43 тыс. руб./мес (чистовая отделка включена)"
+      rent: "35–43 тыс. руб./мес · чистовая отделка уже в цене"
+    },
+    metro30: {
+      shortName: "У м. «Московские ворота» (взнос 30%)",
+      down: 3586320,
+      monthlyNum: 0,
+      tranches: [{m: 6, sum: 2390880}, {m: 12, sum: 2390880}],
+      monthlyTxt: "0 руб. в месяц · 2 взноса в 2027 г.",
+      scheduleHint: "По 2,39 млн руб. в июне и декабре 2027 г., остаток 3,59 млн руб. в августе 2028 г.",
+      months: 20,
+      rent: "38–55 тыс. руб./мес · чистовая отделка + управляющая компания"
+    },
+    metro50: {
+      shortName: "У м. «Московские ворота» (половина сразу)",
+      down: 5977200,
+      monthlyNum: 0,
+      tranches: [],
+      monthlyTxt: "0 руб. в месяц на 22 месяца",
+      scheduleHint: "Вторая половина 5,98 млн руб. — единым платежом в октябре 2028 г.",
+      months: 22,
+      rent: "38–55 тыс. руб./мес · чистовая отделка + управляющая компания"
     }
   };
   const p = progs[simProg];
@@ -1565,7 +2028,9 @@ function renderSim() {
   // Помесячный расчёт работы свободного остатка с учётом графика платежей
   let bal = instReserve;
   let estEffect = 0;
+  let activeMonths = 0;
   for (let m = 1; m <= p.months; m++) {
+    if (bal > 50000) activeMonths++;
     estEffect += Math.max(0, bal) * (simRate / 100 / 12);
     bal -= p.monthlyNum;
     p.tranches.forEach(tr => { if (tr.m === m) bal -= tr.sum; });
@@ -1573,28 +2038,128 @@ function renderSim() {
   estEffect = Math.round(estEffect);
   const fullEffect = Math.round(fullReserve * (simRate / 100) * (p.months / 12));
 
+  const diffReserve = instReserve - fullReserve;
+  const fullPayPct = Math.min(100, Math.round((fullCost / cap) * 100));
+  const fullFreePct = Math.max(0, 100 - fullPayPct);
+  const instPayPct = Math.min(100, Math.round((p.down / cap) * 100));
+  const instFreePct = Math.max(0, 100 - instPayPct);
+
+  /* ГЛАВНЫЙ ВЫВОД КРУПНО НАВЕРХУ */
+  const vBox = document.getElementById("simVerdictBox");
+  vBox.classList.toggle("is-warn", instNeedAdd > 0);
+  if (instNeedAdd > 0) {
+    vBox.innerHTML = `
+      <div class="sim-v-kicker">Бюджет ${fmtMln(cap)} · не хватает до первого взноса</div>
+      <div class="sim-v-main">Нужно добавить ${fmtMln(instNeedAdd)} или выбрать меньший взнос</div>
+      <p class="sim-v-text">Для выбранного варианта нужен первый взнос ${fmtMln(p.down)}. Нажмите слева на вариант «У м. Бухарестская» (взнос 1,66 млн руб.) — с Вашим бюджетом в запасе останется ${fmtRub(Math.max(0, cap - 1660974))}</p>
+    `;
+  } else if (fullNeedAdd > 0) {
+    vBox.innerHTML = `
+      <div class="sim-v-kicker">Главный итог при бюджете ${fmtMln(cap)}</div>
+      <div class="sim-v-main">Рассрочка у метро доступна сейчас, в запасе остаётся ${fmtRub(instReserve)}</div>
+      <p class="sim-v-text">На полную оплату квартиры в Янино (5,56 млн руб.) при таком бюджете не хватает ${fmtMln(fullNeedAdd)} А вход через рассрочку в Петербурге оставляет ${instFreePct}% суммы свободными в Вашем деле${simRate > 0 && estEffect > 0 ? ` (при обороте ${simRate}% в год остаток принесёт расчётно около ${fmtRub(estEffect)})` : ""}.</p>
+    `;
+  } else if (diffReserve > 100000) {
+    vBox.innerHTML = `
+      <div class="sim-v-kicker">Главный итог при бюджете ${fmtMln(cap)}</div>
+      <div class="sim-v-main">На ${fmtRub(diffReserve)} больше остаётся свободными в Вашем деле</div>
+      <p class="sim-v-text">Вместо полной оплаты в Янино (где в запасе остаётся лишь ${fmtRub(fullReserve)}) Вы входите в квартиру у метро с чистовой отделкой и сохраняете <b>${fmtRub(instReserve)}</b> (${instFreePct}% бюджета) в обороте.${simProg === "metro30" ? ` Важно: в июне 2027 года потребуется второй взнос 2,39 млн руб., поэтому свободный остаток полностью работает первые ${activeMonths} мес.` : (simRate > 0 ? ` При обороте ${simRate}% в год свободный остаток за ${p.months} мес. может принести расчётно около ${fmtRub(estEffect)}` : "")}</p>
+    `;
+  } else {
+    vBox.innerHTML = `
+      <div class="sim-v-kicker">Главный итог при бюджете ${fmtMln(cap)}</div>
+      <div class="sim-v-main">За сопоставимый взнос — бизнес-класс в 7 мин от метро вместо области</div>
+      <p class="sim-v-text">Вы вносите ${fmtMln(p.down)} (на 416 тыс. руб. больше полной оплаты в Янино), но получаете камерный дом у м. «Московские ворота» с готовой чистовой отделкой и 22 месяца без ежемесячных платежей. Остаток ${fmtRub(instReserve)} остаётся в запасе.</p>
+    `;
+  }
+
+  const instEffectNote = simRate === 0
+    ? "Запас лежит без расчёта оборота (0%)"
+    : (simProg === "metro30"
+      ? `за ${activeMonths} мес. активной работы остатка до транша в июне 2027 г.`
+      : `прогноз за ${p.months} мес. стройки при ${simRate}% в год`);
+
+  const fullEffectNote = simRate === 0
+    ? "Запас лежит без расчёта оборота (0%)"
+    : `прогноз за ${p.months} мес. при ${simRate}% в год от остатка`;
+
   document.getElementById("simCompare").innerHTML = `
     <div class="sim-col">
-      <h4>Сценарий А · Полная оплата в Янино (1-комн. 31,2 кв. м)</h4>
-      <div class="sim-stat"><span>Платёж на сделке в декабре</span><b>${fmtMln(fullCost)}</b></div>
-      <div class="sim-stat"><span>Остаётся свободным резервом</span><b class="${fullReserve > 0 ? 'tone-good' : 'tone-warn'}">${fullNeedAdd > 0 ? "нужно добавить " + fmtMln(fullNeedAdd) : fmtRub(fullReserve)}</b></div>
-      <div class="sim-stat"><span>Ежемесячный платёж до ключей</span><b>0 руб. в месяц</b></div>
-      <div class="sim-stat"><span>Расчётная отдача резерва (прогноз)</span><b>${fmtRub(fullEffect)}</b></div>
-      <div class="sim-stat"><span>Аренда в локации (12.2026)</span><b style="font-size:14px">28–35 тыс. руб./мес (нужен чистовой ремонт)</b></div>
+      <span class="sim-col-tag">Вариант А · полная оплата</span>
+      <h4>Янино · 1-комн. 31,2 кв. м</h4>
+      <div class="sim-split">
+        <div class="sim-bar">
+          <div class="sim-bar-pay" style="width:${fullPayPct}%"></div>
+          <div class="sim-bar-free" style="width:${fullFreePct}%"></div>
+        </div>
+        <div class="sim-bar-leg">
+          <span>В квартиру: ${fullNeedAdd > 0 ? "100%+" : fullPayPct + "%"}</span>
+          <span class="${fullFreePct > 0 ? 'tone-good' : 'tone-warn'}">В запасе: ${fullFreePct}%</span>
+        </div>
+      </div>
+      <div class="sim-stat">
+        <span>Отдаёте сейчас (декабрь)</span>
+        <b>${fmtMln(fullCost)}</b>
+      </div>
+      <div class="sim-stat">
+        <span>Остаётся в Вашем деле</span>
+        <b class="big-free ${fullReserve > 0 ? 'tone-good' : 'tone-warn'}">${fullNeedAdd > 0 ? "не хватает " + fmtMln(fullNeedAdd) : fmtRub(fullReserve)}</b>
+      </div>
+      <div class="sim-stat">
+        <span>Платежи во время стройки</span>
+        <b>0 руб. в месяц</b>
+        <small>Квартира оплачена полностью</small>
+      </div>
+      <div class="sim-stat">
+        <span>Работа свободного остатка в деле</span>
+        <b>${simRate === 0 ? "не учитывается" : fmtRub(fullEffect)}</b>
+        <small>${fullEffectNote}</small>
+      </div>
+      <div class="sim-stat">
+        <span>Аренда в локации (12.2026)</span>
+        <b style="font-size:14px">28–35 тыс. руб./мес</b>
+        <small>Потребуются расходы на чистовой ремонт</small>
+      </div>
     </div>
+
     <div class="sim-col featured">
-      <h4>Сценарий Б · ${p.name}</h4>
-      <div class="sim-stat"><span>Первый взнос в декабре</span><b class="tone-accent">${fmtMln(p.down)}</b></div>
-      <div class="sim-stat"><span>Остаётся свободным в Вашем деле</span><b class="tone-good">${instNeedAdd > 0 ? "нужно добавить " + fmtMln(instNeedAdd) : fmtRub(instReserve)}</b></div>
-      <div class="sim-stat"><span>Ежемесячный платёж в стройке</span><b>${p.monthly}</b></div>
-      <div class="sim-stat"><span>Расчётная отдача резерва за ${p.months} мес.</span><b class="tone-good">${fmtRub(estEffect)}</b></div>
-      <div class="sim-stat"><span>Аренда у метро (12.2026)</span><b style="font-size:14px">${p.rent}</b></div>
+      <span class="sim-col-tag">Вариант Б · рассрочка у метро</span>
+      <h4>${p.shortName}</h4>
+      <div class="sim-split">
+        <div class="sim-bar">
+          <div class="sim-bar-pay" style="width:${instPayPct}%"></div>
+          <div class="sim-bar-free" style="width:${instFreePct}%"></div>
+        </div>
+        <div class="sim-bar-leg">
+          <span>Первый взнос: ${instNeedAdd > 0 ? "100%+" : instPayPct + "%"}</span>
+          <span class="${instFreePct > 0 ? 'tone-good' : 'tone-warn'}">В запасе: ${instFreePct}%</span>
+        </div>
+      </div>
+      <div class="sim-stat">
+        <span>Первый взнос сейчас (декабрь)</span>
+        <b class="tone-accent">${fmtMln(p.down)}</b>
+      </div>
+      <div class="sim-stat">
+        <span>Остаётся в Вашем деле</span>
+        <b class="big-free ${instReserve > 0 ? 'tone-good' : 'tone-warn'}">${instNeedAdd > 0 ? "не хватает " + fmtMln(instNeedAdd) : fmtRub(instReserve)}</b>
+      </div>
+      <div class="sim-stat">
+        <span>Платежи во время стройки</span>
+        <b>${p.monthlyTxt}</b>
+        <small>${p.scheduleHint}</small>
+      </div>
+      <div class="sim-stat">
+        <span>Работа свободного остатка в деле</span>
+        <b class="${simRate > 0 && estEffect > 0 ? 'tone-good' : ''}">${simRate === 0 ? "не учитывается" : fmtRub(estEffect)}</b>
+        <small>${instEffectNote}</small>
+      </div>
+      <div class="sim-stat">
+        <span>Аренда у метро (12.2026)</span>
+        <b style="font-size:14px">${p.rent.split("·")[0].trim()}</b>
+        <small>${p.rent.split("·")[1].trim()}</small>
+      </div>
     </div>
   `;
-
-  document.getElementById("simVerdict").innerHTML = instNeedAdd > 0
-    ? `При капитале ${fmtMln(cap)} для выбранной программы не хватает ${fmtMln(instNeedAdd)} до первого взноса — переключитесь выше на программу с первым взносом 1,66 млн руб. у метро «Бухарестская» или 3,59 млн руб. у «Московских ворот».`
-    : `<b>Вывод модели:</b> при капитале ${fmtMln(cap)} вход через рассрочку оставляет у Вас на руках <b>${fmtRub(instReserve)}</b> свободного оборотного резерва, даёт квартиру уже с готовой чистовой отделкой в пешей доступности от метро Санкт-Петербурга${simRate > 0 ? ` и при ставке оборота ${simRate}% годовых от суммы свободного остатка приносит расчётно около <b>${fmtRub(estEffect)}</b> за время строительства` : ""}.`;
 }
 
 /* ШОРТ-ЛИСТ И ОТПРАВКА */
@@ -1619,6 +2184,13 @@ document.addEventListener("click", e => {
     return;
   }
 
+  const itab = e.target.closest("[data-infotab]");
+  if (itab) {
+    infoTabByObj[itab.dataset.obj] = itab.dataset.infotab;
+    renderCards();
+    return;
+  }
+
   const ltab = e.target.closest("[data-obj]");
   if (ltab) {
     const oid = ltab.dataset.obj;
@@ -1629,6 +2201,13 @@ document.addEventListener("click", e => {
       lotIndexByObj[oid] = Number(ltab.dataset.lot);
     }
     renderCards();
+    return;
+  }
+
+  const cp = e.target.closest("[data-cap]");
+  if (cp) {
+    document.getElementById("capRange").value = cp.dataset.cap;
+    renderSim();
     return;
   }
 
@@ -1725,6 +2304,18 @@ if (location.search.includes("shot=1")) {
   }, { threshold: 0.04 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 }
+
+/* Подсветка текущего раздела в плавающем меню */
+const navAnchors = [...document.querySelectorAll(".nav-links a")];
+const secIds = ["glavnoe", "radar", "obekty", "simulator"];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      navAnchors.forEach(a => a.classList.toggle("is-cur", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, { rootMargin: "-35% 0px -55% 0px" });
+secIds.forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
 renderRadar();
 renderCards();
