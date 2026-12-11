@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 квартир в СПб пешком до метро (10–15 мин) · Сравнение по фактам</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --ink: #15181e;
+    --muted: #626b78;
+    --line: #e4e8ee;
+    --soft: #f7f9fb;
+    --green: #166534;
+    --green-bg: #eef8f1;
+    --green-line: #c6e6d0;
+    --blue: #1e40af;
+    --blue-bg: #eff4ff;
+    --blue-line: #c7d9ff;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.38;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 14px 12px 36px; }
+
+  .head { margin-bottom: 12px; padding: 0 2px; }
+  .head-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted); margin-bottom: 5px;
+  }
+  .head h1 { font-size: clamp(20px, 4.4vw, 26px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+  .head p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+  .box {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 12px 0 10px; margin-bottom: 16px; overflow: hidden;
+  }
+  .box-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; padding: 0 14px 10px; border-bottom: 1px solid var(--line);
+  }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: 0.12s;
+  }
+  .tab:hover { border-color: #b8c2d1; }
+  .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .scroll-hint { font-size: 11.5px; color: var(--muted); display: none; }
+
+  .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.cmp {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    min-width: 880px; font-size: 12.6px;
+  }
+  table.cmp thead th {
+    text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.03em; color: var(--muted); background: var(--soft);
+    padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  table.cmp tbody tr.group-row td {
+    background: var(--green-bg); color: var(--green); font-size: 11.5px; font-weight: 700;
+    padding: 6px 12px; border-bottom: 1px solid var(--green-line); letter-spacing: 0.01em;
+  }
+  table.cmp tbody tr.group-row.inst-grp td {
+    background: var(--blue-bg); color: var(--blue); border-bottom-color: var(--blue-line);
+  }
+  table.cmp tbody td {
+    padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: middle;
+    background: #fff;
+  }
+  table.cmp tbody tr.data-row:hover td { background: #fafcff; }
+  table.cmp th:first-child,
+  table.cmp td:first-child {
+    position: sticky; left: 0; z-index: 2;
+    padding-left: 14px;
+    border-right: 1px solid #eef1f5;
+  }
+  table.cmp thead th:first-child { z-index: 3; }
+
+  .t-name { font-weight: 700; color: var(--ink); font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .t-sub { font-size: 11.4px; color: var(--muted); margin-top: 2px; }
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px;
+    border-radius: 999px; white-space: nowrap;
+  }
+  .badge.new { background: var(--green-bg); color: var(--green); }
+  .badge.blue { background: var(--blue-bg); color: var(--blue); }
+
+  .t-price { font-weight: 800; font-size: 14px; white-space: nowrap; letter-spacing: -0.01em; }
+  .t-price.in-budget { color: var(--green); }
+  .t-price-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+
+  .t-cond { font-weight: 600; color: var(--ink); font-size: 12.1px; }
+  .t-cond-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .t-date { font-weight: 700; white-space: nowrap; }
+  .t-date.ready { color: var(--green); }
+  .t-date-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+
+  .delta {
+    display: inline-block; font-size: 11px; font-weight: 700; line-height: 1.3;
+    padding: 3px 7px; border-radius: 7px;
+  }
+  .delta.win { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line); }
+  .delta.blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-line); }
+
+  .pdf-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 6px 10px; border-radius: 8px; background: var(--ink); color: #fff;
+    text-decoration: none; font-size: 12px; font-weight: 700; white-space: nowrap;
+    transition: 0.12s;
+  }
+  .pdf-link:hover { background: #2d3542; }
+
+  .notes {
+    padding: 10px 14px 2px; font-size: 11.4px; color: var(--muted); line-height: 1.45;
+  }
+
+  .sec-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    margin: 18px 2px 10px;
+  }
+  .sec-head h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .sec-head span { font-size: 12px; color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .lot {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .lot.base-card { border-color: #d5e7da; }
+  .lot.inst-card { border-color: #d3e0fb; }
+  .lot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .lot-title { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+  .lot-loc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .lot-price { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-top: 6px; line-height: 1.1; }
+  .lot-price.in-budget { color: var(--green); }
+  .lot-pay { font-size: 12.4px; color: var(--ink); font-weight: 600; margin-top: 3px; }
+  .lot-cmp {
+    font-size: 11.8px; font-weight: 600; margin-top: 6px; padding: 6px 8px;
+    border-radius: 8px; line-height: 1.35;
+  }
+  .lot-cmp.win { background: var(--green-bg); color: var(--green); }
+  .lot-cmp.blue { background: var(--blue-bg); color: var(--blue); }
+
+  .specs { display: flex; flex-wrap: wrap; gap: 5px; }
+  .specs span {
+    font-size: 11.4px; font-weight: 600; color: #374151;
+    background: #f2f4f8; padding: 3px 8px; border-radius: 7px;
+  }
+
+  .btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; padding: 9.5px 12px; border-radius: 10px;
+    background: var(--ink); color: #fff; text-decoration: none;
+    font-size: 13px; font-weight: 700; transition: 0.15s;
+  }
+  .btn:hover { background: #2d3542; }
+
+  .cta {
+    margin-top: 16px; background: var(--green-bg); border: 1px solid var(--green-line);
+    border-radius: var(--r); padding: 15px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .cta-t { font-size: 13.5px; color: #144326; font-weight: 600; max-width: 640px; }
+  .cta-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 11px 18px; border-radius: 10px; background: var(--green); color: #fff;
+    text-decoration: none; font-size: 13.5px; font-weight: 700; white-space: nowrap;
+  }
+  footer {
+    margin-top: 14px; font-size: 11px; color: var(--muted); text-align: center;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 780px) {
+    .scroll-hint { display: inline; }
+    .cards { grid-template-columns: 1fr; }
+    .cta-btn { width: 100%; }
+    table.cmp th:first-child, table.cmp td:first-child { max-width: 170px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="head-meta">
+      <span>11.12.2026</span>
+      <span>Денис Тарасов · «Адвекс Юнит»</span>
+    </div>
+    <h1>6 квартир в СПб · Пешком до метро (10–15 мин)</h1>
+    <p>Только жилые квартиры (без апартов) у новых застройщиков: 3 варианта 8,23–8,81 млн ₽ и 3 варианта в цену «Астры» с сильными рассрочками.</p>
+  </header>
+
+  <section class="box">
+    <div class="box-top">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all" onclick="setFilter('all', this)">Все (6)</button>
+        <button class="tab" data-filter="base" onclick="setFilter('base', this)">8,23–8,81 млн (3)</button>
+        <button class="tab" data-filter="inst" onclick="setFilter('inst', this)">С рассрочкой ~9,7–9,8 млн (3)</button>
+      </div>
+      <span class="scroll-hint">Листайте таблицу влево →</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>ЖК / метро пешком</th>
+            <th>Цена 100%</th>
+            <th>Рассрочка / условия</th>
+            <th>Сдача / ключи</th>
+            <th>Отделка / м²</th>
+            <th>Ключевой факт</th>
+            <th>PDF</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-row" data-group="base"><td colspan="7">Пешком до метро (10–15 мин) · бюджет 8,23–8,81 млн ₽</td></tr>
+
+          <tr class="data-row" data-cat="base">
+            <td>
+              <div class="t-name">ЖК «Витебский парк» <span class="badge new">ПИК</span></div>
+              <div class="t-sub">м. «Обводный канал» 15 мин пешком · 4/16 эт.</div>
+            </td>
+            <td>
+              <div class="t-price in-budget">8,23 млн ₽</div>
+              <div class="t-price-sub">до 21.12 (−5%) · 2 эт. от 8,20 млн</div>
+            </td>
+            <td>
+              <div class="t-cond">10/90 (4 мес.) · 20/80 (6 мес.)</div>
+              <div class="t-cond-sub">от 8,66 млн · 0 ₽/мес</div>
+            </td>
+            <td>
+              <div class="t-date">4 кв. 2029</div>
+              <div class="t-date-sub">сдача 3 кв. 2029</div>
+            </td>
+            <td>
+              <div class="t-cond">Чистовая</div>
+              <div class="t-cond-sub">23,0 м² · монолит</div>
+            </td>
+            <td><span class="delta win">Цена Бульвара Грина + чистовая + центр</span></td>
+            <td><a class="pdf-link" href="pdf/m1.pdf" target="_blank">PDF</a></td>
+          </tr>
+
+          <tr class="data-row" data-cat="base">
+            <td>
+              <div class="t-name">ЖК «Гений» <span class="badge new">RBI</span></div>
+              <div class="t-sub">м. «Улица Дыбенко» 10 мин пешком · 3/14 эт.</div>
+            </td>
+            <td>
+              <div class="t-price in-budget">8,52 млн ₽</div>
+              <div class="t-price-sub">367 тыс./м²</div>
+            </td>
+            <td>
+              <div class="t-cond">25/25/50 до 03.2028</div>
+              <div class="t-cond-sub">от базы 10,02 млн · 0 ₽/мес</div>
+            </td>
+            <td>
+              <div class="t-date">4 кв. 2028</div>
+              <div class="t-date-sub">сдача 2 кв. 2028</div>
+            </td>
+            <td>
+              <div class="t-cond">Подчистовая</div>
+              <div class="t-cond-sub">23,2 м² · ванна</div>
+            </td>
+            <td><span class="delta win">Монолит в цену Морской мили (−1,23 млн к Астре)</span></td>
+            <td><a class="pdf-link" href="pdf/m0.pdf" target="_blank">PDF</a></td>
+          </tr>
+
+          <tr class="data-row" data-cat="base">
+            <td>
+              <div class="t-name">ЖК «Прагма Сити» <span class="badge new">СК Прагма</span></div>
+              <div class="t-sub">м. «Парнас» 10 мин пешком · 5/23 эт.</div>
+            </td>
+            <td>
+              <div class="t-price in-budget">8,81 млн ₽</div>
+              <div class="t-price-sub">333 тыс./м² · ДКП</div>
+            </td>
+            <td>
+              <div class="t-cond">100% оплата</div>
+              <div class="t-cond-sub">White Box в подарок</div>
+            </td>
+            <td>
+              <div class="t-date ready">Сдан</div>
+              <div class="t-date-sub">заселён · ключи сразу</div>
+            </td>
+            <td>
+              <div class="t-cond">Подчистовая</div>
+              <div class="t-cond-sub">26,5 м² + балкон</div>
+            </td>
+            <td><span class="delta win">Сданный дом у метро · −938 тыс. к Астре</span></td>
+            <td><a class="pdf-link" href="pdf/m2.pdf" target="_blank">PDF</a></td>
+          </tr>
+
+          <tr class="group-row inst-grp" data-group="inst"><td colspan="7">В цену «Астры Континенталь» (~9,7–9,8 млн ₽) · сильные рассрочки и пешком до метро</td></tr>
+
+          <tr class="data-row" data-cat="inst">
+            <td>
+              <div class="t-name">ЖК «Гранат» <span class="badge blue">РСТИ</span></div>
+              <div class="t-sub">м. «Бухарестская» 15 мин пешком · 11/13 эт.</div>
+            </td>
+            <td>
+              <div class="t-price">9,73 млн ₽</div>
+              <div class="t-price-sub">базовая 12,18 млн</div>
+            </td>
+            <td>
+              <div class="t-cond">Взнос 20% → 1-й год 0 ₽/мес</div>
+              <div class="t-cond-sub">далее 25 тыс./мес до 05.2029 · 50/50 0 ₽/мес</div>
+            </td>
+            <td>
+              <div class="t-date">4 кв. 2029</div>
+              <div class="t-date-sub">сдача 2 кв. 2029</div>
+            </td>
+            <td>
+              <div class="t-cond">Чистовая</div>
+              <div class="t-cond-sub">19,16 м² · 2,73 м</div>
+            </td>
+            <td><span class="delta blue">11-й эт. + чистовая + рассрочка 2,5 года</span></td>
+            <td><a class="pdf-link" href="pdf/m4.pdf" target="_blank">PDF</a></td>
+          </tr>
+
+          <tr class="data-row" data-cat="inst">
+            <td>
+              <div class="t-name">ЖК «Оптимист» <span class="badge blue">ГК ПСК</span></div>
+              <div class="t-sub">м. «Бухарестская» 10 мин пешком · 3/12 эт.</div>
+            </td>
+            <td>
+              <div class="t-price">9,74 млн ₽</div>
+              <div class="t-price-sub">подчистовая 9,62 млн</div>
+            </td>
+            <td>
+              <div class="t-cond">30/70 (6 мес.) · 50/50 до 09.2028</div>
+              <div class="t-cond-sub">5×20% до 09.2028 · 0 ₽/мес</div>
+            </td>
+            <td>
+              <div class="t-date">2 кв. 2029</div>
+              <div class="t-date-sub">сдача 4 кв. 2028</div>
+            </td>
+            <td>
+              <div class="t-cond">Чистовая</div>
+              <div class="t-cond-sub">21,58 м² · пот. 2,89 м</div>
+            </td>
+            <td><span class="delta blue">3-й эт. + чистовая + 0 ₽/мес до 09.2028</span></td>
+            <td><a class="pdf-link" href="pdf/m3.pdf" target="_blank">PDF</a></td>
+          </tr>
+
+          <tr class="data-row" data-cat="inst">
+            <td>
+              <div class="t-name">ЖК «Аквилон Ливз» <span class="badge blue">Аквилон</span></div>
+              <div class="t-sub">м. «Звёздная» 15 мин пешком · 12/12 эт.</div>
+            </td>
+            <td>
+              <div class="t-price">9,80 млн ₽</div>
+              <div class="t-price-sub">373 тыс./м² · ДКП</div>
+            </td>
+            <td>
+              <div class="t-cond">5/95 на 6 мес. за 9,80 млн</div>
+              <div class="t-cond-sub">взнос 490 тыс. · 0 ₽/мес (до 31.12)</div>
+            </td>
+            <td>
+              <div class="t-date ready">Сдан</div>
+              <div class="t-date-sub">заселён · ключи сразу</div>
+            </td>
+            <td>
+              <div class="t-cond">Подчистовая</div>
+              <div class="t-cond-sub">25,0 м² · пот. 3,17 м</div>
+            </td>
+            <td><span class="delta blue">Готовый дом + 3,17 м + вход всего 490 тыс.</span></td>
+            <td><a class="pdf-link" href="pdf/m5.pdf" target="_blank">PDF</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notes">
+      Цены, наличие квартир и акции застройщиков проверены 11.12.2026. Подробные расчёты рассрочек и оригинальные планировки — в PDF по каждому объекту.
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <h2>Карточки и презентации PDF</h2>
+    <span>1 объект = 1 файл с планировкой и фасадом</span>
+  </div>
+
+  <div class="cards">
+    <article class="lot base-card" data-cat="base">
+      <div>
+        <div class="lot-top">
+          <div>
+            <div class="lot-title">ЖК «Витебский парк» · 23,0 м²</div>
+            <div class="lot-loc">ПИК · пр-кт Лиговский · м. «Обводный канал» 15 мин пешком</div>
+          </div>
+          <span class="badge new">8,23 млн</span>
+        </div>
+        <div class="lot-price in-budget">8 231 179 ₽</div>
+        <div class="lot-pay">По акции ЗИМА5 (−5% до 21.12) · рассрочка 10/90 и 20/80 от 8,66 млн (0 ₽/мес)</div>
+        <div class="lot-cmp win">Цена «Бульвара Грина», но с чистовой отделкой и в 15 минутах пешком от центра.</div>
+      </div>
+      <div>
+        <div class="specs"><span>4/16 эт.</span><span>Чистовая</span><span>Ключи 4 кв. 2029</span></div>
+        <a class="btn" style="margin-top:9px" href="pdf/m1.pdf" target="_blank">Открыть PDF (планировка + расчёт)</a>
+      </div>
+    </article>
+
+    <article class="lot base-card" data-cat="base">
+      <div>
+        <div class="lot-top">
+          <div>
+            <div class="lot-title">ЖК «Гений» · 23,2 м²</div>
+            <div class="lot-loc">RBI · пр-кт Большевиков · м. «Улица Дыбенко» 10 мин пешком</div>
+          </div>
+          <span class="badge new">10 мин</span>
+        </div>
+        <div class="lot-price in-budget">8 519 356 ₽</div>
+        <div class="lot-pay">Рассрочка 25/25/50 до 30.03.2028 (от базы 10,02 млн, 0 ₽/мес)</div>
+        <div class="lot-cmp win">В одну цену с «Морской милей», но монолит и на 1,23 млн ниже «Астры».</div>
+      </div>
+      <div>
+        <div class="specs"><span>3/14 эт.</span><span>Подчистовая</span><span>Ключи 4 кв. 2028</span></div>
+        <a class="btn" style="margin-top:9px" href="pdf/m0.pdf" target="_blank">Открыть PDF (планировка + расчёт)</a>
+      </div>
+    </article>
+
+    <article class="lot base-card" data-cat="base">
+      <div>
+        <div class="lot-top">
+          <div>
+            <div class="lot-title">ЖК «Прагма Сити» · 26,5 м²</div>
+            <div class="lot-loc">СК Прагма · Выборгский р-н · м. «Парнас» 10 мин пешком</div>
+          </div>
+          <span class="badge new">Сдан</span>
+        </div>
+        <div class="lot-price in-budget">8 812 529 ₽</div>
+        <div class="lot-pay">ДКП · White Box в подарок при 100% оплате · ключи сразу</div>
+        <div class="lot-cmp win">Готовый дом у метро: 26,5 м² + балкон, ремонт и запуск в аренду сразу.</div>
+      </div>
+      <div>
+        <div class="specs"><span>5/23 эт.</span><span>Подчистовая</span><span>Сдан и заселён</span></div>
+        <a class="btn" style="margin-top:9px" href="pdf/m2.pdf" target="_blank">Открыть PDF (планировка + расчёт)</a>
+      </div>
+    </article>
+
+    <article class="lot inst-card" data-cat="inst">
+      <div>
+        <div class="lot-top">
+          <div>
+            <div class="lot-title">ЖК «Гранат» · 19,16 м²</div>
+            <div class="lot-loc">РСТИ · ул. Фучика · м. «Бухарестская» 15 мин пешком</div>
+          </div>
+          <span class="badge blue">2,5 года</span>
+        </div>
+        <div class="lot-price">9 725 846 ₽</div>
+        <div class="lot-pay">Взнос 20%: 1-й год 0 ₽/мес, далее 25 тыс./мес до 05.2029 (или 50/50 0 ₽/мес)</div>
+        <div class="lot-cmp blue">В цену «Астры» (1 эт.), но 11-й этаж, чистовая отделка и длинная рассрочка.</div>
+      </div>
+      <div>
+        <div class="specs"><span>11/13 эт.</span><span>Чистовая</span><span>Ключи 4 кв. 2029</span></div>
+        <a class="btn" style="margin-top:9px" href="pdf/m4.pdf" target="_blank">Открыть PDF (планировка + расчёт)</a>
+      </div>
+    </article>
+
+    <article class="lot inst-card" data-cat="inst">
+      <div>
+        <div class="lot-top">
+          <div>
+            <div class="lot-title">ЖК «Оптимист» · 21,58 м²</div>
+            <div class="lot-loc">ГК ПСК · ул. Фучика · м. «Бухарестская» 10 мин пешком</div>
+          </div>
+          <span class="badge blue">0 ₽/мес</span>
+        </div>
+        <div class="lot-price">9 743 370 ₽</div>
+        <div class="lot-pay">30/70 (6 мес.) по 100% цене или 50/50 и 5×20 до 09.2028 (10,32 млн, 0 ₽/мес)</div>
+        <div class="lot-cmp blue">В цену «Астры», но 3-й этаж, потолки 2,89 м, чистовая и 0 ₽/мес до 09.2028.</div>
+      </div>
+      <div>
+        <div class="specs"><span>3/12 эт.</span><span>Чистовая</span><span>Потолки 2,89 м</span><span>Ключи 2 кв. 2029</span></div>
+        <a class="btn" style="margin-top:9px" href="pdf/m3.pdf" target="_blank">Открыть PDF (планировка + расчёт)</a>
+      </div>
+    </article>
+
+    <article class="lot inst-card" data-cat="inst">
+      <div>
+        <div class="lot-top">
+          <div>
+            <div class="lot-title">ЖК «Аквилон Ливз» · 25,0 м²</div>
+            <div class="lot-loc">Аквилон · Московский р-н · м. «Звёздная» 15 мин пешком</div>
+          </div>
+          <span class="badge blue">Сдан · 5/95</span>
+        </div>
+        <div class="lot-price">9 799 367 ₽</div>
+        <div class="lot-pay">Рассрочка 5/95 на 6 мес. по той же цене (взнос 490 тыс. ₽, 0 ₽/мес, до 31.12)</div>
+        <div class="lot-cmp blue">В цену «Астры», но дом уже сдан, 12-й этаж с потолками 3,17 м и вход 490 тыс. ₽.</div>
+      </div>
+      <div>
+        <div class="specs"><span>12/12 эт.</span><span>Потолки 3,17 м</span><span>Подчистовая</span><span>Сдан и заселён</span></div>
+        <a class="btn" style="margin-top:9px" href="pdf/m5.pdf" target="_blank">Открыть PDF (планировка + расчёт)</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="cta">
+    <div class="cta-t">Напишите, какой из 6 комплексов интересен — проверю этажи, наличие и точный график рассрочки по выбранной квартире.</div>
+    <a class="cta-btn" href="https://t.me/TarasovDenis_spb" target="_blank">Написать в Telegram</a>
+  </div>
+
+  <footer>
+    Денис Тарасов · Агентство недвижимости «Адвекс Пушкин (Юнит)» · +7 (965) 071-10-01 · 11.12.2026
+  </footer>
+</div>
+
+<script>
+function setFilter(cat, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('tr.data-row, article.lot').forEach(el => {
+    el.classList.toggle('hidden', cat !== 'all' && el.dataset.cat !== cat);
+  });
+  document.querySelectorAll('tr.group-row').forEach(el => {
+    el.classList.toggle('hidden', cat !== 'all' && el.dataset.group !== cat);
+  });
+}
+</script>
+</body>
+</html>
