@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>7 квартир в Санкт-Петербурге · Сравнение условий</title>
+<title>7 квартир в Санкт-Петербурге · Сравнение по фактам</title>
 <style>
   :root {
     --bg: #f5f6f8;
@@ -15,10 +15,9 @@
     --green: #166534;
     --green-bg: #eef8f1;
     --green-line: #c6e6d0;
-    --blue: #1d4ed8;
-    --blue-bg: #eff4ff;
     --amber: #92400e;
     --amber-bg: #fef7ec;
+    --amber-line: #f6dfb8;
     --r: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +28,7 @@
     line-height: 1.38;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 1020px; width: 100%; margin: 0 auto; padding: 14px 12px 36px; }
+  .wrap { max-width: 1080px; width: 100%; margin: 0 auto; padding: 14px 12px 36px; }
 
   /* Компактная шапка */
   .head { margin-bottom: 12px; padding: 0 2px; }
@@ -63,7 +62,7 @@
   .tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table.cmp {
     width: 100%; border-collapse: separate; border-spacing: 0;
-    min-width: 780px; font-size: 12.8px;
+    min-width: 860px; font-size: 12.6px;
   }
   table.cmp thead th {
     text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase;
@@ -73,6 +72,9 @@
   table.cmp tbody tr.group-row td {
     background: #f2f5f9; color: #3b4452; font-size: 11.5px; font-weight: 700;
     padding: 6px 12px; border-bottom: 1px solid var(--line); letter-spacing: 0.01em;
+  }
+  table.cmp tbody tr.group-row.new-grp td {
+    background: var(--green-bg); color: var(--green); border-bottom-color: var(--green-line);
   }
   table.cmp tbody td {
     padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: middle;
@@ -91,7 +93,7 @@
   table.cmp thead th:first-child { z-index: 3; }
 
   .t-name { font-weight: 700; color: var(--ink); font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .t-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .t-sub { font-size: 11.4px; color: var(--muted); margin-top: 2px; }
   .badge {
     display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px;
     border-radius: 999px; white-space: nowrap;
@@ -104,11 +106,19 @@
   .t-price.in-budget { color: var(--green); }
   .t-price-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; }
 
-  .t-cond { font-weight: 600; color: var(--ink); font-size: 12.2px; }
+  .t-cond { font-weight: 600; color: var(--ink); font-size: 12.1px; }
   .t-cond-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
   .t-date { font-weight: 700; white-space: nowrap; }
+  .t-date.ready { color: var(--green); }
   .t-date-sub { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+
+  .delta {
+    display: inline-block; font-size: 11px; font-weight: 700; line-height: 1.3;
+    padding: 3px 7px; border-radius: 7px;
+  }
+  .delta.win { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line); }
+  .delta.warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-line); }
 
   .pdf-link {
     display: inline-flex; align-items: center; justify-content: center;
@@ -119,7 +129,7 @@
   .pdf-link:hover { background: #2d3542; }
 
   .notes {
-    padding: 10px 14px 2px; font-size: 11.5px; color: var(--muted); line-height: 1.45;
+    padding: 10px 14px 2px; font-size: 11.4px; color: var(--muted); line-height: 1.45;
     display: flex; flex-direction: column; gap: 4px;
   }
 
@@ -136,18 +146,24 @@
     background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
     padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
   }
+  .lot.new-card { border-color: #d5e7da; }
   .lot.seen { background: #fbfcfd; border-style: dashed; }
   .lot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .lot-title { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.25; }
   .lot-loc { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .lot-price { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; margin-top: 6px; line-height: 1.1; }
   .lot-price.in-budget { color: var(--green); }
-  .lot-pay { font-size: 12.5px; color: var(--ink); font-weight: 600; margin-top: 3px; }
-  .lot-extra { font-size: 11.8px; color: var(--muted); margin-top: 3px; line-height: 1.38; }
+  .lot-pay { font-size: 12.4px; color: var(--ink); font-weight: 600; margin-top: 3px; }
+  .lot-cmp {
+    font-size: 11.8px; font-weight: 600; margin-top: 6px; padding: 6px 8px;
+    border-radius: 8px; line-height: 1.35;
+  }
+  .lot-cmp.win { background: var(--green-bg); color: var(--green); }
+  .lot-cmp.warn { background: var(--amber-bg); color: var(--amber); }
 
   .specs { display: flex; flex-wrap: wrap; gap: 5px; }
   .specs span {
-    font-size: 11.5px; font-weight: 600; color: #374151;
+    font-size: 11.4px; font-weight: 600; color: #374151;
     background: #f2f4f8; padding: 3px 8px; border-radius: 7px;
   }
 
@@ -165,7 +181,7 @@
     border-radius: var(--r); padding: 15px;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
   }
-  .cta-t { font-size: 13.5px; color: #144326; font-weight: 600; max-width: 620px; }
+  .cta-t { font-size: 13.5px; color: #144326; font-weight: 600; max-width: 640px; }
   .cta-btn {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 11px 18px; border-radius: 10px; background: var(--green); color: #fff;
@@ -177,11 +193,11 @@
 
   .hidden { display: none !important; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 780px) {
     .scroll-hint { display: inline; }
     .cards { grid-template-columns: 1fr; }
     .cta-btn { width: 100%; }
-    table.cmp th:first-child, table.cmp td:first-child { max-width: 175px; }
+    table.cmp th:first-child, table.cmp td:first-child { max-width: 170px; }
   }
 </style>
 </head>
@@ -192,8 +208,8 @@
       <span>11.12.2026</span>
       <span>Денис Тарасов · «Адвекс Юнит»</span>
     </div>
-    <h1>7 квартир в Санкт-Петербурге · Сводка по фактам</h1>
-    <p>4 новых варианта в бюджете 6,3–8,2 млн ₽ и 3 комплекса, которые Вы уже смотрели. Планировки и фасады — в PDF.</p>
+    <h1>7 квартир в Санкт-Петербурге · Сравнение по фактам</h1>
+    <p>4 новых жилых варианта (5,83–8,52 млн ₽) в прямом сравнении с 3 комплексами, которые Вы уже смотрели. Планировки и фасады — в PDF.</p>
   </header>
 
   <!-- 1. ПЕРВЫЙ ЭКРАН: Сводная таблица сухих фактов -->
@@ -213,36 +229,38 @@
           <tr>
             <th>Вариант / локация</th>
             <th>Цена 100%</th>
-            <th>Условия / рассрочка</th>
+            <th>Рассрочка / условия</th>
             <th>Сдача / ключи</th>
-            <th>Отделка / площадь</th>
-            <th>Презентация</th>
+            <th>Отделка / м²</th>
+            <th>Сравнение по фактам</th>
+            <th>PDF</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="group-row" data-group="new"><td colspan="6">Новые варианты в Санкт-Петербурге (жилые квартиры, бюджет 6,3–8,2 млн ₽)</td></tr>
+          <tr class="group-row new-grp" data-group="new"><td colspan="7">Новые варианты в Санкт-Петербурге (жилые квартиры, 5,83–8,52 млн ₽)</td></tr>
 
           <tr class="data-row" data-cat="new">
             <td>
               <div class="t-name">Вариант 1 <span class="badge new">Московский</span></div>
-              <div class="t-sub">м. «Звёздная» 18 мин тр. · 4/5 эт.</div>
+              <div class="t-sub">м. «Московская» 20 мин тр. · 3/5 эт.</div>
             </td>
             <td>
-              <div class="t-price in-budget">6,30 млн ₽</div>
-              <div class="t-price-sub">от 6,05 млн (1 эт.) · 1К от 7,90 млн</div>
+              <div class="t-price in-budget">5,83 млн ₽</div>
+              <div class="t-price-sub">266 тыс./м² · 1 эт. от 5,64 млн</div>
             </td>
             <td>
-              <div class="t-cond">50/50 по цене 100% · 0 ₽/мес</div>
-              <div class="t-cond-sub">взнос 3,15 млн · остаток в 4 кв. 2027</div>
+              <div class="t-cond">30/70 (6 мес.) · 0 ₽/мес</div>
+              <div class="t-cond-sub">50/50 или 5×20 до ввода (6,17 млн)</div>
             </td>
             <td>
-              <div class="t-date">1 кв. 2028</div>
-              <div class="t-date-sub">ключи 3 кв. 2028</div>
+              <div class="t-date">4 кв. 2028</div>
+              <div class="t-date-sub">ключи 2 кв. 2029</div>
             </td>
             <td>
-              <div class="t-cond">Чистовая «под ключ»</div>
-              <div class="t-cond-sub">22,07 м² · лоджия · 2,77 м</div>
+              <div class="t-cond">Чистовая в цене</div>
+              <div class="t-cond-sub">21,87 м² · балкон · 2,75 м</div>
             </td>
+            <td><span class="delta win">−2,72 млн от Морской мили · чистовая</span></td>
             <td><a class="pdf-link" href="./pdf/v1.pdf" target="_blank" rel="noopener">PDF →</a></td>
           </tr>
 
@@ -253,10 +271,10 @@
             </td>
             <td>
               <div class="t-price in-budget">7,25 млн ₽</div>
-              <div class="t-price-sub">скидка до 27% от 9,93 млн</div>
+              <div class="t-price-sub">скидка до 27% от 9,93 млн до 31.12</div>
             </td>
             <td>
-              <div class="t-cond">100% оплата до 31.12.2026</div>
+              <div class="t-cond">100% оплата (акция)</div>
               <div class="t-cond-sub">рассрочка от базовой ~9,53 млн</div>
             </td>
             <td>
@@ -267,58 +285,61 @@
               <div class="t-cond">Подчистовая + ПВУ</div>
               <div class="t-cond-sub">18,19 м² · монолит · 2,70 м</div>
             </td>
+            <td><span class="delta win">−950 тыс. и −6 мес. к Бульвару Грина</span></td>
             <td><a class="pdf-link" href="./pdf/v2.pdf" target="_blank" rel="noopener">PDF →</a></td>
           </tr>
 
           <tr class="data-row" data-cat="new">
             <td>
-              <div class="t-name">Вариант 3 <span class="badge new">Невский</span></div>
-              <div class="t-sub">м. «Улица Дыбенко» 20 мин пеш. · 6/22 эт.</div>
+              <div class="t-name">Вариант 3 <span class="badge new">Приморский · Сдан</span></div>
+              <div class="t-sub">м. «Комендантский пр.» 25 мин тр. · 8/13 эт.</div>
             </td>
             <td>
-              <div class="t-price in-budget">8,10 млн ₽</div>
-              <div class="t-price-sub">в прайсе есть доп. акция −10%</div>
+              <div class="t-price in-budget">7,76 млн ₽</div>
+              <div class="t-price-sub">289 тыс./м² · скидка 23% учтена</div>
             </td>
             <td>
-              <div class="t-cond">30/70 (6 мес.) · 50/50 до ввода</div>
-              <div class="t-cond-sub">итог ~7,70 млн · 0 ₽/мес</div>
+              <div class="t-cond">100% оплата (ДКП)</div>
+              <div class="t-cond-sub">рассрочка 5×20 до 05.2028 (~9,02 млн)</div>
             </td>
             <td>
-              <div class="t-date">4 кв. 2027</div>
-              <div class="t-date-sub">ключи 4 кв. 2028</div>
+              <div class="t-date ready">Дом сдан</div>
+              <div class="t-date-sub">заселён · ключи сразу</div>
             </td>
             <td>
-              <div class="t-cond">Чистовая (светлая)</div>
-              <div class="t-cond-sub">21,10 м² · панель · 2,70 м</div>
+              <div class="t-cond">Без отделки</div>
+              <div class="t-cond-sub">26,90 м² · лоджия · 2,74 м</div>
             </td>
+            <td><span class="delta win">Ключи сразу · +5,2 м² · −790 тыс. от М. мили</span></td>
             <td><a class="pdf-link" href="./pdf/v3.pdf" target="_blank" rel="noopener">PDF →</a></td>
           </tr>
 
           <tr class="data-row" data-cat="new">
             <td>
-              <div class="t-name">Вариант 4 <span class="badge new">У Невы · Бизнес</span></div>
-              <div class="t-sub">м. «Улица Дыбенко» 10 мин тр. · 3/18 эт.</div>
+              <div class="t-name">Вариант 4 <span class="badge new">Невский · Метро</span></div>
+              <div class="t-sub">м. «Улица Дыбенко» 10 мин пеш. · 3/14 эт.</div>
             </td>
             <td>
-              <div class="t-price in-budget">8,17 млн ₽</div>
-              <div class="t-price-sub">видовая на Неву · 100%</div>
+              <div class="t-price in-budget">8,52 млн ₽</div>
+              <div class="t-price-sub">367 тыс./м² · скидка 15%</div>
             </td>
             <td>
-              <div class="t-cond">10 / 20 / 70 · взнос 817 тыс. ₽</div>
-              <div class="t-cond-sub">по цене 100% · 0 ₽/мес</div>
+              <div class="t-cond">100% или 25/25/50</div>
+              <div class="t-cond-sub">рассрочка до 03.2028 от базовой</div>
             </td>
             <td>
-              <div class="t-date">3 кв. 2027</div>
-              <div class="t-date-sub">ключи 3 кв. 2028</div>
+              <div class="t-date">2 кв. 2028</div>
+              <div class="t-date-sub">ключи 4 кв. 2028</div>
             </td>
             <td>
               <div class="t-cond">Подчистовая</div>
-              <div class="t-cond-sub">19,94 м² · кирп.-мон. · 2,82 м</div>
+              <div class="t-cond-sub">23,20 м² · монолит · 2,73 м</div>
             </td>
+            <td><span class="delta win">−1,23 млн от Астры · монолит в 10 мин пеш.</span></td>
             <td><a class="pdf-link" href="./pdf/v4.pdf" target="_blank" rel="noopener">PDF →</a></td>
           </tr>
 
-          <tr class="group-row" data-group="seen"><td colspan="6">Комплексы, которые Вы уже смотрели (актуальные остатки на 11.12.2026)</td></tr>
+          <tr class="group-row" data-group="seen"><td colspan="7">Комплексы, которые Вы уже смотрели (актуальные остатки на 11.12.2026)</td></tr>
 
           <tr class="data-row seen" data-cat="seen">
             <td>
@@ -327,10 +348,10 @@
             </td>
             <td>
               <div class="t-price">8,55 млн ₽</div>
-              <div class="t-price-sub">студии по 6 млн проданы</div>
+              <div class="t-price-sub">393 тыс./м² · корп. 8</div>
             </td>
             <td>
-              <div class="t-cond">30/70 на 6 мес. · 0 ₽/мес</div>
+              <div class="t-cond">30/70 (6 мес.) · 0 ₽/мес</div>
               <div class="t-cond-sub">взнос 2,44 млн · итог ~8,12 млн</div>
             </td>
             <td>
@@ -341,6 +362,7 @@
               <div class="t-cond">Чистовая (светлая)</div>
               <div class="t-cond-sub">21,74 м² · панель · 2,55 м</div>
             </td>
+            <td><span class="delta warn">Лоты по 6 млн проданы · панель 2,55 м</span></td>
             <td><a class="pdf-link" href="./pdf/v5.pdf" target="_blank" rel="noopener">PDF →</a></td>
           </tr>
 
@@ -365,6 +387,7 @@
               <div class="t-cond">Подчистовая*</div>
               <div class="t-cond-sub">21,47 м² · чистовая +1,29 млн</div>
             </td>
+            <td><span class="delta warn">Ключи 4 кв. 2029 · чистовая +1,29 млн</span></td>
             <td><a class="pdf-link" href="./pdf/v6.pdf" target="_blank" rel="noopener">PDF →</a></td>
           </tr>
 
@@ -375,7 +398,7 @@
             </td>
             <td>
               <div class="t-price">9,75 млн ₽**</div>
-              <div class="t-price-sub">2030 г. от 9,55 · переуступка 9,40</div>
+              <div class="t-price-sub">448 тыс./м² · 2030 г. от 9,55</div>
             </td>
             <td>
               <div class="t-cond">5×20 (прямой договор)</div>
@@ -389,6 +412,7 @@
               <div class="t-cond">Чистовая «под ключ»</div>
               <div class="t-cond-sub">21,75 м² · кирп.-мон. · 2,77 м</div>
             </td>
+            <td><span class="delta warn">+1,25 млн к бюджету · 1-й этаж</span></td>
             <td><a class="pdf-link" href="./pdf/v7.pdf" target="_blank" rel="noopener">PDF →</a></td>
           </tr>
         </tbody>
@@ -396,7 +420,7 @@
     </div>
 
     <div class="notes">
-      <div>* ЖК «Бульвар Грина»: 10,11 млн ₽ в прайсе; с двумя декабрьскими скидками по −10% при 100% оплате — ориентир ~8,19–8,20 млн ₽ (дозаказ чистовой отделки у застройщика +1 288 200 ₽).</div>
+      <div>* ЖК «Бульвар Грина»: 10,11 млн ₽ в прайсе; с двумя декабрьскими скидками по −10% при 100% оплате ориентир ~8,19–8,20 млн ₽ (дозаказ чистовой отделки +1 288 200 ₽).</div>
       <div>** ЖК «Астра Континенталь»: 9,75 млн ₽ — прямой договор от застройщика в корп. 4 (ключи 4 кв. 2028); корп. 6.1 (сдача 2 кв. 2030) — от 9,55 млн ₽; 9,40 млн ₽ — переуступка от физлица.</div>
     </div>
   </section>
@@ -408,29 +432,29 @@
   </div>
 
   <section class="cards">
-    <article class="lot" data-cat="new">
+    <article class="lot new-card" data-cat="new">
       <div>
         <div class="lot-top">
           <div>
-            <div class="lot-title">Вариант 1 · Студия 22,07 м²</div>
-            <div class="lot-loc">Московский р-н · м. «Звёздная» 18 мин транспортом</div>
+            <div class="lot-title">Вариант 1 · Студия 21,87 м²</div>
+            <div class="lot-loc">Московский р-н · м. «Московская» 20 мин транспортом</div>
           </div>
-          <span class="badge new">Новый</span>
+          <span class="badge new">Новый · Старт 11.2026</span>
         </div>
-        <div class="lot-price in-budget">6 300 003 ₽</div>
-        <div class="lot-pay">Рассрочка 50/50 по цене 100% оплаты · 0 ₽/мес</div>
-        <div class="lot-extra">В проекте также есть 1-й этаж от 6,05 млн ₽, сданные студии от 6,75 млн ₽ и 1-комнатные (от 30,9 м²) от 7,90 млн ₽.</div>
+        <div class="lot-price in-budget">5 825 511 ₽</div>
+        <div class="lot-pay">Рассрочка 30/70 (6 мес.) по цене 100% · 50/50 и 5×20 до ввода (6,17 млн), 0 ₽/мес</div>
+        <div class="lot-cmp win">На 2,72 млн ₽ ниже ЖК «Морская миля» (и ниже ушедших студий по 6 млн) уже с чистовой отделкой и балконом 4 м². Есть 1-й этаж со сдачей 2 кв. 2027 от 5,64 млн ₽.</div>
       </div>
       <div class="specs">
-        <span>4/5 эт. · лоджия</span>
-        <span>Чистовая «под ключ»</span>
-        <span>Потолки 2,77 м</span>
-        <span>Ключи 3 кв. 2028</span>
+        <span>3/5 эт. · балкон</span>
+        <span>Чистовая в цене</span>
+        <span>Кирп.-мон. · 2,75 м</span>
+        <span>Ключи 2 кв. 2029</span>
       </div>
       <a class="btn" href="./pdf/v1.pdf" target="_blank" rel="noopener">Открыть PDF-презентацию →</a>
     </article>
 
-    <article class="lot" data-cat="new">
+    <article class="lot new-card" data-cat="new">
       <div>
         <div class="lot-top">
           <div>
@@ -440,58 +464,58 @@
           <span class="badge new">Новый · Бизнес</span>
         </div>
         <div class="lot-price in-budget">7 248 842 ₽</div>
-        <div class="lot-pay">100% оплата · новогодняя скидка до 27% до 31.12</div>
-        <div class="lot-extra">Монолитный бизнес-класс, центральная вентиляция, датчики протечки и умный дом. На 6 мес. раньше ключей Бульвара Грина.</div>
+        <div class="lot-pay">100% оплата · новогодняя скидка до 27% до 31.12.2026</div>
+        <div class="lot-cmp win">На том же Васильевском острове на ~950 тыс. ₽ дешевле ЖК «Бульвар Грина», на 5 мин ближе к метро и ключи на 6 месяцев раньше (2 кв. 2029). Центральная вентиляция и умный дом в базе.</div>
       </div>
       <div class="specs">
         <span>13/17 эт.</span>
         <span>Подчистовая + ПВУ</span>
-        <span>Увеличенные окна</span>
+        <span>Монолит · бизнес</span>
         <span>Ключи 2 кв. 2029</span>
       </div>
       <a class="btn" href="./pdf/v2.pdf" target="_blank" rel="noopener">Открыть PDF-презентацию →</a>
     </article>
 
-    <article class="lot" data-cat="new">
+    <article class="lot new-card" data-cat="new">
       <div>
         <div class="lot-top">
           <div>
-            <div class="lot-title">Вариант 3 · Студия 21,10 м²</div>
-            <div class="lot-loc">Невский р-н · м. «Улица Дыбенко» 20 мин пешком</div>
+            <div class="lot-title">Вариант 3 · Студия 26,90 м² (дом сдан)</div>
+            <div class="lot-loc">Приморский р-н · м. «Комендантский пр.» 25 мин транспортом</div>
           </div>
-          <span class="badge new">Новый</span>
+          <span class="badge new">Новый · Ключи сразу</span>
         </div>
-        <div class="lot-price in-budget">8 104 510 ₽</div>
-        <div class="lot-pay">Рассрочка 30/70 (6 мес.) или 50/50 до ввода — ~7,70 млн ₽ · 0 ₽/мес</div>
-        <div class="lot-extra">Обжитая локация, 10 мин транспортом до м. «Ломоносовская». В прайсе указана доп. акция −10% при 100% оплате.</div>
+        <div class="lot-price in-budget">7 763 583 ₽</div>
+        <div class="lot-pay">100% оплата (скидка 23% учтена, ДКП) · рассрочка 5×20 до 05.2028 (~9,02 млн)</div>
+        <div class="lot-cmp win">Единственный сданный и заселённый дом в подборке (0 ожидания ключей). Площадь на 5,2 м² больше конкурентов, цена на 787 тыс. ₽ ниже строящейся «Морской мили».</div>
       </div>
       <div class="specs">
-        <span>6/22 эт.</span>
-        <span>Чистовая (светлая)</span>
-        <span>Потолки 2,70 м</span>
-        <span>Ключи 4 кв. 2028</span>
+        <span>8/13 эт. · во двор</span>
+        <span>26,90 м² + лоджия</span>
+        <span>Без отделки · 2,74 м</span>
+        <span>Дом сдан</span>
       </div>
       <a class="btn" href="./pdf/v3.pdf" target="_blank" rel="noopener">Открыть PDF-презентацию →</a>
     </article>
 
-    <article class="lot" data-cat="new">
+    <article class="lot new-card" data-cat="new">
       <div>
         <div class="lot-top">
           <div>
-            <div class="lot-title">Вариант 4 · Студия 19,94 м² с видом на Неву</div>
-            <div class="lot-loc">Невский р-н, у Невы · м. «Улица Дыбенко» 10 мин транспортом</div>
+            <div class="lot-title">Вариант 4 · Студия 23,20 м² у метро</div>
+            <div class="lot-loc">Невский р-н · м. «Улица Дыбенко» 10 мин пешком</div>
           </div>
-          <span class="badge new">Новый · Бизнес</span>
+          <span class="badge new">Новый · Монолит</span>
         </div>
-        <div class="lot-price in-budget">8 165 430 ₽</div>
-        <div class="lot-pay">Рассрочка 10/20/70: взнос 816 543 ₽ · 0 ₽/мес по цене 100%</div>
-        <div class="lot-extra">Кирпично-монолитный бизнес-класс на берегу Невы рядом со строящимся Большим Смоленским мостом.</div>
+        <div class="lot-price in-budget">8 519 356 ₽</div>
+        <div class="lot-pay">100% оплата (скидка 15%) · рассрочка 25/25/50 до 03.2028 от базовой (0 ₽/мес)</div>
+        <div class="lot-cmp win">На 1,23 млн ₽ ниже «Астры Континенталь» (те же 10 мин пешком до метро, Невский р-н, ключи 4 кв. 2028) и монолит 23,2 м² в цену панельной «Морской мили».</div>
       </div>
       <div class="specs">
-        <span>3/18 эт. · вид на Неву</span>
+        <span>3/14 эт. · во двор</span>
         <span>Подчистовая</span>
-        <span>Потолки 2,82 м</span>
-        <span>Ключи 3 кв. 2028</span>
+        <span>Монолит · 2,73 м</span>
+        <span>Ключи 4 кв. 2028</span>
       </div>
       <a class="btn" href="./pdf/v4.pdf" target="_blank" rel="noopener">Открыть PDF-презентацию →</a>
     </article>
@@ -507,7 +531,7 @@
         </div>
         <div class="lot-price">8 550 342 ₽</div>
         <div class="lot-pay">Рассрочка 30/70 на 6 мес. — ~8,12 млн ₽ · 0 ₽/мес</div>
-        <div class="lot-extra">В 1–2 сданных очередях студий нет (1К от 14,02 млн). В 3-й очереди минимальная студия в витрине 8,55 млн ₽ (корп. 8, ввод 4 кв. 2026).</div>
+        <div class="lot-cmp warn">Студии по 6 млн ₽ проданы, в 1–2 сданных очередях студий нет (1К от 14,02 млн). Панельный дом, потолки 2,55 м; из плюсов — ввод в 4 кв. 2026 и метро пешком.</div>
       </div>
       <div class="specs">
         <span>21/23 эт. · во двор</span>
@@ -528,8 +552,8 @@
           <span class="badge seen">Смотрели</span>
         </div>
         <div class="lot-price">~8,20 млн ₽ <small style="font-size:12px;font-weight:600;color:var(--muted)">(витрина 10,11 млн)</small></div>
-        <div class="lot-pay">Рассрочка 5×20 от 10% до 06.2029 (от витринной цены)</div>
-        <div class="lot-extra">Подчистовая отделка (дозаказ чистовой +1,29 млн ₽). Сдача 4 кв. 2028, передача ключей — 4 кв. 2029 (разрыв 12 мес.).</div>
+        <div class="lot-pay">Рассрочка 5×20 от 10% до 06.2029 (от витринной цены 10,11 млн)</div>
+        <div class="lot-cmp warn">Передача ключей только в 4 кв. 2029 года (пауза 12 мес. после сдачи). Дозаказ чистовой отделки +1,29 млн ₽ (итог с чистовой ~9,5 млн ₽).</div>
       </div>
       <div class="specs">
         <span>3/17 эт.</span>
@@ -551,7 +575,7 @@
         </div>
         <div class="lot-price">9 750 123 ₽</div>
         <div class="lot-pay">Прямой договор (корп. 4, ключи 4 кв. 2028) · рассрочка 5×20</div>
-        <div class="lot-extra">На 2030 год (корп. 6.1) студии от 9,55 млн ₽; 9,40 млн ₽ — переуступка от физлица (без рассрочки застройщика).</div>
+        <div class="lot-cmp warn">Прямой вход на 1,25 млн ₽ выше бюджета 8,5 млн ₽ (и это 1-й этаж). Корп. 6.1 на 2030 г. — от 9,55 млн ₽; 9,40 млн ₽ — переуступка от физлица без рассрочки застройщика.</div>
       </div>
       <div class="specs">
         <span>1/11 эт. · балкон</span>
