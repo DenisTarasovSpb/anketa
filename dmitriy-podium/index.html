@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="5 ЖК и 10 квартир декабря для инвестиций · Адвекс Юнит">
+<meta property="og:description" content="Рейтинг 5 ЖК с подиумом 1–2–3, подобранные квартиры, планировки и карта СПб на 11 декабря 2026 года.">
+<meta property="og:image" content="https://denistarasovspb.github.io/anketa/dmitriy-podium/og.png">
+<meta property="og:url" content="https://denistarasovspb.github.io/anketa/dmitriy-podium/">
+<meta property="og:type" content="website">
+<title>5 ЖК и 10 квартир Санкт-Петербурга для инвестиций · Адвекс Юнит</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#294D9D;--blue2:#3D59A5;--ink:#2B2B2B;--muted:#7E8794;--line:#D8DEEC;--fill:#E7EBF4;
+  --bg:#F3F5FA;--card:#fff;--hot:#EEF2FB;
+  --l5:#1E9E6A;--l4:#5DB46C;--l3:#E3A21A;--l2:#EA7B2E;--l1:#D9483B;--na:#C3C9D6;
+  --r:18px;color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit}
+
+/* hero — 1 в 1 с moskva-12-zhk */
+.hero{background:radial-gradient(120% 140% at 100% 0%,#4A6BC0 0%,var(--blue) 45%,#1F3C80 100%);color:#fff;padding:18px 0 24px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:38px solid rgba(255,255,255,.06);pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:13px;text-transform:uppercase;opacity:.95}
+.brand i{width:24px;height:24px;border-radius:7px;background:#fff;display:inline-block;position:relative}
+.brand i:before{content:"";position:absolute;inset:6px;border-radius:3px;background:var(--blue)}
+.eyebrow{margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C9D3EC;font-weight:700}
+h1{margin:6px 0 8px;font-size:26px;line-height:1.12;font-weight:800;letter-spacing:-.01em;max-width:740px}
+.lead{margin:0;color:#DCE3F4;max-width:680px;font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600}
+
+/* sections */
+section{margin-top:20px}
+h2{font-size:19px;margin:0 0 10px;font-weight:800;letter-spacing:-.005em}
+h2 small{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:2px;letter-spacing:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+
+/* chips (тактильные кнопки приоритетов) */
+.q{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.q b{font-size:14px;font-weight:800}
+.reset{border:0;background:none;color:var(--blue);font-weight:700;font-size:13px;cursor:pointer;padding:4px 2px;visibility:hidden}
+.reset.on{visibility:visible}
+.chips{display:flex;flex-wrap:wrap;gap:7px;padding:8px 0 2px}
+.chip{display:flex;align-items:center;gap:6px;border:1.5px solid #BFCBE3;background:#fff;padding:7px 12px;border-radius:99px;font-weight:700;font-size:13.5px;cursor:pointer;transition:all .16s;white-space:nowrap;box-shadow:0 2px 0 #D8DEEC}
+.chip:hover{border-color:var(--blue2);transform:translateY(-1px)}
+.chip:active{transform:translateY(1px);box-shadow:none}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(41,77,157,.32)}
+.chip em{font-style:normal;font-size:11px;font-weight:800;background:rgba(255,255,255,.22);padding:1px 6px;border-radius:99px;display:none}
+.chip[aria-pressed="true"] em{display:inline}
+
+/* podium — 1 в 1 с moskva-12-zhk + строка подобранной квартиры */
+.pod{display:grid;gap:10px;margin-top:12px}
+.pcol{display:flex;flex-direction:column;min-width:0}
+.pc{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:10px;row-gap:3px;align-items:start;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.pc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(41,77,157,.12);border-color:var(--blue2)}
+.pc.open{border-color:var(--blue2);box-shadow:0 0 0 2px rgba(61,89,165,.25)}
+.p1 .pc{background:linear-gradient(160deg,#FFF6DC,#fff 62%);border-color:#EFD592}
+.medal{grid-column:1;grid-row:1/span 2;font-size:28px;line-height:1}
+.pn1{grid-column:2;grid-row:1;font-weight:800;font-size:17px;line-height:1.2}
+.ptot{grid-column:3;grid-row:1/span 2;text-align:right}
+.ptot b{display:block;font-size:26px;line-height:1;font-weight:800}
+.ptot small{font-size:10.5px;color:var(--muted);font-weight:700}
+.psub{grid-column:2;grid-row:2;font-size:12.5px;color:var(--muted);line-height:1.3}
+.lot-strip{grid-column:1/-1;grid-row:3;margin-top:6px;padding:6px 9px;border-radius:10px;background:#EEF2FB;border:1px solid #D4DFF5;font-size:12.5px;font-weight:700;color:#1F3C80;line-height:1.3}
+.p1 .lot-strip{background:rgba(255,255,255,.78);border-color:#ECD79B;color:#5E4306}
+.why{grid-column:1/-1;grid-row:4;font-size:13.2px;line-height:1.35;margin-top:6px;color:#3A4354}
+.why:before{content:"Почему: ";font-weight:800;color:var(--blue)}
+.mini{grid-column:1/3;grid-row:5;display:flex;flex-wrap:wrap;gap:5px 9px;margin-top:8px}
+.mi{display:inline-flex;align-items:center;gap:3px;font-size:12.5px}
+.mi em{font-style:normal}
+.mi i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.more{grid-column:3;grid-row:5;align-self:end;font-size:12.5px;font-weight:800;color:var(--blue);white-space:nowrap;background:#EEF2FB;padding:4px 9px;border-radius:99px}
+.pc.open .more{background:var(--blue);color:#fff}
+.step{display:none}
+.g1{color:var(--l5)}.g2{color:#3E9F57}.g3{color:#C98A0A}.g4{color:#D2661C}.g5{color:var(--l1)}
+i.l5{background:var(--l5)}i.l4{background:var(--l4)}i.l3{background:var(--l3)}i.l2{background:var(--l2)}i.l1{background:var(--l1)}i.nd{background:#fff;border:2px solid var(--na)}
+
+/* slot under podium */
+.slot{margin-top:12px;background:#fff;border:1.5px solid var(--blue2);border-radius:var(--r);padding:16px 18px;box-shadow:0 12px 28px rgba(41,77,157,.10)}
+.slot[hidden]{display:none}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sh b{font-size:17px;font-weight:800}
+.x{border:0;background:var(--fill);border-radius:99px;padding:6px 13px;font-weight:800;font-size:12.5px;color:var(--blue);cursor:pointer}
+.x:hover{background:#DCE4F5}
+
+/* rows — остальные 2 по порядку */
+.lh,.rh{display:grid;grid-template-columns:26px minmax(0,1fr) auto 40px 14px;align-items:center;column-gap:9px}
+.lh{padding:0 14px 6px;font-size:11.5px;color:var(--muted);font-weight:700}
+.lh .md4{gap:5px}
+.lh .md4 span{width:15px;text-align:center;font-size:13px;line-height:1}
+.lh .it{text-align:right}
+.rows{display:grid;gap:8px}
+.row{background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;scroll-margin-top:12px;transition:border-color .15s}
+.row.open{border-color:var(--blue2);box-shadow:0 8px 20px rgba(41,77,157,.08)}
+.rh{width:100%;border:0;background:none;padding:12px 14px;cursor:pointer;text-align:left}
+.rh:hover{background:#FAFBFE}
+.rn{width:26px;height:26px;border-radius:50%;background:var(--fill);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rt{min-width:0}
+.rt b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.rt small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.rt .rlot{display:block;font-size:12px;font-weight:700;color:var(--blue);margin-top:3px}
+.md4{display:inline-flex;gap:5px}
+.md4 i{width:15px;height:15px;border-radius:50%;display:inline-block}
+.rs{font-weight:800;font-size:18px;text-align:right}
+.chev{width:9px;height:9px;border-right:2px solid #9AA4B8;border-bottom:2px solid #9AA4B8;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.row.open .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.rd{padding:0 14px 14px;border-top:1px dashed var(--line)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#525C6E;margin:10px 2px 0}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Блок подобранных квартир внутри раскрытия */
+.lots-box{margin-top:12px;background:#F7F9FD;border:1px solid var(--line);border-radius:14px;padding:12px}
+.lots-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.lots-head b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.lots-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.ltab{border:1.5px solid #BFCBE3;background:#fff;border-radius:10px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #D8DEEC;transition:all .15s}
+.ltab:hover{border-color:var(--blue2)}
+.ltab.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 2px 0 #1F3C80}
+.ltab small{opacity:.85;font-weight:600;margin-left:4px}
+.lot-grid{display:grid;gap:12px;align-items:start}
+.lot-pic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;position:relative}
+.lot-pic img{width:100%;max-height:220px;object-fit:contain;display:block;border-radius:8px;cursor:zoom-in}
+.zoom-btn{margin-top:6px;display:inline-flex;align-items:center;gap:5px;border:1px solid #C7D3EB;background:#EEF2FB;color:var(--blue);font-size:12px;font-weight:800;padding:5px 11px;border-radius:99px;cursor:pointer}
+.zoom-btn:hover{background:#DCE5FA}
+.lot-info h4{margin:0 0 4px;font-size:15px;font-weight:800;line-height:1.25}
+.lot-meta{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.lot-prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.lcard span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lcard b{display:block;font-size:16px;font-weight:800;color:var(--ink);margin-top:2px}
+.lcard.accent{background:#EEF2FB;border-color:#C6D4F2}
+.lcard.accent b{color:var(--blue)}
+.lot-inst{background:#fff;border:1px dashed #C7D3EB;border-radius:10px;padding:8px 10px;font-size:12.8px;line-height:1.4;color:#334155}
+.lot-inst strong{display:block;color:var(--blue);margin-bottom:2px;font-size:12.5px}
+
+/* details */
+.dsub{font-size:12.5px;color:var(--muted);margin:10px 0 2px;line-height:1.4}
+.prms{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.prm{display:flex;gap:10px;padding:7px 6px;border-radius:12px}
+.prm.hot{background:var(--hot)}
+.prm .pi{font-size:17px;line-height:1.3;flex:0 0 22px;text-align:center}
+.pb{flex:1;min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pn{font-weight:700;font-size:13.5px}
+.prm.hot .pn{color:var(--blue)}
+.sc5{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#E3E7EF}
+.dots.l5{color:var(--l5)}.dots.l4{color:var(--l4)}.dots.l3{color:var(--l3)}.dots.l2{color:var(--l2)}.dots.l1{color:var(--l1)}
+.dots i.on{background:currentColor}
+.sc5 b{font-size:12px;font-weight:800;color:#525C6E;min-width:18px;text-align:right}
+.pf{font-size:13px;color:#525C6E;margin-top:2px;line-height:1.4}
+.pm{display:grid;gap:10px;margin-top:10px}
+.pm h4{margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.pm .p h4{color:var(--l5)}.pm .m h4{color:#B45309}
+.pm ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pm li{font-size:13.5px;padding-left:22px;position:relative;line-height:1.35}
+.pm li:before{position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pm .p li:before{content:"✓";background:#DDF3E7;color:#137A50}
+.pm .m li:before{content:"i";background:#FEF3C7;color:#B45309}
+.cf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.promo{font-size:13px;font-weight:700;background:#FFF6DF;color:#7A5300;border-radius:10px;padding:6px 10px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:12px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--blue2)}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid #BFCBE3;box-shadow:0 2px 0 #D8DEEC}
+.btn.ghost:hover{border-color:var(--blue2);background:#F8FAFF}
+
+/* map */
+.map svg{width:100%;height:auto;display:block}
+.map .ring{fill:none;stroke:#C7D0E4;stroke-width:1.2;stroke-dasharray:3 4}
+.map .rl{font-size:10px;fill:#9AA4B8;font-weight:700}
+.map .dot{cursor:pointer}
+.map .dot circle.b{stroke:#fff;stroke-width:2.5;transition:r .2s}
+.map .dot text{font-size:11.5px;font-weight:800;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.map .dot:hover circle.b{r:14}
+.map .lead-line{stroke:#9AA4B8;stroke-width:1}
+.map .true{fill:#5B667C}
+.map .ctr{fill:var(--blue)}
+.map .ctl{font-size:10.5px;font-weight:800;fill:var(--blue)}
+.map .nsw{font-size:10px;font-weight:800;fill:#9AA4B8}
+.maphint{font-size:12px;color:var(--muted);margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+.maphint i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+
+/* Напоминание о рассрочке */
+.plan-note{background:#FFFBEB;border:1.5px solid #F3D58D;border-radius:var(--r);padding:14px 16px;font-size:13.8px;line-height:1.45;color:#5C3D06}
+.plan-note b{color:#7C4A03}
+
+/* how */
+details.how{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+details.how summary{cursor:pointer;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary:after{content:"＋";color:var(--blue);font-weight:800}
+details.how[open] summary:after{content:"－"}
+.hw{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.hw li{display:flex;gap:10px;font-size:14px}
+.hw li span{flex:0 0 22px;text-align:center}
+
+/* cta */
+.cta{background:linear-gradient(135deg,var(--blue),#1F3C80);color:#fff;border-radius:22px;padding:22px 18px;position:relative;overflow:hidden}
+.cta:after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:30px solid rgba(255,255,255,.07);pointer-events:none}
+.cta h2{color:#fff;margin-bottom:6px}
+.cta p{margin:0 0 16px;color:#DCE3F4;max-width:560px}
+.cta .btn{background:#fff;color:var(--blue)}
+.cta .btn:hover{background:#EEF2FB}
+.cta .note{display:block;margin-top:10px;font-size:12px;color:#BFCBEA}
+footer{margin:22px 0 40px;font-size:12px;color:var(--muted);line-height:1.5}
+footer p{margin:0 0 6px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(15,23,42,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.lb.on{display:flex}
+.lb-box{background:#fff;border-radius:18px;max-width:860px;width:100%;padding:14px;position:relative}
+.lb-box img{width:100%;max-height:76vh;object-fit:contain;display:block;border-radius:10px}
+.lb-cap{margin-top:8px;font-size:13px;font-weight:700;color:#334155;text-align:center}
+.lb-x{position:absolute;right:12px;top:12px;border:0;background:var(--blue);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;font-weight:800;cursor:pointer}
+
+@media (min-width:760px){
+  h1{font-size:34px;max-width:900px}
+  .hero{padding:24px 0 30px}
+  .pod{grid-template-columns:repeat(3,1fr);align-items:end;gap:14px}
+  .pcol.p1{order:2}.pcol.p2{order:1}.pcol.p3{order:3}
+  .pc{grid-template-columns:34px 1fr auto;grid-template-rows:auto auto auto auto 1fr auto;min-height:270px;border-radius:16px 16px 0 0;padding:14px}
+  .p1 .pc{min-height:292px}
+  .medal{grid-row:1;font-size:30px}
+  .ptot{grid-row:1}
+  .pn1{grid-column:1/-1;grid-row:2;margin-top:8px;font-size:18px}
+  .psub{grid-column:1/-1;grid-row:3}
+  .lot-strip{grid-column:1/-1;grid-row:4}
+  .why{grid-row:5;align-self:start}
+  .mini{grid-row:6}
+  .more{grid-row:6}
+  .step{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;border-radius:0 0 14px 14px}
+  .p1 .step{height:54px;background:linear-gradient(#F6C445,#E09A12)}
+  .p2 .step{height:36px;background:linear-gradient(#C9CFDA,#98A1B3)}
+  .p3 .step{height:22px;background:linear-gradient(#E2A878,#B8723F);font-size:14px}
+  .pm{grid-template-columns:1fr 1fr}
+  .slot .prms{grid-template-columns:1fr 1fr;column-gap:14px}
+  .lot-grid{grid-template-columns:250px minmax(0,1fr)}
+  .cta{padding:28px}
+}
+@media (min-width:980px){
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:24px;align-items:start}
+  .mapcol{position:sticky;top:16px;margin-top:20px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 12px}
+  h1{font-size:23px}
+  .chip{padding:6px 10px;font-size:12.5px}
+  .pc{padding:11px 12px;column-gap:8px}
+  .pn1{font-size:15.5px}
+  .ptot b{font-size:22px}
+  .lh,.rh{grid-template-columns:22px minmax(0,1fr) auto 30px 10px;column-gap:6px}
+  .lh{padding:0 10px 6px}
+  .rh{padding:10px}
+  .rn{width:22px;height:22px;font-size:11.5px}
+  .rt b{font-size:14px}
+  .rs{font-size:15px}
+  .lot-prices{grid-template-columns:1fr}
+  .lh .md4,.rh .md4{gap:3px}
+  .lh .md4 span{width:10px;font-size:10px}
+  .md4 i{width:10px;height:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><i></i><span>Адвекс Юнит</span></div>
+    <div class="eyebrow">Подборка новостроек · Санкт-Петербург и Ленинградская область</div>
+    <h1>5 ЖК и 10 квартир декабря для инвестиций</h1>
+    <p class="lead">Сравнили 5 жилых комплексов и конкретные квартиры в них по условиям входа, транспорту, сроку сдачи, аренде и уровню дома. Выберите, что для Вас важнее — рейтинг перестроится сам.</p>
+    <div class="meta">
+      <span>📅 данные на 11 декабря 2026 года</span>
+      <span>🏙 5 ЖК · 10 квартир</span>
+      <span>⭐ 5 критериев сравнения</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2 id="podh">Рейтинг выбранных жилищных комплексов<small id="podhs">нажмите на карточку — откроются подобранные квартиры и подробности</small></h2>
+    <div class="q"><b>Что для Вас важнее? Рейтинг перестроится</b><button class="reset" id="reset" type="button">Сбросить</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="pod" id="pod"></div>
+    <div class="slot" id="slot" hidden></div>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2 id="listh">Остальные 2 по порядку<small>нажмите на строку — откроются квартиры и подробности</small></h2>
+      <div class="lh" id="lh"></div>
+      <div class="rows" id="rows"></div>
+      <div class="lgd" id="lgd"></div>
+    </section>
+    <section class="mapcol">
+      <h2>Где находятся<small>цифра — место в подборке, нажмите, чтобы открыть</small></h2>
+      <div class="panel map" id="map"></div>
+    </section>
+  </div>
+
+  <section>
+    <div class="plan-note">
+      <b>Важно закладывать в финансовый план при рассрочке:</b> рассрочка уменьшает платёж на старте и сохраняет часть средств в свободном обороте, но обязательство по остатку сохраняется. К дате окончания рассрочки (2028–2029 гг.) нужно заранее запланировать закрытие остатка собственными средствами, переходом на ипотеку или продажей по договору переуступки.
+    </div>
+  </section>
+
+  <section>
+    <details class="how" id="how">
+      <summary>Как мы считали</summary>
+      <ul class="hw" id="hw"></ul>
+    </details>
+  </section>
+
+  <section id="contact">
+    <div class="cta">
+      <h2>Обсудим подходящие квартиры</h2>
+      <p id="ctap">Пришлю актуальные шахматки, расчёт графика платежей по выбранным квартирам и проверю декабрьские скидки на день бронирования.</p>
+      <a class="btn" id="ctab" href="https://t.me/DenisTarasovSpb" target="_blank" rel="noopener">Написать Денису в Telegram →</a>
+      <span class="note" id="ctan">Денис Тарасов · Агентство недвижимости «Адвекс Юнит» · комиссия 0 ₽ для покупателя</span>
+    </div>
+  </section>
+
+  <footer>
+    <p>Цены, планировки и программы рассрочки проверены по базам застройщиков на 11 декабря 2026 года и зависят от конкретного номера квартиры, этажа и способа оплаты.</p>
+    <p>Диапазоны арендных ставок приведены по рынку Санкт-Петербурга и Ленинградской области на декабрь 2026 года справочно и не обещают конкретной доходности.</p>
+    <p>Перед бронированием актуальную стоимость, наличие выбранной квартиры и условия скидок сверяем напрямую в отделе продаж застройщика.</p>
+    <p>Подборку подготовило агентство недвижимости «Адвекс Юнит» · данные на 11 декабря 2026 года</p>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Планировка крупно">
+  <div class="lb-box">
+    <button class="lb-x" id="lbx" type="button" aria-label="Закрыть">×</button>
+    <img id="lbimg" src="" alt="Планировка квартиры">
+    <div class="lb-cap" id="lbcap"></div>
+  </div>
+</div>
+
+<script>
+const D = {"params": [{"key": "entry", "icon": "💰", "label": "Условия входа", "short": "Вход и рассрочка", "how": "минимальный первый взнос, размер скидки при полной оплате и комфортность графика рассрочки"}, {"key": "metro", "icon": "🚇", "label": "Метро и дороги", "short": "Метро", "how": "пешая доступность метро Санкт-Петербурга или время до КАД и сроки новых дорожных развязок"}, {"key": "ready", "icon": "🔑", "label": "Сдача и отделка", "short": "Сдача и отделка", "how": "год передачи ключей и наличие готовой чистовой отделки от застройщика"}, {"key": "rent", "icon": "📈", "label": "Аренда", "short": "Аренда", "how": "рыночная ставка аренды в локации на декабрь 2026 года и уровень конкуренции в доме"}, {"key": "house", "icon": "🏢", "label": "Уровень дома", "short": "Дом и ЖК", "how": "класс дома, этажность, высота потолков, паркинг, инфраструктура и опыт застройщика"}], "items": [{"id": "obj1", "name": "ЖК «Аквилон Виста»", "dev": "Группа Аквилон (рейтинг ЕРЗ 5 из 5)", "area": "Новосаратовка, Всеволожский район", "sdacha": "3-й кв. 2030", "lot_preview": "Студия 26,04 м² · от 5,16 млн ₽ (полная оплата)", "why": "надёжный застройщик (ЕРЗ 5 из 5), готовые школа и сад рядом, скидка 15% при полной оплате", "scores": [4, 3, 3, 3, 4], "map_km": [9.2, -9.6], "dist_km": 13.296616110875728, "rent_short": "23 000–27 000 ₽/мес", "facts": ["Полная оплата от 5,16 млн ₽ за студию 26,04 м² (скидка 15%)\nРассрочка 6–10 месяцев без промежуточных платежей", "Около 15 минут на автомобиле до м. «Обухово» вне часа пик\nСтроится новая дорожная сеть и развязка к КАД", "Ключи в 3-м квартале 2030 года\nПредчистовая отделка (потребуется чистовой ремонт)", "Аренда 23–27 тыс. ₽/мес за студию\n28–33 тыс. ₽/мес за Евро-2", "Комфорт-плюс, 18–23 этажа, потолки 2,75 м\nРейтинг своевременности ЕРЗ 5 из 5, эскроу в Сбербанке"], "plus": ["максимальный рейтинг своевременности ввода ЕРЗ (5 из 5)", "готовые детский сад (2 мин) и школа (4 мин) в соседнем квартале", "скидка 15% при полной оплате до 31 декабря + допскидки до 2%"], "notes": ["высокая конкуренция однотипных студий в квартале к 2030 году", "загруженный выезд к КАД в часы пик", "предчистовая отделка — потребуется бюджет на чистовой ремонт"], "promo": "скидка 15% при полной оплате + 1% за быстрый выход на сделку до 31.12", "lots": [{"tab": "Студия 26,04 кв. м · шестой этаж", "name": "Компактная студия с лоджией во двор", "meta": "Корпус 8 · на шестом этаже из восемнадцати · площадь 26,04 кв. м · потолок 2,75 м", "finish": "Предчистовая отделка (потребуются расходы на чистовой ремонт)", "price_full": "5 160 708 руб.", "price_short": "5,16 млн ₽", "installment_title": "Короткая рассрочка от застройщика на 6 или 10 месяцев", "installment_steps": "Первый взнос 30% от стоимости квартиры — 1 584 641 руб., ежемесячные платежи 0 руб., остаток 3 697 495 руб. через 10 месяцев (итоговая стоимость 5 282 136 руб.). Также до 31 декабря действует новогодняя программа на 6 месяцев с первым взносом 5% стоимости (245 134 руб.) и остатком 4 657 539 руб.", "plan": "img/plan_1_vista_st.png"}, {"tab": "Евро-2 · 35,92 кв. м", "name": "Кухня-гостиная 14,1 кв. м и отдельная спальня", "meta": "Корпус 8 · на втором этаже из восемнадцати · площадь 35,92 кв. м · потолок 2,75 м", "finish": "Предчистовая отделка (потребуются расходы на чистовой ремонт)", "price_full": "6 394 622 руб.", "price_short": "6,39 млн ₽", "installment_title": "Рассрочка на 10 месяцев без промежуточных платежей", "installment_steps": "Первый взнос 30% от стоимости квартиры — 1 963 525 руб., ежемесячные платежи 0 руб., остаток 4 581 559 руб. через 10 месяцев.", "plan": "img/plan_1_vista_2e.png"}]}, {"id": "obj2", "name": "ЖК «Кронунг Янино», корпус 2", "dev": "Kronung Group (сдан ЖК «VI Квартал» в Пушкине, проект в Солнечном — в пятёрке СПб по потребительским качествам ЕРЗ)", "area": "Янино-1, 2,2 км от КАД", "sdacha": "4-й кв. 2028 (ключи 2029)", "lot_preview": "1-комн. 31,24 м² · 5,56 млн ₽ (в доме 0 студий)", "why": "свежий старт продаж 8 декабря, в доме нет студий, ввод уже в конце 2028 года", "scores": [4, 3, 4, 4, 4], "map_km": [11.2, 1.7], "dist_km": 11.328283188550682, "rent_short": "28 000–35 000 ₽/мес", "facts": ["Полная оплата 5,46–5,75 млн ₽ за полноценную 1-комн. (скидка 9%)\nРассрочка на 6 месяцев со скидкой 6% или до декабря 2028 года", "2,2 км до КАД, 20–25 мин на авто до м. «Ладожская» вне часа пик\nРасширение Колтушского шоссе до 4 полос завершится в 2027 году", "Ввод в 4-м кв. 2028 г., ключи в 3-м кв. 2029 г.\nПредчистовая отделка", "Аренда 28–35 тыс. ₽/мес за 1-комн.\n0 студий в доме — спокойный семейный спрос без демпинга", "Кирпично-монолитный дом 8–12 этажей, двор без машин\nКоворкинг на первом этаже, эскроу в Сбербанке"], "plus": ["полное отсутствие студий — выше ликвидность при аренде и перепродаже", "ввод дома в 4-м кв. 2028 года — на год раньше Новосаратовки", "двор без машин и резидентский коворкинг на первом этаже"], "notes": ["подземного паркинга нет — предусмотрены наземные парковки", "в утренний час пик выезд к мостам занимает 35–50 минут (до расширения шоссе)", "предчистовая отделка — потребуется чистовой ремонт"], "promo": "скидка 9% при полной оплате + 20 000 ₽ иногородним (суммируется с рассрочкой)", "lots": [{"tab": "1-комн. 31,24 кв. м · третий этаж", "name": "Однокомнатная квартира с кухней 12,1 кв. м во двор", "meta": "Корпус 2 · на третьем этаже из двенадцати · площадь 31,24 кв. м · потолок 2,72 м", "finish": "Предчистовая отделка (потребуются расходы на чистовой ремонт)", "price_full": "5 560 720 руб.", "price_short": "5,56 млн ₽", "installment_title": "Длинная рассрочка до декабря 2028 года или короткая со скидкой", "installment_steps": "Вариант на 6 месяцев со скидкой 6% от базовой цены (итого 5 744 040 руб.): первый взнос 20% стоимости — 1 148 808 руб., остаток 4 595 232 руб. через 6 месяцев. Вариант до 20 декабря 2028 года по базовой цене 6 110 681 руб.: первый взнос 25% стоимости — 1 527 670 руб., далее по 40 000 руб. в месяц (24 месяца) и остаток 3 623 011 руб. перед вводом дома.", "plan": "img/plan_2_kronung_1k.png"}, {"tab": "Евро-2 · 32,32 кв. м", "name": "Квартира с кухней-гостиной 13,3 кв. м и спальней", "meta": "Корпус 2 · на втором этаже из двенадцати · площадь 32,32 кв. м · потолок 2,72 м", "finish": "Предчистовая отделка (потребуются расходы на чистовой ремонт)", "price_full": "5 752 960 руб.", "price_short": "5,75 млн ₽", "installment_title": "Рассрочка тремя платежами на 24 месяца без ежемесячной нагрузки", "installment_steps": "Первый взнос 20% от базовой цены — 1 264 387 руб. сразу, второй платёж 20% стоимости — 1 264 387 руб. через 12 месяцев, остаток 60% стоимости — 3 793 160 руб. через 24 месяца (ежемесячные платежи — 0 руб.).", "plan": "img/plan_2_kronung_2e.png"}]}, {"id": "obj3", "name": "ЖК «iD Kudrovo II», корпуса 1.1–1.2", "dev": "Euroinvest Development (6-е место по объёму строительства в ЛО)", "area": "север Кудрово (Новосергиевка)", "sdacha": "3-й кв. 2029 (ключи 2030)", "lot_preview": "Студия 24,42 м² · от 4,66 млн ₽ или первый взнос 527 тыс. ₽", "why": "9 этажей, потолки 3,03 м и минимальный старт — от 4,57 млн ₽ или первый взнос 10%", "scores": [5, 3, 3, 4, 4], "map_km": [9.2, -1.9], "dist_km": 9.394147114027968, "rent_short": "27 000–32 000 ₽/мес", "facts": ["Полная оплата от 4,57–4,66 млн ₽ (скидка 11,5%)\nДекабрьская рассрочка с первым взносом 10% (от 527 тыс. ₽) до 2029 г.", "10 минут на авто до м. «Улица Дыбенко»\nНовая развязка у «Меги» готова на 84%, полный ввод в 2027 году", "Ввод в 3-м кв. 2029 г., ключи в 1-м кв. 2030 г.\nБез отделки", "Аренда 27–32 тыс. ₽/мес за студию\n35–45 тыс. ₽/мес за 1-комн. в новых монолитных домах", "Среднеэтажный формат: 9 этажей, потолки 3,03 м, лоджия\nКлубный зал с коворкингом и кухней, эскроу в Сбербанке"], "plus": ["редкий для Кудрово формат 9 этажей и потолки 3,03 м", "минимальный бюджет покупки в подборке — от 4,57 млн ₽ или первый взнос 10%", "новая развязка с Мурманским шоссе заработает в 2027 году"], "notes": ["квартиры без отделки — нужно заранее заложить бюджет на ремонт", "при выборе рассрочки потребуется закрыть остаток к июню 2029 года", "перспективная станция метро «Кудрово» — в планах после 2030 года"], "promo": "декабрьская рассрочка с первым взносом 10% + скидка 1 000 ₽/м² иногородним и на 1–2 этажах", "lots": [{"tab": "Студия 24,42 кв. м · потолок 3,03 м", "name": "Студия на шестом этаже с трёхметровым потолком и лоджией", "meta": "Корпус 1.2 · на шестом этаже из девяти · площадь 24,42 кв. м · потолок 3,03 м", "finish": "Без отделки (потребуются расходы на ремонт; минимальный лот на первом этаже корпуса 1.1 — 4 570 280 руб.)", "price_full": "4 664 220 руб.", "price_short": "4,66 млн ₽", "installment_title": "Акционная декабрьская рассрочка в корпусе 1.2 с первым взносом 10% стоимости", "installment_steps": "Первый взнос 10% от базовой цены — 527 472 руб. сейчас, далее фиксированный платёж 35 000 руб. в месяц на 30 месяцев (суммарно 1 050 000 руб.), остаток 3 697 248 руб. до 25 июня 2029 года по базовой цене 5 274 720 руб.", "plan": "img/plan_3_kudrovo_st.png"}, {"tab": "1-комн. 33,54 кв. м · потолок 3,03 м", "name": "Однокомнатная квартира с кухней 9,6 кв. м и лоджией", "meta": "Корпус 1.2 · на четвёртом этаже из девяти · площадь 33,54 кв. м · потолок 3,03 м", "finish": "Без отделки (потребуются расходы на ремонт; в корпусе 1.1 аналогичная 32,71 кв. м стоит 6 313 030 руб.)", "price_full": "6 573 840 руб.", "price_short": "6,57 млн ₽", "installment_title": "Декабрьская рассрочка с первым взносом 10% стоимости до июня 2029 года", "installment_steps": "Первый взнос 10% от базовой цены — 741 234 руб., далее по 45 000 руб. в месяц на 30 месяцев (1 350 000 руб.), остаток 5 321 106 руб. до 25 июня 2029 года.", "plan": "img/plan_3_kudrovo_1k.png"}]}, {"id": "obj4", "name": "ЖК «Рацио» (ул. Заставская, 32А)", "dev": "ГК «Рунор»", "area": "Московский район СПб · м. «Московские ворота»", "sdacha": "4-й кв. 2028 (ключи 2029)", "lot_preview": "Студия 22,28 м² с отделкой · первый взнос 50% (5,98 млн ₽), 0 ₽/мес", "why": "7 минут пешком до метро, бизнес-класс на 122 квартиры, чистовая отделка и 0 ₽/мес на 22 мес.", "scores": [4, 5, 4, 5, 5], "map_km": [-2.1, -4.3], "dist_km": 4.78539444560216, "rent_short": "38 000–55 000 ₽/мес", "facts": ["Рассрочка двумя платежами: первый взнос 5,98 млн ₽ и 0 ₽/мес на 22 месяца\nИли первый взнос 30% (3,59 млн ₽) траншами в 2027–2028 гг.", "7 минут пешком до м. «Московские ворота», 200 м от Московского пр.\nК 2030 году рядом откроется пересадочная станция 6-й линии метро", "Ввод в 4-м кв. 2028 г., ключи во 2-м кв. 2029 г.\nПолная чистовая отделка (светлая или тёмная) включена в цену", "Аренда 38–55 тыс. ₽/мес за студию у метро\nЕсть сервисная управляющая компания (до 65 тыс. ₽/мес)", "Камерный бизнес-класс 10 этажей, всего 122 квартиры\nЦентральное кондиционирование, подземный паркинг, эскроу в ВТБ"], "plus": ["7 минут пешком до метро в Московском районе СПб", "чистовая отделка, центральное кондиционирование и сервисная управляющая компания", "при взносе 50% нет ежемесячных платежей в течение 22 месяцев"], "notes": ["обязательство по второму платежу (5,98 млн ₽) к октябрю 2028 года нужно заложить в финансовый план", "высокая цена квадратного метра — вход рассчитан именно на формат рассрочки", "клубный формат — в продаже осталось 55 квартир"], "promo": "старт продаж 1 декабря · бесплатная бронь на 5 дней · скидка 1% иногородним даже в рассрочку", "lots": [{"tab": "Студия 22,28 кв. м · с отделкой", "name": "Студия бизнес-класса с полной чистовой отделкой и центральным кондиционированием", "meta": "Корпус 1 · на втором этаже из десяти · площадь 22,28 кв. м · потолок 2,85 м (на четвёртом этаже — 11,43 млн руб.)", "finish": "Полная чистовая отделка включена в цену (светлая или тёмная на выбор; возможен дозаказ меблировки)", "price_full": "11 356 680 руб.", "price_short": "11,36 млн ₽", "installment_title": "Две программы без ежемесячной нагрузки до 2028 года", "installment_steps": "Программа 1 (ноль платежей на 22 месяца): первый взнос 50% от базовой цены — 5 977 200 руб. сейчас, ежемесячный платёж — 0 руб., остаток 5 977 200 руб. до 30 октября 2028 года. Программа 2 (сохранить резерв): первый взнос 30% стоимости — 3 586 320 руб. сейчас, далее два взноса по 2 390 880 руб. в июне и декабре 2027 года и остаток 3 586 320 руб. в августе 2028 года (или пять равных траншей по 2 390 880 руб. до апреля 2028 года).", "plan": "img/plan_4_ratsio_st.png"}, {"tab": "Евро-2 · 36,42 кв. м · во двор", "name": "Квартира с кухней-гостиной 15,6 кв. м и спальней с чистовой отделкой", "meta": "Корпус 1 · на втором этаже из десяти · площадь 36,42 кв. м · потолок 2,85 м · окна в тихий двор", "finish": "Полная чистовая отделка включена в стоимость договора", "price_full": "17 743 397 руб.", "price_short": "17,74 млн ₽", "installment_title": "Рассрочка двумя платежами с нулевой ежемесячной нагрузкой", "installment_steps": "Первый взнос 50% от базовой цены — 9 338 630 руб. в декабре 2026 года, ежемесячные платежи — 0 руб., второй платёж 9 338 630 руб. до 30 октября 2028 года.", "plan": "img/plan_4_ratsio_2e.png"}]}, {"id": "obj5", "name": "ЖК «Гранат» (ул. Фучика, 12)", "dev": "Холдинг РСТИ (рейтинг ЕРЗ 5 из 5, 8-е место по строительству в СПб)", "area": "Фрунзенский район СПб · м. «Бухарестская»", "sdacha": "2-й кв. 2028 (ключи 4-й кв. 2028)", "lot_preview": "Студия 18,41 м² с отделкой · первый взнос 15% (1,66 млн ₽) + 25 тыс./мес", "why": "5–8 минут пешком до метро, застройщик ЕРЗ 5 из 5, чистовая отделка и первый взнос от 1,66 млн ₽", "scores": [5, 5, 5, 4, 4], "map_km": [0.6, -5.3], "dist_km": 5.333854141237834, "rent_short": "35 000–43 000 ₽/мес", "facts": ["Первый взнос 15% (1,66 млн ₽) + 25 000 ₽/мес на 17 месяцев\nПри полной оплате — скидка 20,1% (от 9,73 млн ₽)", "5–8 минут пешком до м. «Бухарестская»\nПрямая фиолетовая ветка до «Адмиралтейской» за 12 минут", "1-я очередь: ввод во 2-м кв. 2028 г., ключи в 4-м кв. 2028 г.\nПолная чистовая отделка включена в стоимость", "Аренда 35–43 тыс. ₽/мес за студию 18–19 м²\nУстойчивый спрос рядом с вузами, ТЦ и метро", "Кирпично-монолитные корпуса 13 этажей, подземный паркинг\nХолдинг РСТИ (ЕРЗ 5 из 5), эскроу в Сбербанке"], "plus": ["5–8 минут пешком до метро и 12 минут по прямой до центра СПб", "первый взнос 1,66 млн ₽ сохраняет более 4 млн ₽ свободными в Вашем обороте", "ключи 1-й очереди уже в конце 2028 года сразу с чистовой отделкой"], "notes": ["компактная площадь студии (18,4–19,2 м²) — ориентирована на аренду одного человека", "остаток по рассрочке к маю 2028 или маю 2029 года важно заранее заложить в финансовый план", "акционная скидка 20% действует только при полной оплате"], "promo": "скидка 12% в рассрочку с первым взносом 15% или скидка 20% при полной оплате в декабре", "lots": [{"tab": "1-я очередь (2028) · 18,41 кв. м", "name": "Студия с полной чистовой отделкой во двор и быстрыми ключами в 2028 году", "meta": "Корпус 1 · на восьмом этаже из тринадцати · площадь 18,41 кв. м · потолок 2,73 м · ввод во 2-м квартале 2028 года", "finish": "Полная чистовая отделка включена в стоимость", "price_full": "9 974 558 руб.", "price_short": "9,97 млн ₽", "installment_title": "Рассрочка с первым взносом 15% стоимости и платежом 25 000 руб. в месяц до мая 2028 года", "installment_steps": "Расчётная цена со скидкой 12% от базовой стоимости — 11 073 161 руб.: первый взнос 15% стоимости — 1 660 974 руб. сейчас, далее фиксированный платёж 25 000 руб. в месяц на 17 месяцев (425 000 руб.), остаток 8 987 187 руб. до 31 мая 2028 года (с возможностью перехода в ипотеку).", "plan": "img/plan_5_granat_st1.png"}, {"tab": "2-я очередь (2029) · 19,16 кв. м", "name": "Видовая студия на одиннадцатом этаже с чистовой отделкой и длинной рассрочкой", "meta": "Корпус 6 · на одиннадцатом этаже из тринадцати · площадь 19,16 кв. м · потолок 2,73 м · ввод во 2-м квартале 2029 года", "finish": "Полная чистовая отделка включена в стоимость", "price_full": "9 725 846 руб.", "price_short": "9,73 млн ₽", "installment_title": "Длинная рассрочка на 29 месяцев до мая 2029 года", "installment_steps": "Расчётная цена со скидкой 7% от базовой стоимости — 11 377 357 руб.: первый взнос 15% стоимости — 1 706 604 руб., далее фиксированно по 25 000 руб. в месяц (29 месяцев = 725 000 руб.), остаток 8 945 753 руб. до 31 мая 2029 года. Либо два равных платежа по 5 287 178 руб. (сейчас и в марте 2029 года) без ежемесячных взносов.", "plan": "img/plan_5_granat_st2.png"}]}]};
+const P = D.params;
+const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
+const active = new Set();
+let openId = null;
+const activeLot = {};
+let pickedName = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl = s => esc(s).replace(/\n/g, '<br>');
+const lv = s => s >= 5 ? 'l5' : s >= 4 ? 'l4' : s >= 3 ? 'l3' : s >= 2 ? 'l2' : 'l1';
+const lvT = t => t >= 4.2 ? 'g1' : t >= 3.6 ? 'g2' : t >= 3.0 ? 'g3' : t >= 2.5 ? 'g4' : 'g5';
+const COLT = {g1:'#1E9E6A', g2:'#5DB46C', g3:'#E3A21A', g4:'#EA7B2E', g5:'#D9483B'};
+const fmt = x => (Math.round(x * 10 + 1e-9) / 10).toFixed(1).replace('.', ',');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MEDAL = ['🥇', '🥈', '🥉'];
+
+function total(it) {
+  let s = 0, w = 0;
+  it.scores.forEach((v, i) => {
+    const k = active.has(P[i].key) ? 2 : 1;
+    s += v * k; w += k;
+  });
+  return s / w;
+}
+function ranked() {
+  return D.items.map((it, idx) => ({it, idx, t: total(it)}))
+    .sort((a, b) => Math.abs(b.t - a.t) > 1e-9 ? b.t - a.t : a.idx - b.idx);
+}
+function dots5(v) {
+  const d = [1,2,3,4,5].map(n => `<i class="${n <= v ? 'on' : ''}"></i>`).join('');
+  return `<span class="sc5"><span class="dots ${lv(v)}" role="img" aria-label="${v} из 5">${d}</span><b>${v}</b></span>`;
+}
+function dotTitle(p, v) { return `${p.label}: ${v} из 5`; }
+function mini(it) {
+  return `<span class="mini">${P.map((p, i) => `<span class="mi" title="${esc(dotTitle(p, it.scores[i]))}"><em>${p.icon}</em><i class="${lv(it.scores[i])}"></i></span>`).join('')}</span>`;
+}
+function md5(it) {
+  const lab = P.map((p, i) => dotTitle(p, it.scores[i])).join('; ');
+  return `<span class="md4" role="img" aria-label="${esc(lab)}">${P.map((p, i) => `<i class="${lv(it.scores[i])}" title="${esc(dotTitle(p, it.scores[i]))}"></i>`).join('')}</span>`;
+}
+
+function lotBlock(it) {
+  const li = activeLot[it.id] || 0;
+  const lot = it.lots[li] || it.lots[0];
+  const tabs = it.lots.map((l, idx) =>
+    `<button class="ltab${idx === li ? ' on' : ''}" type="button" data-lot-id="${it.id}" data-lot-idx="${idx}">${esc(l.tab)}<small>· ${esc(l.price_short)}</small></button>`
+  ).join('');
+  return `<div class="lots-box">
+    <div class="lots-head"><b>Подобранные квартиры (${it.lots.length} варианта)</b><div class="lots-tabs">${tabs}</div></div>
+    <div class="lot-grid">
+      <div class="lot-pic">
+        <img src="${esc(lot.plan)}" alt="Планировка: ${esc(lot.name)}" data-zoom="${esc(lot.plan)}" data-cap="${esc(it.name + ' · ' + lot.name)}">
+        <button class="zoom-btn" type="button" data-zoom="${esc(lot.plan)}" data-cap="${esc(it.name + ' · ' + lot.name)}">🔍 Увеличить планировку</button>
+      </div>
+      <div class="lot-info">
+        <h4>${esc(lot.name)}</h4>
+        <div class="lot-meta">${esc(lot.meta)} · ${esc(lot.finish)}</div>
+        <div class="lot-prices">
+          <div class="lcard"><span>При полной оплате</span><b>${esc(lot.price_full)}</b></div>
+          <div class="lcard accent"><span>Аренда в локации</span><b>${esc(it.rent_short)}</b></div>
+        </div>
+        <div class="lot-inst"><strong>${esc(lot.installment_title)}</strong>${esc(lot.installment_steps)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function details(it) {
+  const prm = P.map((p, i) => `<li class="prm${active.has(p.key) ? ' hot' : ''}"><span class="pi">${p.icon}</span><div class="pb"><div class="ph"><span class="pn">${esc(p.label)}</span>${dots5(it.scores[i])}</div><div class="pf">${nl(it.facts[i])}</div></div></li>`).join('');
+  return `<div class="dsub">${esc(it.dev)} · ${esc(it.area)} · ≈ ${Math.round(it.dist_km)} км от площади Восстания</div>
+    ${lotBlock(it)}
+    <ul class="prms">${prm}</ul>
+    <div class="pm">
+      <div class="p"><h4>Плюсы</h4><ul>${it.plus.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="m"><h4>Особенности</h4><ul>${it.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="cf"><span class="promo">🎁 ${esc(it.promo)}</span><button class="btn ghost discuss-btn" type="button" data-discuss="${esc(it.name)}">Обсудить этот ЖК</button></div>`;
+}
+
+/* chips */
+$('chips').innerHTML = P.map(p => `<button class="chip" type="button" aria-pressed="false" data-k="${p.key}"><span>${p.icon}</span>${esc(p.short)}<em>×2</em></button>`).join('');
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.k;
+  active.has(k) ? active.delete(k) : active.add(k);
+  b.setAttribute('aria-pressed', active.has(k));
+  update(true);
+});
+$('reset').addEventListener('click', () => {
+  active.clear();
+  $('chips').querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  update(true);
+});
+
+/* list header + legend */
+$('lh').innerHTML = `<span>№</span><span>ЖК · сдача и квартира</span><span class="md4">${P.map(p => `<span title="${esc(p.label)}">${p.icon}</span>`).join('')}</span><span class="it">итог</span><span></span>`;
+$('lgd').innerHTML = P.map(p => `<span>${p.icon} ${esc(lc(p.label))}</span>`).join('') +
+  '<span><i style="background:var(--l5)"></i>5 — сильная сторона</span><span><i style="background:var(--l4)"></i>4</span><span><i style="background:var(--l3)"></i>3</span>';
+
+/* map — СПб, центр: Площадь Восстания */
+const S = 10.5;
+const pts = D.items.map(it => ({id: it.id, name: it.name, tx: it.map_km[0] * S, ty: -it.map_km[1] * S}));
+pts.forEach(p => { p.x = p.tx; p.y = p.ty; });
+for (let k = 0; k < 120; k++) {
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const a = pts[i], b = pts[j]; let dx = b.x - a.x, dy = b.y - a.y, dd = Math.hypot(dx, dy) || .01;
+    if (dd < 28) { const m = (28 - dd) / 2; dx /= dd; dy /= dd; a.x -= dx * m; a.y -= dy * m; b.x += dx * m; b.y += dy * m; }
+  }
+  pts.forEach(p => { p.x += (p.tx - p.x) * .04; p.y += (p.ty - p.y) * .04; });
+}
+const vx = -95, vy = -170, vw = 265, vh = 320;
+let svg = `<svg viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Схема: где ЖК относительно центра Санкт-Петербурга">
+<defs><clipPath id="cl"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="14"/></clipPath></defs>
+<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" rx="14" fill="#F6F8FC"/><g clip-path="url(#cl)">`;
+[5, 10, 15].forEach(r => {
+  svg += `<circle class="ring" cx="0" cy="0" r="${(r * S).toFixed(1)}"/>`;
+  svg += `<text class="rl" x="${(r * S * .66 + 4).toFixed(0)}" y="${(-r * S * .75 - 3).toFixed(0)}">${r} км</text>`;
+});
+svg += `</g><text class="nsw" x="${vx + vw - 22}" y="${vy + 18}">С↑</text>`;
+svg += `<rect class="ctr" x="-5" y="-5" width="10" height="10" transform="rotate(45)"/><text class="ctl" x="9" y="4">Пл. Восстания</text>`;
+pts.forEach(p => {
+  if (Math.hypot(p.x - p.tx, p.y - p.ty) > 4) {
+    svg += `<line class="lead-line" x1="${p.tx.toFixed(1)}" y1="${p.ty.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}"/><circle class="true" cx="${p.tx.toFixed(1)}" cy="${p.ty.toFixed(1)}" r="2.4"/>`;
+  }
+});
+pts.forEach(p => {
+  svg += `<g class="dot" data-id="${p.id}" tabindex="0"><title>${esc(p.name)}</title><circle class="b" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="12.5"/><text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}"></text></g>`;
+});
+svg += '</svg>';
+$('map').innerHTML = svg + `<div class="maphint"><span><i style="background:${COLT.g1}"></i>итог 4,2+</span><span><i style="background:${COLT.g2}"></i>3,6–4,1</span><span><i style="background:${COLT.g3}"></i>3,0–3,5</span><span>◆ Пл. Восстания · кольца 5, 10 и 15 км, улицы не показаны</span></div>`;
+const mapDots = new Map();
+$('map').querySelectorAll('.dot').forEach(g => mapDots.set(g.dataset.id, g));
+
+/* interactions */
+function openItem(id, scroll) {
+  openId = id; const _qo = new URLSearchParams(location.search).get('open');
+if (_qo && D.items.some(x => x.id === _qo)) openId = _qo;
+update(false);
+  if (!scroll) return;
+  const el = $('r-' + id) || $('slot');
+  if (el && !el.hidden) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+}
+function toggle(id) {
+  if (openId === id) { openId = null; const _qo = new URLSearchParams(location.search).get('open');
+if (_qo && D.items.some(x => x.id === _qo)) openId = _qo;
+update(false); return; }
+  openItem(id, false);
+  const el = $('r-' + id) || $('slot');
+  if (el) { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'}); }
+}
+function handleInnerClick(e) {
+  const t = e.target.closest('.ltab');
+  if (t) {
+    activeLot[t.dataset.lotId] = Number(t.dataset.lotIdx);
+    const _qo = new URLSearchParams(location.search).get('open');
+if (_qo && D.items.some(x => x.id === _qo)) openId = _qo;
+update(false);
+    return;
+  }
+  const z = e.target.closest('[data-zoom]');
+  if (z) {
+    $('lbimg').src = z.dataset.zoom;
+    $('lbcap').textContent = z.dataset.cap || '';
+    $('lb').classList.add('on');
+    return;
+  }
+  const d = e.target.closest('.discuss-btn');
+  if (d) {
+    pickedName = d.dataset.discuss;
+    updateCta();
+    $('contact').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  }
+}
+$('pod').addEventListener('click', e => { const b = e.target.closest('.pc'); if (b) toggle(b.dataset.id); });
+$('rows').addEventListener('click', e => {
+  if (e.target.closest('.ltab,[data-zoom],.discuss-btn')) { handleInnerClick(e); return; }
+  const b = e.target.closest('.rh'); if (b) toggle(b.dataset.id);
+});
+$('slot').addEventListener('click', e => {
+  if (e.target.closest('.x')) { openId = null; const _qo = new URLSearchParams(location.search).get('open');
+if (_qo && D.items.some(x => x.id === _qo)) openId = _qo;
+update(false); return; }
+  handleInnerClick(e);
+});
+$('map').addEventListener('click', e => { const g = e.target.closest('.dot'); if (g) openItem(g.dataset.id, true); });
+$('map').addEventListener('keydown', e => { const g = e.target.closest('.dot'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openItem(g.dataset.id, true); } });
+$('lbx').addEventListener('click', () => $('lb').classList.remove('on'));
+$('lb').addEventListener('click', e => { if (e.target === $('lb')) $('lb').classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('lb').classList.remove('on'); });
+
+/* how */
+$('hw').innerHTML = P.map(p => `<li><span>${p.icon}</span><div><b>${esc(p.label)}</b> — ${esc(p.how)}</div></li>`).join('') +
+  `<li><span>🏠</span><div><b>Подобранные квартиры</b> — в каждом ЖК отобраны по 2 конкретные квартиры с планировками, ценой при полной оплате и программой рассрочки.</div></li>` +
+  `<li><span>⭐</span><div><b>Итог</b> — среднее по оценкам от 1 до 5. Если отметить, что для Вас важнее, эти параметры учитываются с двойным весом.</div></li>`;
+
+function updateCta() {
+  const prios = P.filter(p => active.has(p.key)).map(p => lc(p.short));
+  let msg = 'Денис, добрый день! Посмотрел подборку 5 ЖК и квартир.';
+  if (pickedName) msg += ' Интересует ' + pickedName + '.';
+  if (prios.length) msg += ' Важнее всего: ' + prios.join(', ') + '.';
+  $('ctab').href = 'https://t.me/DenisTarasovSpb?text=' + encodeURIComponent(msg);
+  $('ctap').textContent = pickedName
+    ? `Выбрали ${pickedName}. Пришлю актуальную шахматку, расчёт графика платежей и проверю декабрьские скидки на день бронирования.`
+    : 'Пришлю актуальные шахматки, расчёт графика платежей по выбранным квартирам и проверю декабрьские скидки на день бронирования.';
+}
+
+/* render */
+function update(user) {
+  const list = ranked(), top = list.slice(0, 3), rest = list.slice(3);
+  $('pod').innerHTML = top.map((o, i) => {
+    const it = o.it, op = openId === it.id;
+    return `<div class="pcol p${i + 1}"><button class="pc${op ? ' open' : ''}" type="button" data-id="${it.id}" aria-expanded="${op}">
+      <span class="medal">${MEDAL[i]}</span><span class="pn1">${esc(it.name)}</span>
+      <span class="ptot ${lvT(o.t)}"><b>${fmt(o.t)}</b><small>из 5</small></span>
+      <span class="psub">${esc(it.area)} · сдача: ${esc(it.sdacha)}</span>
+      <span class="lot-strip">🏠 ${esc(it.lot_preview)}</span>
+      <span class="why">${esc(it.why)}</span>${mini(it)}
+      <span class="more">${op ? 'Скрыть ▴' : 'Квартиры ▾'}</span></button><div class="step">${i + 1}</div></div>`;
+  }).join('');
+
+  const ot = top.findIndex(o => o.it.id === openId);
+  if (ot >= 0) {
+    const it = top[ot].it;
+    $('slot').innerHTML = `<div class="sh"><b>${MEDAL[ot]} ${esc(it.name)} — квартиры и подробности</b><button class="x" type="button">Скрыть</button></div>${details(it)}`;
+    $('slot').hidden = false;
+  } else {
+    $('slot').hidden = true;
+    $('slot').innerHTML = '';
+  }
+
+  $('rows').innerHTML = rest.map((o, j) => {
+    const it = o.it, op = openId === it.id;
+    return `<div class="row${op ? ' open' : ''}" id="r-${it.id}"><button class="rh" type="button" data-id="${it.id}" aria-expanded="${op}">
+      <span class="rn">${j + 4}</span><span class="rt"><b>${esc(it.name)}</b><small>${esc(it.area)} · ${esc(it.sdacha)}</small><span class="rlot">🏠 ${esc(it.lot_preview)}</span></span>
+      ${md5(it)}<span class="rs ${lvT(o.t)}">${fmt(o.t)}</span><span class="chev" aria-hidden="true"></span></button>
+      ${op ? `<div class="rd">${details(it)}</div>` : ''}</div>`;
+  }).join('');
+
+  $('listh').firstChild.textContent = `Остальные ${rest.length} по порядку`;
+  const names = P.filter(p => active.has(p.key)).map(p => lc(p.short));
+  $('podhs').textContent = names.length ? `важнее всего: ${names.join(', ')} — с двойным весом` : 'нажмите на карточку — откроются подобранные квартиры и подробности';
+  $('reset').classList.toggle('on', active.size > 0);
+  if (user && !reduce) [$('pod'), $('rows')].forEach(el => el.animate([{opacity:.35},{opacity:1}], {duration:300, easing:'ease-out'}));
+
+  const rk = new Map(list.map((o, i) => [o.it.id, [i + 1, o.t]]));
+  mapDots.forEach((g, id) => {
+    const v = rk.get(id);
+    g.querySelector('text').textContent = v[0];
+    g.querySelector('circle.b').setAttribute('fill', COLT[lvT(v[1])]);
+  });
+  updateCta();
+}
+const _qo = new URLSearchParams(location.search).get('open');
+if (_qo && D.items.some(x => x.id === _qo)) openId = _qo;
+update(false);
+</script>
+</body>
+</html>
