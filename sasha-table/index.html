@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Таблица сравнения · 10 инвест-объектов декабря по 5 критериям">
+<meta property="og:description" content="Сводный лист в формате Google Таблицы: 5 критериев привлекательности, сортировка, веса ×2, расчёты без семейной ипотеки и 10 PDF.">
+<meta property="og:image" content="https://tarasov-advecs-unit5.ru/sasha-table/og.png">
+<meta property="og:url" content="https://tarasov-advecs-unit5.ru/sasha-table/">
+<meta property="og:type" content="website">
+<title>Инвест-таблица декабря · 10 объектов СПб по 5 критериям</title>
+<style>
+  :root {
+    --gs-green: #188038;
+    --gs-green-dark: #137333;
+    --gs-bg: #f8fafd;
+    --gs-bar: #edf2fa;
+    --gs-grid: #dadce0;
+    --gs-head: #f1f3f4;
+    --ink: #202124;
+    --muted: #5f6368;
+    --c5-bg: #ceead6; --c5-fg: #0d652d;
+    --c4-bg: #e6f4ea; --c4-fg: #137333;
+    --c3-bg: #fef7e0; --c3-fg: #b06000;
+    --c2-bg: #fce8e6; --c2-fg: #c5221f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: clip; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Google Sans", "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--gs-bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.38;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Шапка в стиле Google Sheets */
+  .gs-top {
+    background: #fff; border-bottom: 1px solid var(--gs-grid);
+    padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .gs-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .gs-icon {
+    width: 34px; height: 34px; border-radius: 6px; background: var(--gs-green);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .gs-icon svg { width: 20px; height: 20px; fill: #fff; }
+  .gs-title { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .gs-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .gs-sub b { color: var(--gs-green); }
+  .gs-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .gs-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 20px; font: inherit; font-size: 12.5px; font-weight: 700;
+    cursor: pointer; text-decoration: none; border: 1px solid transparent; transition: .12s;
+  }
+  .gs-btn.primary { background: var(--gs-green); color: #fff; }
+  .gs-btn.primary:hover { background: var(--gs-green-dark); }
+  .gs-btn.sec { background: #fff; color: var(--ink); border-color: var(--gs-grid); }
+  .gs-btn.sec:hover { background: #f1f3f4; }
+
+  /* Панель 5 критериев привлекательности */
+  .crit-bar {
+    background: var(--gs-bar); border-bottom: 1px solid var(--gs-grid);
+    padding: 10px 16px;
+  }
+  .crit-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px;
+    margin-bottom: 8px;
+  }
+  .crit-head h2 { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .crit-head span { font-size: 11.5px; color: var(--muted); }
+  .crit-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .crit {
+    background: #fff; border: 1px solid #d2dbe9; border-radius: 9px;
+    padding: 8px 10px; cursor: pointer; text-align: left; font: inherit; transition: .12s;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .crit:hover { border-color: var(--gs-green); }
+  .crit.on { border-color: var(--gs-green); background: #e6f4ea; box-shadow: inset 0 0 0 1px var(--gs-green); }
+  .crit-t { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--ink); }
+  .crit-w {
+    font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+    background: #f1f3f4; color: var(--muted);
+  }
+  .crit.on .crit-w { background: var(--gs-green); color: #fff; }
+  .crit-d { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+  /* Строка формул fx + фильтры листов */
+  .fx-bar {
+    background: #fff; border-bottom: 1px solid var(--gs-grid);
+    padding: 6px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .fx-left { display: flex; align-items: center; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.8px; color: var(--muted); min-width: 0; overflow: hidden; }
+  .fx-badge { font-style: italic; font-weight: 800; color: #5f6368; background: #f1f3f4; padding: 2px 7px; border-radius: 4px; font-family: Georgia, serif; }
+  .fx-expr { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1f2937; }
+  .sheet-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .stab {
+    padding: 5px 11px; border-radius: 6px; border: 1px solid var(--gs-grid); background: #f8f9fa;
+    color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .stab:hover { background: #eef1f5; color: var(--ink); }
+  .stab.on { background: #e6f4ea; border-color: var(--gs-green); color: var(--gs-green-dark); }
+
+  /* Главная Google Таблица */
+  .sheet-wrap {
+    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff;
+    border-bottom: 1px solid var(--gs-grid);
+  }
+  table.gs {
+    width: 100%; border-collapse: collapse; min-width: 1040px; font-size: 11.8px;
+  }
+  table.gs tr.col-letters th {
+    background: #f8f9fa; color: #70757a; font-size: 10px; font-weight: 700;
+    text-align: center; padding: 3px 4px; border: 1px solid var(--gs-grid); border-top: none;
+  }
+  table.gs tr.col-heads th {
+    background: var(--gs-head); color: var(--ink); font-size: 10.8px; font-weight: 800;
+    text-align: left; padding: 7px 6px; border: 1px solid var(--gs-grid);
+    white-space: nowrap; cursor: pointer; user-select: none; position: relative;
+  }
+  table.gs tr.col-heads th:hover { background: #e8eaed; }
+  table.gs tr.col-heads th.num, table.gs tr.col-heads th.sc { text-align: center; }
+  table.gs tr.col-heads th.sorted { background: #e6f4ea; color: var(--gs-green-dark); }
+  table.gs tr.col-heads th.k-hot { background: #d2e3fc; color: #174ea6; }
+  .sort-ic { font-size: 9px; margin-left: 2px; opacity: .75; }
+
+  table.gs tbody tr.data-tr td {
+    border: 1px solid var(--gs-grid); padding: 7px 6px; vertical-align: middle; background: #fff;
+  }
+  table.gs tbody tr.data-tr:hover td { background: #f8fbff; }
+  table.gs tbody tr.data-tr.sel td { background: #f2f9f4; }
+  table.gs tbody tr.data-tr.open td { border-bottom-color: var(--gs-green); }
+
+  /* Липкая колонка номера и названия */
+  table.gs th.sticky-1, table.gs td.sticky-1 {
+    position: sticky; left: 0; z-index: 2; width: 48px; min-width: 48px; text-align: center;
+    background: #f8f9fa; color: #5f6368; font-weight: 700; font-size: 11px;
+  }
+  table.gs th.sticky-2, table.gs td.sticky-2 {
+    position: sticky; left: 48px; z-index: 2; min-width: 195px; max-width: 215px;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.04);
+  }
+  table.gs tr.col-heads th.sticky-1, table.gs tr.col-heads th.sticky-2 { z-index: 4; background: var(--gs-head); }
+  table.gs tr.col-letters th.sticky-1, table.gs tr.col-letters th.sticky-2 { z-index: 4; }
+
+  .chk-cell { display: flex; align-items: center; justify-content: center; gap: 3px; }
+  .chk-cell input { width: 14px; height: 14px; accent-color: var(--gs-green); cursor: pointer; }
+  .obj-btn {
+    background: none; border: 0; padding: 0; text-align: left; font: inherit; cursor: pointer; width: 100%;
+  }
+  .obj-name { font-weight: 800; color: var(--ink); font-size: 12.8px; display: flex; align-items: center; gap: 5px; }
+  .obj-name .arr { font-size: 10px; color: var(--gs-green); }
+  .obj-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .type-pill {
+    display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+  }
+  .type-pill.comm { background: #e8f0fe; color: #1967d2; }
+  .type-pill.apt { background: #e6f4ea; color: #137333; }
+
+  .p-main { font-weight: 800; white-space: nowrap; font-size: 13px; }
+  .p-main.g { color: var(--gs-green-dark); }
+  .p-old { font-size: 10.5px; color: #80868b; text-decoration: line-through; margin-left: 4px; font-weight: 500; }
+  .p-sub { font-size: 10.8px; color: var(--muted); white-space: nowrap; margin-top: 1px; }
+
+  /* Условное форматирование ячеек K1..K5 */
+  td.sc-cell {
+    text-align: center; font-weight: 800; font-size: 12.5px; width: 46px; cursor: pointer;
+  }
+  td.sc-5 { background: var(--c5-bg) !important; color: var(--c5-fg); }
+  td.sc-4 { background: var(--c4-bg) !important; color: var(--c4-fg); }
+  td.sc-3 { background: var(--c3-bg) !important; color: var(--c3-fg); }
+  td.sc-2 { background: var(--c2-bg) !important; color: var(--c2-fg); }
+
+  /* Итоговый балл с мини-шкалой */
+  td.tot-cell { text-align: center; min-width: 64px; }
+  .tot-num { font-size: 13.5px; font-weight: 800; color: var(--gs-green-dark); }
+  .tot-bar { height: 4px; background: #e8eaed; border-radius: 3px; overflow: hidden; margin-top: 2px; }
+  .tot-fill { height: 100%; background: var(--gs-green); border-radius: 3px; }
+
+  .pdf-a {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 4.5px 7px; border-radius: 5px; background: var(--ink); color: #fff;
+    text-decoration: none; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  .pdf-a:hover { background: #3c4043; }
+
+  /* Раскрывающаяся строка подробностей прямо внутри таблицы */
+  tr.detail-tr td {
+    background: #fafcff; border: 1px solid var(--gs-grid); border-top: none; padding: 0;
+  }
+  .det-inner {
+    padding: 12px 16px 14px 44px; display: grid; grid-template-columns: 165px 1fr 1fr; gap: 14px; align-items: start;
+    max-width: 1080px;
+  }
+  .det-plan {
+    background: #fff; border: 1px solid var(--gs-grid); border-radius: 8px; padding: 6px; text-align: center;
+  }
+  .det-plan img { width: 100%; max-height: 135px; object-fit: contain; cursor: zoom-in; display: block; }
+  .det-plan span { display: block; font-size: 10.5px; color: var(--gs-green-dark); font-weight: 700; margin-top: 4px; cursor: pointer; }
+  .det-col h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--gs-green-dark); margin-bottom: 5px; }
+  .det-col.risk h4 { color: #b06000; }
+  .det-col p { font-size: 12.4px; color: #202124; line-height: 1.45; margin-bottom: 6px; }
+  .det-meta { font-size: 11.5px; color: var(--muted); }
+
+  /* Лист аудита 03.12 */
+  .audit-sheet { padding: 14px 16px; background: #fff; display: none; }
+  .audit-sheet.on { display: block; }
+  .audit-tbl { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+  .audit-tbl th, .audit-tbl td { border: 1px solid var(--gs-grid); padding: 7px 10px; text-align: left; }
+  .audit-tbl th { background: var(--gs-head); font-size: 11.2px; font-weight: 800; }
+
+  /* Нижняя панель статуса (как в Google Sheets) */
+  .gs-foot {
+    position: sticky; bottom: 0; z-index: 10;
+    background: #f1f3f4; border-top: 1px solid var(--gs-grid);
+    padding: 8px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .foot-l { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .foot-l b { color: var(--ink); }
+  .toast { font-size: 12px; font-weight: 700; color: var(--gs-green-dark); display: none; }
+
+  /* Лайтбокс планировки */
+  .lb { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .lb.on { display: flex; }
+  .lb-box { background: #fff; border-radius: 12px; max-width: 800px; width: 100%; padding: 12px; position: relative; }
+  .lb-box img { width: 100%; max-height: 75vh; object-fit: contain; display: block; }
+  .lb-cap { margin-top: 8px; font-size: 13px; font-weight: 700; text-align: center; }
+  .lb-x { position: absolute; right: 10px; top: 10px; width: 30px; height: 30px; border-radius: 50%; border: 0; background: var(--gs-green); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; }
+
+  @media (max-width: 960px) {
+    .crit-grid { grid-template-columns: repeat(2, 1fr); }
+    .det-inner { grid-template-columns: 1fr; padding-left: 16px; }
+  }
+  @media (max-width: 560px) {
+    .crit-grid { grid-template-columns: 1fr; }
+    table.gs th.sticky-2, table.gs td.sticky-2 { min-width: 165px; max-width: 175px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="gs-top">
+  <div class="gs-brand">
+    <div class="gs-icon">
+      <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 4h-6V5h6v2zm-8 0H5V5h6v2zm-6 2h6v3H5V9zm0 5h6v5H5v-5zm8 5v-5h6v5h-6zm0-7V9h6v3h-6z"/></svg>
+    </div>
+    <div>
+      <div class="gs-title">Инвест-подборка СПб · Декабрь 2026 (10 объектов)</div>
+      <div class="gs-sub">
+        <span>Денис Тарасов · «Адвекс Юнит»</span>
+        <span>·</span>
+        <span><b>Сверено 15.12.2026</b></span>
+        <span>·</span>
+        <span>Без семейной ипотеки и без апартов</span>
+      </div>
+    </div>
+  </div>
+  <div class="gs-actions">
+    <button class="gs-btn primary" type="button" onclick="copyAndOpen()">Скопировать выбор в Telegram (<span id="topCnt">0</span>)</button>
+    <a class="gs-btn sec" href="https://t.me/TarasovDenis_spb" target="_blank" rel="noopener">@TarasovDenis_spb</a>
+  </div>
+</header>
+
+<section class="crit-bar">
+  <div class="crit-head">
+    <h2>5 критериев оценки привлекательности (нажми на критерий, чтобы усилить вес ×2)</h2>
+    <span>Нажимай на заголовки колонок для сортировки · клик по строке открывает планировку, градплан и честный риск</span>
+  </div>
+  <div class="crit-grid" id="critGrid"></div>
+</section>
+
+<section class="fx-bar">
+  <div class="fx-left">
+    <span class="fx-badge">fx</span>
+    <span class="fx-expr" id="fxExpr"></span>
+  </div>
+  <div class="sheet-tabs" id="sheetTabs">
+    <button class="stab on" onclick="setSheet('all', this)">Все 10</button>
+    <button class="stab" onclick="setSheet('comm', this)">Коммерция 1 эт. (5)</button>
+    <button class="stab" onclick="setSheet('apt', this)">Квартиры (5)</button>
+    <button class="stab" onclick="setSheet('ready', this)">Сданы / 2026 (5)</button>
+    <button class="stab" onclick="setSheet('audit', this)">Аудит 03.12 (16 лотов)</button>
+  </div>
+</section>
+
+<div class="sheet-wrap" id="mainSheet">
+  <table class="gs">
+    <thead>
+      <tr class="col-letters">
+        <th class="sticky-1"></th>
+        <th class="sticky-2">A</th>
+        <th>B</th>
+        <th>C</th>
+        <th>D</th>
+        <th>E</th>
+        <th>F</th>
+        <th>G</th>
+        <th>H</th>
+        <th>I</th>
+        <th>J</th>
+        <th>K</th>
+        <th>L</th>
+        <th>M</th>
+      </tr>
+      <tr class="col-heads" id="tblHead"></tr>
+    </thead>
+    <tbody id="tblBody"></tbody>
+  </table>
+</div>
+
+<div class="audit-sheet" id="auditSheet">
+  <h3 style="margin-bottom:10px;font-size:14.5px">Статус 16 объектов из прошлой подборки от 3 декабря (сверка 15.12.2026)</h3>
+  <table class="audit-tbl">
+    <thead>
+      <tr><th>Объект (03.12)</th><th>Статус 15.12</th><th>Что изменилось</th><th>Решение</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>МОСКО Р1-К-15</b> (43,7 м²)</td><td style="color:#c5221f;font-weight:700">❌ Продан</td><td>Лот ушёл. Ближайшая замена в корп. 1: Р1-К-19 (47 м², 19,69 млн)</td><td>Убран</td></tr>
+      <tr><td><b>МОСКО Р1-К-20</b> (65,6 м²)</td><td style="color:#b06000;font-weight:700">📈 Подорожал</td><td>26,97 → 27,24 млн ₽ (+269 тыс., окна во двор)</td><td>В резерве</td></tr>
+      <tr><td><b>Сампсониевский, 32</b> (LEGENDA)</td><td style="color:#137333;font-weight:700">🔥 Сильно выгоднее</td><td>До 30.12 скидка −27% при 100% (3Е №219 — 30,11 вместо 41,25 млн) и −20% в рассрочку</td><td><b>Включён в топ-10</b></td></tr>
+      <tr><td><b>Большая Охта</b> (ЛСР, комм.)</td><td style="color:#137333;font-weight:700">🔥 Выгоднее с 14.12</td><td>ЛСР дала доп. −5% при 100% на дом 5 (2-я оч.) — 6-н 57,5 м² ≈ 22,37 млн</td><td><b>Включён в топ-10</b></td></tr>
+      <tr><td><b>ID Petrogradskaya</b> (Евроинвест)</td><td style="color:#137333;font-weight:700">🔥 Дедлайн 31.12</td><td>Подобрали 2Е №553 (26,36 млн, −17%) + вход ПВ 5% до 2029 (с января рост цен и ПВ)</td><td><b>Включён в топ-10</b></td></tr>
+      <tr><td><b>СТАВНИ Обводный</b> / <b>Фабула №6</b></td><td style="color:#137333;font-weight:700">🔥 Выгоднее</td><td>СТАВНИ: −15% (№199 за 25,87 млн) + отделка в рассрочку; Фабула подешевела на −395 тыс. (26,28 млн)</td><td>В резерве (запросим при интересе)</td></tr>
+      <tr><td><b>Альпен Н.3</b> / <b>Легенда ВО П-10</b></td><td style="color:#137333;font-weight:700">✅ Свободны</td><td>Цены прежние (14,77 млн и 23,32 млн), оба лота с витриной на улицу</td><td><b>Оставлены в топ-10</b></td></tr>
+      <tr><td><b>Новая Земля №24, Дубровский №5, SeaView 46Н, Остров Первых №286</b></td><td>✅ Свободны</td><td>Цены без изменений</td><td>В резерве</td></tr>
+      <tr><td><b>17/33 №454</b> / <b>Аристократ №194</b></td><td style="color:#5f6368">🚫 Исключены</td><td>17/33 — апартаменты (исключаем); Аристократ — переплата +8,9% и ключи в конце 2030</td><td>Убраны</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="gs-foot">
+  <div class="foot-l">
+    <span>Показано строк: <b id="rowCnt">10</b></span>
+    <span>·</span>
+    <span>Отмечено чекбоксом: <b id="botCnt">0</b></span>
+    <span class="toast" id="toast">✓ Выбранные объекты скопированы — вставь в чат @TarasovDenis_spb!</span>
+  </div>
+  <div style="font-size:11.5px;color:var(--muted)">
+    Клик по названию ЖК раскрывает планировку, градплан и риски · Цены на 15.12.2026 (не оферта)
+  </div>
+</div>
+
+<div class="lb" id="lb" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="lb-box">
+    <button class="lb-x" type="button" onclick="document.getElementById('lb').classList.remove('on')">×</button>
+    <img id="lbimg" src="" alt="Планировка">
+    <div class="lb-cap" id="lbcap"></div>
+  </div>
+</div>
+
+<script>
+const CRIT = [
+  { key: "k1", short: "K1 Скидка/0%", name: "K1 · Скидка / 0% рассрочка", desc: "Прямая скидка декабря (−17…27%), 0% переплаты или субсид. рын. ипотека (без семейки)" },
+  { key: "k2", short: "K2 Градплан", name: "K2 · Градплан 2026–2030", desc: "ВСМ (2028), Б. Смоленский мост + ШМСД, Московские ворота, ЗСД В.О., Остров фортов" },
+  { key: "k3", short: "K3 Сдача", name: "K3 · Срок сдачи", desc: "5 = сдан / IV кв. 2026 · 4 = 2027 · 3 = нач. 2029 · 2 = конец 2029" },
+  { key: "k4", short: "K4 Вход/м²", name: "K4 · Порог входа и м²", desc: "Мин. первый взнос сейчас (от 1,59 млн) и запас прочности цены за м²" },
+  { key: "k5", short: "K5 Ликвидн.", name: "K5 · Ликвидность", desc: "Витрина 1-го этажа, близость метро, класс дома, спрос аренды и перепродажи" }
+];
+
+const ROWS = [
+  {
+    id: 1, cat: "comm", type: "Коммерция", ready: true,
+    name: "Альпен · пом. Н.3", sub: "AAG · Красногвардейский · 25,61 м² · витрина",
+    price: 14.77, base: 14.77, m2: 577, entry: 7.39,
+    cond: "100% или расср. 50/50 (1,5 г.)", condSub: "ПВ от ~7,39 млн (уточним у AAG)",
+    ddl: "IV кв. 2026", ddlSort: 2026.4,
+    k: [4, 4, 5, 5, 5],
+    why: "Большой Смоленский мост (движение 2027, финал 2028) + дефицитный малый метраж 25,6 м² с витриной на улицу и потолками до 5,7 м — быстро сдаётся под кофе/ПВЗ/сервис.",
+    risk: "Высокая ставка за м² (577 тыс. ₽/м²) из-за компактного метража; доходность держится на скорости сдачи без простоя.",
+    plan: "https://selcdn.trendagent.ru/images/ba/ts/315665c93ac1d39c902997415910b7fe.png",
+    pdf: "/sasha-invest/pdf/lot-1.pdf"
+  },
+  {
+    id: 2, cat: "comm", type: "Коммерция", ready: true,
+    name: "Тележная 21-29 · пом. К.8", sub: "ГК Реновация · Центр · 61,80 м² · 5 мин метро",
+    price: 21.63, base: 21.63, m2: 350, entry: 21.63,
+    cond: "100% (ДКП) / комм. ипотека", condSub: "ключи сразу · аренда с 1-го мес.",
+    ddl: "ДОМ СДАН", ddlSort: 2024.2,
+    k: [3, 5, 5, 4, 4],
+    why: "Терминал ВСМ Москва–СПб (запуск апрель 2028, 2 ч 15 мин до Москвы) в пешей доступности + аномально низкие 350 тыс. ₽/м² в сданном доме Центрального района.",
+    risk: "Тихая вторая линия от Невского — нужен целевой арендатор (клиника, офис-шоурум, салон), не импульсный трафик.",
+    plan: "https://selcdn.trendagent.ru/images/p/6/fr10p0dskli7r1hfeu1rzf85.png",
+    pdf: "/sasha-invest/pdf/lot-2.pdf"
+  },
+  {
+    id: 3, cat: "comm", type: "Коммерция", ready: true,
+    name: "Большая Охта · пом. 6-н (д. 5)", sub: "ЛСР · Красногвардейский · 57,50 м² · 2 стороны",
+    price: 22.37, base: 23.55, m2: 389, entry: 22.37,
+    cond: "Акция ЛСР −5% с 14.12 (100%)", condSub: "экономия ≈ 1,18 млн к прайсу",
+    ddl: "IV кв. 2026", ddlSort: 2026.4,
+    k: [4, 5, 5, 4, 4],
+    why: "Большой Смоленский мост + ШМСД (3-й этап с конца 2026) + огромный жилой массив бизнес-класса ЛСР с высоким «домашним» трафиком. Есть также витрина №3-н (дом 10, 21,87 млн).",
+    risk: "20 мин до м. «Ладожская» — трафик локальный (жители квартала и авто), формат сетевого ретейла «у дома».",
+    plan: "https://selcdn.trendagent.ru/images/g/e/i2d8og1dl6ec6srva3xbooxm.png",
+    pdf: "/sasha-invest/pdf/lot-3.pdf"
+  },
+  {
+    id: 4, cat: "comm", type: "Коммерция", ready: false,
+    name: "Легенда Васильевского · П-10", sub: "LEGENDA · В.О. Кожевенная · 45,71 м² · витрина",
+    price: 23.32, base: 25.91, m2: 510, entry: 7.77,
+    cond: "−10% (100%) / расср. до 12.2028", condSub: "от БС 25,91 млн · 1 эт. витрина",
+    ddl: "I кв. 2029", ddlSort: 2029.1,
+    k: [4, 4, 3, 4, 4],
+    why: "Шкиперская развязка ЗСД к Наличной (2-я пол. 2027) + действующее м. «Горный институт» + поток «Севкабель Порта» + платёжеспособные жители LEGENDA.",
+    risk: "Метро «Гавань» сдвинуто на 2034 г., сдача I кв. 2029 — ставка на длинную рассрочку и рост цены к вводу.",
+    plan: "https://selcdn.trendagent.ru/images/w3/ce/fcd310ac0ea9ed1959a366527d14026b.png",
+    pdf: "/sasha-invest/pdf/lot-4.pdf"
+  },
+  {
+    id: 5, cat: "comm", type: "Коммерция", ready: true,
+    name: "Куинджи · пом. 601 (RBI)", sub: "RBI · Обводный / ул. Тосина · 88,10 м² · витрина",
+    price: 31.00, base: 31.00, m2: 352, entry: 31.00,
+    cond: "100% оплата (отсрочку уточним)", condSub: "352 тыс. ₽/м² — редкость у RBI!",
+    ddl: "IV кв. 2026", ddlSort: 2026.4,
+    k: [3, 5, 5, 3, 5],
+    why: "ВСМ 2028 + масштабный редевелопмент «серого пояса» Лиговского/Обводного. Витрина 88 м² от RBI под сетевого арендатора (клиника, винотека, кафе) на 5–7 лет.",
+    risk: "Чек 31 млн ₽ и активная стройка соседних кварталов — пиковый трафик сформируется в 2027–2029 гг.",
+    plan: "https://selcdn.trendagent.ru/images/0/h/m3c6aqm1b8203ul9cmg7l4yz.png",
+    pdf: "/sasha-invest/pdf/lot-5.pdf"
+  },
+  {
+    id: 6, cat: "apt", type: "Квартира 2Е", ready: false,
+    name: "Кронфорт · 2Е №83", sub: "Главстрой · Кронштадт · 41,82 м² · White Box",
+    price: 11.62, base: 15.16, m2: 278, entry: 3.50,
+    cond: "−23,3% (100%) / субс. рын. ип.", condSub: "БЕЗ семейки · на 89 м² до −29,5%",
+    ddl: "II кв. 2027", ddlSort: 2027.2,
+    k: [5, 5, 4, 5, 4],
+    why: "Федеральный кластер «Остров фортов» (эффект ранней Лахты) при жёстком дефиците новостроек. Вход 278 тыс. ₽/м² с White Box + субсидированная рыночная ипотека по цене 100%.",
+    risk: "Нет метро (только авто/КАД и метеоры летом) и 2-й этаж (есть 4-й эт. 3Е 56,4 м² за 15,93 млн с −23,3%).",
+    plan: "https://selcdn.trendagent.ru/images/q/g/nplffnf0roxyscemo2otgmn8.png",
+    pdf: "/sasha-invest/pdf/lot-6.pdf"
+  },
+  {
+    id: 7, cat: "apt", type: "Квартира 2Е", ready: false,
+    name: "Гранат · 2Е №1070 (РСТИ)", sub: "РСТИ · 10 мин м. Бухарестская · 31,84 м²",
+    price: 12.80, base: 16.22, m2: 402, entry: 2.56,
+    cond: "−21,1% в 20/80 (3 м) и 30/70 (6 м)", condSub: "ПВ 2,56 млн · 0% удорожания!",
+    ddl: "II кв. 2029", ddlSort: 2029.2,
+    k: [5, 4, 3, 5, 4],
+    why: "Идеальный «мост» под выход из вклада или продажу актива на Невском: платишь 2,56 млн сейчас, фиксируешь скидку 3,42 млн ₽, остаток — через 3–6 мес без переплаты.",
+    risk: "Сдача II кв. 2029, без отделки и 2-й этаж (на 5-м этаже аналогичная №1085 — 13,35 млн ₽).",
+    plan: "https://selcdn.trendagent.ru/images/v0/y5/dc3529bd3362707f26f466896286d998.png",
+    pdf: "/sasha-invest/pdf/lot-7.pdf"
+  },
+  {
+    id: 8, cat: "apt", type: "Квартира 1К", ready: false,
+    name: "Траектория Знатный · №3.8.1", sub: "ГК Вертикаль · Московские ворота · 37,60 м² · 8 эт.",
+    price: 18.35, base: 18.35, m2: 488, entry: 3.67,
+    cond: "0% рассрочка 5×20% до 12.2027", condSub: "ПВ 3,67 млн · 0 ₽/мес · White Box",
+    ddl: "III кв. 2027", ddlSort: 2027.3,
+    k: [5, 5, 4, 5, 5],
+    why: "Деловой кластер «Московские ворота» (релокация Газпрома/ВТБ/IT) + финал 0% рассрочки ПОСЛЕ сдачи дома: 80% денег на депозите дают скрытую скидку ~10–14%.",
+    risk: "Нет прямой скидки при 100% оплате — вся экономика в 0% рассрочке и скором вводе (меньше года).",
+    plan: "https://selcdn.trendagent.ru/images/e8/dw/agh5320bklebyopi96so034x.png",
+    pdf: "/sasha-invest/pdf/lot-8.pdf"
+  },
+  {
+    id: 9, cat: "apt", type: "Квартира 2Е", ready: false,
+    name: "ID Petrogradskaya · №553", sub: "Евроинвест · Петроградка у Карповки · 41,79 м² · 6 эт.",
+    price: 26.36, base: 31.76, m2: 631, entry: 1.59,
+    cond: "ПВ 5% до 2029 или −17% (100%)", condSub: "ПВ от 1,59 млн · дедлайн 31.12!",
+    ddl: "IV кв. 2029", ddlSort: 2029.4,
+    k: [5, 5, 2, 5, 5],
+    why: "Тотальный дефицит новой земли на Петроградке (новые старты 750–950 тыс./м²). Минимальный вход 5% до 31 декабря (с января повышение цен и ПВ). Студии от 15,21 млн (−20%).",
+    risk: "Ключи в 2030, без отделки; при ПВ 5% расчёт от базовой цены 31,76 млн с промежуточными платежами.",
+    plan: "https://selcdn.trendagent.ru/images/53/gy/ya1bfl2w87tb3ey5w0hxrzqb.png",
+    pdf: "/sasha-invest/pdf/lot-9.pdf"
+  },
+  {
+    id: 10, cat: "apt", type: "Квартира 3Е", ready: true,
+    name: "Сампсониевский, 32 · №219", sub: "LEGENDA · 5 мин Петроградка · 58,67 м² · 7 эт. White Box",
+    price: 30.11, base: 41.25, m2: 513, entry: 9.00,
+    cond: "−27% (100%) / −20% расср. / ип.", condSub: "−11,14 млн! Дедлайн 30.12",
+    ddl: "ДОМ СДАН", ddlSort: 2026.3,
+    k: [5, 4, 5, 3, 5],
+    why: "Готовый бизнес-класс LEGENDA по 513 тыс. ₽/м² в 5 мин от Петроградки — на 100–150 тыс./м² ниже строящихся соседей, ноль рисков стройки, ключи сразу.",
+    risk: "−27% только при 100% до 30.12; −20% в рассрочку ограничено пулом 30 кв. (проверим остаток в день брони).",
+    plan: "https://selcdn.trendagent.ru/images/4/c/5smn88g04bggnaw7tbmabeai.png",
+    pdf: "/sasha-invest/pdf/lot-10.pdf"
+  }
+];
+
+const boost = new Set();
+let curSheet = "all";
+let sortKey = "tot";
+let sortDir = -1; // -1 desc, 1 asc
+const openRows = new Set([10]); // Первую лидер-строку можно держать закрытой или открыть одну
+openRows.clear();
+const picked = new Set();
+
+const fmt2 = n => n.toFixed(2).replace(".", ",");
+const fmt1 = n => (Math.round(n * 10 + 1e-9) / 10).toFixed(1).replace(".", ",");
+
+function calcTot(r) {
+  let s = 0, w = 0;
+  r.k.forEach((v, i) => {
+    const m = boost.has(CRIT[i].key) ? 2 : 1;
+    s += v * m; w += m;
+  });
+  return s / w;
+}
+
+function renderCriteria() {
+  document.getElementById("critGrid").innerHTML = CRIT.map(c => {
+    const on = boost.has(c.key);
+    return `<button class="crit ${on?'on':''}" type="button" onclick="toggleBoost('${c.key}')">
+      <div class="crit-t"><span>${c.name}</span><span class="crit-w">${on?'×2':'×1'}</span></div>
+      <div class="crit-d">${c.desc}</div>
+    </button>`;
+  }).join("");
+
+  const terms = CRIT.map(c => boost.has(c.key) ? `2*${c.key.toUpperCase()}` : c.key.toUpperCase());
+  const denom = 5 + boost.size;
+  document.getElementById("fxExpr").textContent = `= (${terms.join(" + ")}) / ${denom}   // Итоговый балл привлекательности (из 5,0)`;
+}
+
+const COLS = [
+  { id: "chk", label: "✓", cls: "sticky-1", nosort: true },
+  { id: "name", label: "Объект / ЖК / район", cls: "sticky-2" },
+  { id: "type", label: "Тип", cls: "" },
+  { id: "price", label: "Цена", cls: "num" },
+  { id: "m2", label: "₽/м²", cls: "num" },
+  { id: "entry", label: "Вход", cls: "num" },
+  { id: "cond", label: "Условия декабря", cls: "", nosort: true },
+  { id: "ddlSort", label: "Сдача", cls: "num" },
+  { id: "k0", label: "K1", cls: "sc", ckey: "k1" },
+  { id: "k1", label: "K2", cls: "sc", ckey: "k2" },
+  { id: "k2", label: "K3", cls: "sc", ckey: "k3" },
+  { id: "k3", label: "K4", cls: "sc", ckey: "k4" },
+  { id: "k4", label: "K5", cls: "sc", ckey: "k5" },
+  { id: "tot", label: "★ Итог", cls: "sc" },
+  { id: "pdf", label: "PDF", cls: "sc", nosort: true }
+];
+
+function renderHead() {
+  // Adjust letters count dynamically (15 cols -> #, A..N)
+  const letters = ["", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N"];
+  document.querySelector("tr.col-letters").innerHTML = letters.map((l, idx) =>
+    `<th class="${idx===0?'sticky-1':(idx===1?'sticky-2':'')}">${l}</th>`
+  ).join("");
+
+  document.getElementById("tblHead").innerHTML = COLS.map(c => {
+    const isS = sortKey === c.id;
+    const isH = c.ckey && boost.has(c.ckey);
+    const arrow = c.nosort ? "" : `<span class="sort-ic">${isS ? (sortDir === -1 ? "▼" : "▲") : "↕"}</span>`;
+    const oc = c.nosort ? "" : `onclick="setSort('${c.id}')"`;
+    return `<th class="${c.cls} ${isS?'sorted':''} ${isH?'k-hot':''}" ${oc}>${c.label}${arrow}</th>`;
+  }).join("");
+}
+
+function getVal(r, key) {
+  if (key === "tot") return calcTot(r);
+  if (key.startsWith("k")) return r.k[Number(key.slice(1))];
+  return r[key];
+}
+
+function renderBody() {
+  let list = ROWS.filter(r => {
+    if (curSheet === "comm") return r.cat === "comm";
+    if (curSheet === "apt") return r.cat === "apt";
+    if (curSheet === "ready") return r.ready;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    const va = getVal(a, sortKey), vb = getVal(b, sortKey);
+    if (typeof va === "string") return va.localeCompare(vb, "ru") * sortDir;
+    if (Math.abs(va - vb) > 1e-9) return (va - vb) * sortDir;
+    return calcTot(b) - calcTot(a);
+  });
+
+  document.getElementById("rowCnt").textContent = list.length;
+
+  let html = "";
+  list.forEach((r, idx) => {
+    const tot = calcTot(r);
+    const isOpen = openRows.has(r.id);
+    const isSel = picked.has(r.id);
+    const hasDisc = r.base - r.price > 0.2;
+    const pct = Math.round((tot / 5) * 100);
+    html += `<tr class="data-tr ${isSel?'sel':''} ${isOpen?'open':''}">
+      <td class="sticky-1"><div class="chk-cell"><input type="checkbox" ${isSel?'checked':''} onchange="togglePick(${r.id})" title="Выбрать"><span>${idx+1}</span></div></td>
+      <td class="sticky-2">
+        <button class="obj-btn" type="button" onclick="toggleRow(${r.id})">
+          <div class="obj-name"><span class="arr">${isOpen?'▾':'▸'}</span>${r.name}</div>
+          <div class="obj-sub">${r.sub}</div>
+        </button>
+      </td>
+      <td><span class="type-pill ${r.cat}">${r.type}</span></td>
+      <td style="text-align:right">
+        <div class="p-main ${hasDisc?'g':''}">${fmt2(r.price)} млн${hasDisc?`<span class="p-old">${fmt2(r.base)}</span>`:''}</div>
+        ${hasDisc?`<div class="p-sub" style="color:var(--gs-green-dark)">−${fmt2(r.base - r.price)} млн</div>`:''}
+      </td>
+      <td style="text-align:right;white-space:nowrap;font-weight:700;color:${r.m2<=405?'var(--gs-green-dark)':'var(--ink)'}">${r.m2} тыс.</td>
+      <td style="text-align:right;white-space:nowrap;font-weight:800;color:${r.entry<=8?'var(--gs-green-dark)':'var(--ink)'}">${fmt2(r.entry)} млн</td>
+      <td>
+        <div style="font-weight:700;font-size:12px">${r.cond}</div>
+        <div class="p-sub">${r.condSub}</div>
+      </td>
+      <td style="text-align:center;white-space:nowrap;font-weight:700;color:${r.ready?'var(--gs-green-dark)':'var(--ink)'}">${r.ddl}</td>
+      ${r.k.map((v, ki) => `<td class="sc-cell sc-${v}" onclick="toggleRow(${r.id})" title="${CRIT[ki].name}: ${v} из 5">${v}</td>`).join("")}
+      <td class="tot-cell">
+        <div class="tot-num">${fmt1(tot)}</div>
+        <div class="tot-bar"><div class="tot-fill" style="width:${pct}%"></div></div>
+      </td>
+      <td style="text-align:center"><a class="pdf-a" href="${r.pdf}" target="_blank" rel="noopener">PDF →</a></td>
+    </tr>`;
+    if (isOpen) {
+      html += `<tr class="detail-tr"><td colspan="15">
+        <div class="det-inner">
+          <div class="det-plan">
+            <img src="${r.plan}" alt="Планировка ${r.name}" onclick="openLb('${r.plan}','${r.name} · ${r.sub}')">
+            <span onclick="openLb('${r.plan}','${r.name} · ${r.sub}')">🔍 Планировка крупно</span>
+          </div>
+          <div class="det-col">
+            <h4>Инвестиционная привлекательность (градплан и экономика)</h4>
+            <p>${r.why}</p>
+            <div class="det-meta"><b>Условия:</b> ${r.cond} (${r.condSub})</div>
+          </div>
+          <div class="det-col risk">
+            <h4>Честный риск</h4>
+            <p>${r.risk}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <a class="gs-btn primary" style="padding:6px 12px;font-size:12px" href="${r.pdf}" target="_blank" rel="noopener">Открыть 2-стр. PDF →</a>
+              <button class="gs-btn sec" style="padding:6px 12px;font-size:12px" type="button" onclick="togglePick(${r.id})">${isSel?'✓ В шорт-листе':'+ В шорт-лист'}</button>
+            </div>
+          </div>
+        </div>
+      </td></tr>`;
+    }
+  });
+  document.getElementById("tblBody").innerHTML = html;
+}
+
+window.toggleBoost = function(k) {
+  if (boost.has(k)) boost.delete(k); else boost.add(k);
+  renderCriteria(); renderHead(); renderBody();
+};
+window.setSort = function(col) {
+  if (sortKey === col) sortDir *= -1;
+  else {
+    sortKey = col;
+    sortDir = (col === "price" || col === "m2" || col === "entry" || col === "ddlSort" || col === "name" || col === "type") ? 1 : -1;
+  }
+  renderHead(); renderBody();
+};
+window.setSheet = function(s, btn) {
+  curSheet = s;
+  document.querySelectorAll("#sheetTabs .stab").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  const isAudit = s === "audit";
+  document.getElementById("mainSheet").style.display = isAudit ? "none" : "block";
+  document.getElementById("auditSheet").classList.toggle("on", isAudit);
+  if (!isAudit) renderBody();
+};
+window.toggleRow = function(id) {
+  if (openRows.has(id)) openRows.delete(id); else openRows.add(id);
+  renderBody();
+};
+window.togglePick = function(id) {
+  if (picked.has(id)) picked.delete(id); else picked.add(id);
+  document.getElementById("topCnt").textContent = picked.size;
+  document.getElementById("botCnt").textContent = picked.size;
+  renderBody();
+};
+window.openLb = function(src, cap) {
+  document.getElementById("lbimg").src = src;
+  document.getElementById("lbcap").textContent = cap;
+  document.getElementById("lb").classList.add("on");
+};
+window.copyAndOpen = function() {
+  let txt = "Денис, привет! Посмотрел таблицу объектов декабря. Интересны:\n";
+  if (picked.size) {
+    txt += [...picked].map(id => {
+      const r = ROWS.find(x => x.id === id);
+      return `— ${r.name} (${fmt2(r.price)} млн ₽, ${r.cond})`;
+    }).join("\n") + "\nПришли точный график и условия.";
+  } else {
+    txt = "Денис, привет! Посмотрел таблицу декабря — давай обсудим пару вариантов.";
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{});
+  document.getElementById("toast").style.display = "inline";
+  setTimeout(() => window.open("https://t.me/TarasovDenis_spb", "_blank", "noopener"), 220);
+};
+
+renderCriteria();
+renderHead();
+renderBody();
+</script>
+</body>
+</html>
