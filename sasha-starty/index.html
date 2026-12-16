@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Закрытые старты в Центре СПб · декабрь 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#23448E;
+  --blue2:#355BB0;
+  --blue-soft:#EEF3FC;
+  --ink:#19202C;
+  --muted:#5E687A;
+  --line:#DCE2EE;
+  --bg:#F4F6FB;
+  --card:#FFFFFF;
+  --good:#117A4B;
+  --good-bg:#EAF8F0;
+  --good-line:#BDE5CE;
+  --amber:#9A5B08;
+  --amber-bg:#FFF8E7;
+  --amber-line:#EED28A;
+  --r:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.46 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:44px;
+  overflow-x:clip;
+  max-width:100vw;
+}
+.wrap{max-width:760px;width:100%;margin:0 auto;padding:0 14px}
+
+/* Компактная шапка */
+.hero{
+  background:radial-gradient(125% 140% at 100% 0%,#3F67C2 0%,var(--blue) 52%,#19326B 100%);
+  color:#fff;
+  padding:14px 0 15px;
+}
+h1{
+  font-size:21px;
+  line-height:1.15;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.hero-sub{
+  margin-top:4px;
+  font-size:13px;
+  color:#DCE5F8;
+  line-height:1.35;
+}
+
+/* Верхний обзор 2 стартов рядом */
+.overview-sec{margin-top:14px}
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  margin-bottom:9px;
+}
+.sec-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.sec-head span{font-size:12px;color:var(--muted);font-weight:600}
+
+.pair-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+.pair-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-decoration:none;
+  color:inherit;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:11px 11px 10px;
+  box-shadow:0 6px 18px rgba(25,32,44,.05);
+  transition:transform .15s,border-color .15s;
+}
+.pair-card:active{transform:scale(.98)}
+.pair-card.ready{
+  border-color:var(--good-line);
+  background:linear-gradient(180deg,#F5FCF8 0%,#FFFFFF 65%);
+}
+.pair-card.soon{
+  border-color:var(--amber-line);
+  background:linear-gradient(180deg,#FFFBF0 0%,#FFFFFF 65%);
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  font-weight:800;
+  padding:3px 8px;
+  border-radius:99px;
+  width:fit-content;
+  line-height:1.2;
+}
+.pill-good{background:var(--good);color:#fff}
+.pill-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-line)}
+.pair-title{
+  font-size:15px;
+  font-weight:800;
+  line-height:1.2;
+  margin-top:8px;
+  letter-spacing:-.01em;
+}
+.pair-dev{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:600;
+  margin-top:2px;
+}
+.pair-dates{
+  margin-top:9px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+  display:grid;
+  gap:4px;
+  font-size:12px;
+}
+.pair-row{
+  display:flex;
+  justify-content:space-between;
+  gap:6px;
+}
+.pair-row span{color:var(--muted);font-weight:600}
+.pair-row b{color:var(--ink);font-weight:800;text-align:right}
+.pair-go{
+  margin-top:8px;
+  font-size:12px;
+  font-weight:800;
+  color:var(--blue);
+}
+
+/* Подробные карточки стартов */
+.cards-sec{margin-top:18px;display:grid;gap:16px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(25,32,44,.06);
+  scroll-margin-top:12px;
+}
+.photo-box{
+  position:relative;
+  aspect-ratio:16/10;
+  background:#E7EDF8;
+  overflow:hidden;
+}
+.photo-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.photo-tags{
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:10px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.ptag{
+  background:rgba(17,24,39,.76);
+  backdrop-filter:blur(6px);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:99px;
+}
+.card-body{padding:14px 14px 15px}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+.card-title{
+  font-size:19px;
+  font-weight:800;
+  line-height:1.18;
+  letter-spacing:-.015em;
+}
+.card-sub{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:600;
+  margin-top:3px;
+}
+
+/* Плашка «Что есть сейчас» */
+.status-bar{
+  margin-top:11px;
+  border-radius:13px;
+  padding:10px 12px;
+  font-size:13.5px;
+  line-height:1.4;
+  font-weight:600;
+}
+.status-bar.ready{
+  background:var(--good-bg);
+  border:1.5px solid var(--good-line);
+  color:#0F5436;
+}
+.status-bar.soon{
+  background:var(--amber-bg);
+  border:1.5px solid var(--amber-line);
+  color:#7A4506;
+}
+.status-label{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  margin-bottom:3px;
+  opacity:.9;
+}
+
+/* Календарь старта (как банковский график) */
+.block-title{
+  margin-top:15px;
+  margin-bottom:8px;
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--muted);
+}
+.timeline{
+  background:#F8FAFE;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:4px 12px;
+}
+.tl-row{
+  display:grid;
+  grid-template-columns:16px 1fr auto;
+  gap:10px;
+  align-items:start;
+  padding:9px 0;
+  border-bottom:1px solid #E6ECF6;
+}
+.tl-row:last-child{border-bottom:0}
+.tl-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  margin-top:5px;
+  background:#B8C4DA;
+  justify-self:center;
+}
+.tl-row.now .tl-dot{
+  background:var(--good);
+  box-shadow:0 0 0 4px rgba(17,122,75,.16);
+}
+.tl-row.now-amber .tl-dot{
+  background:#D9820B;
+  box-shadow:0 0 0 4px rgba(217,130,11,.18);
+}
+.tl-row.start .tl-dot{
+  background:var(--blue);
+}
+.tl-stage{
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--ink);
+  line-height:1.25;
+}
+.tl-note{
+  font-size:12.5px;
+  color:var(--muted);
+  margin-top:2px;
+  line-height:1.35;
+}
+.tl-date{
+  font-size:13px;
+  font-weight:800;
+  color:var(--blue);
+  white-space:nowrap;
+  text-align:right;
+  padding-top:1px;
+}
+.tl-row.now .tl-date{color:var(--good)}
+.tl-row.now-amber .tl-date{color:var(--amber)}
+
+/* Факты о доме */
+.facts{
+  list-style:none;
+  display:grid;
+  gap:7px;
+}
+.facts li{
+  position:relative;
+  padding-left:16px;
+  font-size:14px;
+  line-height:1.42;
+}
+.facts li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--blue);
+}
+.facts b{font-weight:800;color:var(--ink)}
+
+/* Что можно сделать сейчас */
+.action-box{
+  margin-top:13px;
+  background:var(--blue-soft);
+  border:1px solid #CFDDF7;
+  border-radius:13px;
+  padding:10px 12px;
+  font-size:13.5px;
+  line-height:1.42;
+  color:#1D356B;
+}
+.action-box b{font-weight:800}
+
+/* Сравнительная таблица */
+.table-sec{margin-top:18px}
+.table-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(25,32,44,.05);
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{
+  padding:10px 10px;
+  border-bottom:1px solid #EAEFF8;
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:#F6F8FD;
+  font-size:12px;
+  font-weight:800;
+  color:var(--blue);
+}
+td:first-child{
+  font-weight:700;
+  color:var(--muted);
+  width:28%;
+}
+tr:last-child td{border-bottom:0}
+
+.foot{
+  margin-top:16px;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.45;
+  text-align:center;
+}
+
+@media (max-width:460px){
+  .pair-grid{grid-template-columns:1fr}
+  .tl-row{grid-template-columns:14px 1fr;gap:4px 9px}
+  .tl-date{grid-column:2;text-align:left;padding-top:0;font-size:12.5px}
+  table{font-size:12.5px}
+  th,td{padding:8px 8px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Закрытые старты в Центре СПб</h1>
+    <p class="hero-sub">Два жилых дома до выхода в открытую рекламу · статус и календарь на 16 декабря 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Обзор 2 стартов сразу на первом экране -->
+  <section class="overview-sec">
+    <div class="sec-head">
+      <h2>Два старта 1 квартала 2027</h2>
+      <span>Нажмите на дом</span>
+    </div>
+    <div class="pair-grid">
+      <a class="pair-card ready" href="#sovetskaya">
+        <div>
+          <span class="pill pill-good">Шахматка уже в базе</span>
+          <div class="pair-title">Дом на 9-й Советской</div>
+          <div class="pair-dev">ГК Еврострой · 89 квартир</div>
+        </div>
+        <div>
+          <div class="pair-dates">
+            <div class="pair-row"><span>Старт продаж</span><b>1 квартал 2027</b></div>
+            <div class="pair-row"><span>Сдача дома</span><b>3 квартал 2031</b></div>
+            <div class="pair-row"><span>Цены</span><b>По запросу</b></div>
+          </div>
+          <div class="pair-go">Смотреть календарь ↓</div>
+        </div>
+      </a>
+
+      <a class="pair-card soon" href="#shpalernaya">
+        <div>
+          <span class="pill pill-amber">Закрытый анонс</span>
+          <div class="pair-title">Шпалерная, 51</div>
+          <div class="pair-dev">ГК Лидер Групп · 152 квартиры</div>
+        </div>
+        <div>
+          <div class="pair-dates">
+            <div class="pair-row"><span>Старт продаж</span><b>1 квартал 2027</b></div>
+            <div class="pair-row"><span>Сдача дома</span><b>4 квартал 2029</b></div>
+            <div class="pair-row"><span>Цены</span><b>Не вышли</b></div>
+          </div>
+          <div class="pair-go">Смотреть календарь ↓</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Подробные паспорта стартов -->
+  <section class="cards-sec">
+
+    <!-- 1. Дом на 9-й Советской -->
+    <article class="card" id="sovetskaya">
+      <div class="photo-box">
+        <img src="img/9sovetskaya_1.jpg" alt="Клубный дом на 9-й Советской">
+        <div class="photo-tags">
+          <span class="ptag">Центральный район</span>
+          <span class="ptag">8 этажей · 89 квартир</span>
+          <span class="ptag">15 мин до Пл. Восстания</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <h2 class="card-title">Клубный дом «Дом на 9-й Советской»</h2>
+            <div class="card-sub">ГК Еврострой · ул. 9-я Советская · элитный класс</div>
+          </div>
+        </div>
+
+        <div class="status-bar ready">
+          <span class="status-label">Статус на 16 декабря 2026</span>
+          Закрытый предстарт уже идёт: в закрытой базе загружена <b>шахматка на 71 квартиру</b> (от 38,9 до 175,1 м²) со статусом «Цена по запросу». Уже открыта <b>фиксация клиента на 60 дней</b>.
+        </div>
+
+        <div class="block-title">Календарь старта</div>
+        <div class="timeline">
+          <div class="tl-row now">
+            <span class="tl-dot"></span>
+            <div>
+              <div class="tl-stage">Сейчас — закрытый предстарт</div>
+              <div class="tl-note">Шахматка на 71 квартиру уже в закрытой базе, можно зафиксировать клиента до выхода цен</div>
+            </div>
+            <div class="tl-date">Декабрь 2026</div>
+          </div>
+          <div class="tl-row start">
+            <span class="tl-dot"></span>
+            <div>
+              <div class="tl-stage">Официальный старт продаж</div>
+              <div class="tl-note">Публикация прайса и открытие бронирования (100% оплата, ипотека, рассрочка, эскроу)</div>
+            </div>
+            <div class="tl-date">1 квартал 2027</div>
+          </div>
+          <div class="tl-row">
+            <span class="tl-dot"></span>
+            <div>
+              <div class="tl-stage">Сдача дома</div>
+              <div class="tl-note">Плановый ввод в эксплуатацию</div>
+            </div>
+            <div class="tl-date">3 квартал 2031</div>
+          </div>
+          <div class="tl-row">
+            <span class="tl-dot"></span>
+            <div>
+              <div class="tl-stage">Передача ключей</div>
+              <div class="tl-note">Долгий горизонт под рост цены от старта</div>
+            </div>
+            <div class="tl-date">4 квартал 2032</div>
+          </div>
+        </div>
+
+        <div class="block-title">Что уже известно о доме</div>
+        <ul class="facts">
+          <li><b>Локация и драйвер:</b> исторический Центр, 15 минут пешком до метро «Площадь Восстания» и будущего терминала ВСМ Москва — Петербург, 20 минут до «Маяковской».</li>
+          <li><b>Камерный формат:</b> 8 этажей, кирпично-монолитный дом в стиле северного модерна, интерьеры в духе ар-нуво, всего 89 квартир.</li>
+          <li><b>Планировки:</b> от 1 до 4+ комнат (от 38,9 до 175,1 м²), есть двухуровневые квартиры и варианты с приватными террасами.</li>
+          <li><b>Клубная начинка и паркинг:</b> свой фитнес-зал, сигарный клуб, бильярдная, библиотека; подземный паркинг на 45 машиномест и 51 гостевое.</li>
+        </ul>
+
+        <div class="action-box">
+          <b>Что можно сделать сейчас:</b> запросить у управляющего закрытый прайс по нужным метражам из шахматки и поставить фиксацию на 60 дней, чтобы зайти в числе первых.
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Шпалерная, 51 -->
+    <article class="card" id="shpalernaya">
+      <div class="photo-box">
+        <img src="img/shpalernaya_1.jpg" alt="ЖК Шпалерная, 51">
+        <div class="photo-tags">
+          <span class="ptag">Центральный район</span>
+          <span class="ptag">5 корпусов по 8 эт. · 152 квартиры</span>
+          <span class="ptag">5–10 мин до Таврического сада</span>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="card-top">
+          <div>
+            <h2 class="card-title">ЖК «Шпалерная, 51»</h2>
+            <div class="card-sub">ГК Лидер Групп · ул. Шпалерная, 51 · делюкс-класс</div>
+          </div>
+        </div>
+
+        <div class="status-bar soon">
+          <span class="status-label">Статус на 16 декабря 2026</span>
+          Закрытый анонс: проект объявлен, параметры дома подтверждены, но <b>шахматка и стартовые цены ещё не опубликованы</b>. Выход в продажу — в 1 квартале 2027 года.
+        </div>
+
+        <div class="block-title">Календарь старта</div>
+        <div class="timeline">
+          <div class="tl-row now-amber">
+            <span class="tl-dot"></span>
+            <div>
+              <div class="tl-stage">Сейчас — закрытый анонс</div>
+              <div class="tl-note">Шахматки и прайса ещё нет; застройщик готовит старт и условия бронирования</div>
+            </div>
+            <div class="tl-date">Декабрь 2026</div>
+          </div>
+          <div class="tl-row start">
+            <span class="tl-dot"></span>
+            <div>
+              <div class="tl-stage">Старт продаж</div>
+              <div class="tl-note">Выход шахматки и стартового прайса</div>
+            </div>
+            <div class="tl-date">1 квартал 2027</div>
+          </div>
+          <div class="tl-row">
+            <span class="tl-dot"></span>
+            <div>
+              <div class="tl-stage">Сдача дома</div>
+              <div class="tl-note">На 2 года быстрее «Дома на 9-й Советской»</div>
+            </div>
+            <div class="tl-date">4 квартал 2029</div>
+          </div>
+        </div>
+
+        <div class="block-title">Что уже известно о доме</div>
+        <ul class="facts">
+          <li><b>Локация:</b> правительственный квартал — 5–10 минут пешком до Таврического сада, Смольного собора и набережной Невы, 20 минут пешком до метро «Чернышевская».</li>
+          <li><b>Архитектура:</b> 5 восьмиэтажных корпусов в шахматном порядке, фасады из светлого натурального камня, система «Умный дом», часть квартир с видами на Смольный собор.</li>
+          <li><b>Квартиры и паркинг:</b> 152 квартиры от 1 до 4 комнат с потолками 3 метра; подземный паркинг на <b>162 машиноместа</b> (больше одного места на квартиру).</li>
+          <li><b>Двор:</b> закрытый «Сад искусств» от бюро DEREVO PARK с водоёмом, зелёными кабинетами и четырьмя приватными зонами.</li>
+        </ul>
+
+        <div class="action-box">
+          <b>Что можно сделать сейчас:</b> поставить проект на контроль — как только выйдет закрытый прайс и шахматка, получить расклад по лучшим квартирам в первый день старта.
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Быстрое сравнение -->
+  <section class="table-sec">
+    <div class="sec-head">
+      <h2>Короткое сравнение</h2>
+      <span>На 16 декабря 2026</span>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th>9-я Советская</th>
+            <th>Шпалерная, 51</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Статус сейчас</td>
+            <td>Закрытый предстарт</td>
+            <td>Закрытый анонс</td>
+          </tr>
+          <tr>
+            <td>Что есть в базе</td>
+            <td>Шахматка 71 кв. + фиксация 60 дн.</td>
+            <td>Только параметры дома, без шахматки</td>
+          </tr>
+          <tr>
+            <td>Старт продаж</td>
+            <td>1 квартал 2027</td>
+            <td>1 квартал 2027</td>
+          </tr>
+          <tr>
+            <td>Сдача дома</td>
+            <td>3 квартал 2031 (ключи 4 кв. 2032)</td>
+            <td>4 квартал 2029</td>
+          </tr>
+          <tr>
+            <td>Масштаб</td>
+            <td>1 дом, 89 квартир, 45 м/м под землёй</td>
+            <td>5 корпусов, 152 квартиры, 162 м/м</td>
+          </tr>
+          <tr>
+            <td>Главный плюс</td>
+            <td>Камерность у Восстания и ВСМ, можно фиксировать уже сейчас</td>
+            <td>Сдача на 2 года быстрее, паркинг 1+, виды у Таврического</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot">Данные проверены по закрытым материалам застройщиков и партнёрских систем на 16 декабря 2026 года. Прайсы на старте уточняются в день открытия бронирования.</p>
+
+</main>
+</body>
+</html>
