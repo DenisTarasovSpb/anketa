@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Рейтинг 5 квартир со скидками декабря до 40% · СПб">
+<meta property="og:description" content="Подиум ТОП-3 и пятёрка лидеров на Петроградской стороне и в центре (26,4–36,7 млн руб.). Супер-хуки, все плюсы и 5 презентаций PDF.">
+<meta property="og:image" content="https://tarasov-advecs-unit5.ru/sasha-top5/og.png">
+<meta property="og:url" content="https://tarasov-advecs-unit5.ru/sasha-top5/">
+<meta property="og:type" content="website">
+<title>Рейтинг 5 квартир со скидками декабря · Санкт-Петербург · Адвекс Пушкин (Юнит)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#23448E;
+  --blue2:#355BB0;
+  --blue-soft:#EEF3FC;
+  --ink:#19202C;
+  --muted:#5E687A;
+  --line:#DCE2EE;
+  --bg:#F4F6FB;
+  --card:#FFFFFF;
+  --good:#117A4B;
+  --good-bg:#EAF8F0;
+  --good-line:#BDE5CE;
+  --gold:#B77608;
+  --gold-bg:#FFF8E7;
+  --gold-line:#EED28A;
+  --warn:#9A5B08;
+  --warn-bg:#FFF9EB;
+  --r:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.46 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:44px;
+  overflow-x:clip;
+  max-width:100vw;
+}
+.wrap{max-width:760px;width:100%;margin:0 auto;padding:0 14px}
+button{font:inherit;color:inherit}
+
+/* Служебная полоса (видна только при ?office=1) */
+.office-bar{
+  display:none;
+  background:#172554;
+  color:#EFF6FF;
+  font-size:12.5px;
+  line-height:1.4;
+  padding:9px 14px;
+  border-bottom:1px solid rgba(255,255,255,.15);
+}
+body.office-mode .office-bar{display:block}
+.office-bar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.office-bar a{color:#93C5FD;font-weight:700;text-decoration:none}
+
+/* Шапка */
+.hero{
+  background:radial-gradient(125% 140% at 100% 0%,#3F67C2 0%,var(--blue) 52%,#19326B 100%);
+  color:#fff;
+  padding:16px 0 20px;
+}
+.brand{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#D7E2FA;
+}
+.brand-badge{
+  background:rgba(255,255,255,.14);
+  padding:3px 9px;
+  border-radius:99px;
+  font-size:11px;
+  color:#fff;
+}
+h1{
+  margin:10px 0 6px;
+  font-size:23px;
+  line-height:1.15;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.hero-sub{
+  font-size:13.5px;
+  color:#DCE5F8;
+  line-height:1.38;
+}
+
+/* 3 плитки сравнения на первом экране */
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:13px;
+}
+.kpi{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:13px;
+  padding:9px 10px;
+}
+.kpi b{
+  display:block;
+  font-size:17px;
+  line-height:1.15;
+  font-weight:800;
+  color:#fff;
+  letter-spacing:-.015em;
+}
+.kpi span{
+  display:block;
+  font-size:11px;
+  line-height:1.25;
+  color:#D5E0F7;
+  margin-top:3px;
+  font-weight:600;
+}
+.kpi.kpi-hot{
+  background:rgba(16,185,129,.22);
+  border-color:rgba(167,243,208,.42);
+}
+.kpi.kpi-hot b{color:#A7F3D0}
+
+/* Подиум ТОП-3 (работает со ступеньками и на телефоне 375px) */
+.podium-sec{margin-top:14px}
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  margin-bottom:9px;
+}
+.sec-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.sec-head span{font-size:12px;color:var(--muted);font-weight:600}
+
+.podium-box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:12px 10px 10px;
+  box-shadow:0 6px 20px rgba(25,32,44,.05);
+}
+.podium-stage{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
+  gap:7px;
+  align-items:end;
+}
+.pod-col{
+  display:flex;
+  flex-direction:column;
+  text-decoration:none;
+  color:inherit;
+  min-width:0;
+  transition:transform .15s;
+}
+.pod-col:active{transform:scale(.98)}
+.pod-top{
+  background:#F8FAFE;
+  border:1.5px solid var(--line);
+  border-bottom:0;
+  border-radius:13px 13px 0 0;
+  padding:9px 7px 8px;
+  text-align:center;
+}
+.pod-1 .pod-top{
+  background:linear-gradient(180deg,#FFF6DC 0%,#FFFFFF 90%);
+  border-color:var(--gold-line);
+  padding-top:11px;
+}
+.pod-medal{font-size:21px;line-height:1}
+.pod-1 .pod-medal{font-size:25px}
+.pod-disc{
+  display:inline-block;
+  margin-top:4px;
+  background:var(--good-bg);
+  color:var(--good);
+  border:1px solid var(--good-line);
+  font-size:12px;
+  font-weight:800;
+  padding:1.5px 7px;
+  border-radius:99px;
+}
+.pod-1 .pod-disc{
+  background:#117A4B;
+  color:#fff;
+  border-color:#117A4B;
+  font-size:12.5px;
+}
+.pod-name{
+  display:block;
+  font-size:12.5px;
+  font-weight:800;
+  line-height:1.18;
+  margin-top:5px;
+}
+.pod-1 .pod-name{font-size:14px}
+.pod-price{
+  display:block;
+  font-size:11.5px;
+  color:var(--muted);
+  font-weight:700;
+  margin-top:3px;
+}
+.pod-save{
+  display:block;
+  font-size:10.5px;
+  color:var(--good);
+  font-weight:800;
+  margin-top:1px;
+}
+.pod-step{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  color:#fff;
+  border-radius:0 0 11px 11px;
+  letter-spacing:.02em;
+}
+.pod-1 .pod-step{height:44px;font-size:17px;background:linear-gradient(180deg,#F3BC38,#D48C0B)}
+.pod-2 .pod-step{height:31px;font-size:14.5px;background:linear-gradient(180deg,#A6B1C4,#7C889E)}
+.pod-3 .pod-step{height:23px;font-size:13px;background:linear-gradient(180deg,#D99B6C,#B36D3B)}
+
+/* Места 4 и 5 сразу под ступеньками подиума */
+.runners{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--line);
+}
+.run-link{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#F8FAFE;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:8px 9px;
+  text-decoration:none;
+  color:inherit;
+  min-width:0;
+}
+.run-num{
+  width:23px;
+  height:23px;
+  border-radius:50%;
+  background:var(--blue-soft);
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.run-txt{min-width:0}
+.run-txt b{display:block;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-txt span{display:block;font-size:11px;color:var(--good);font-weight:700;margin-top:1px}
+
+/* Карточки всех 5 вариантов */
+.cards-sec{margin-top:18px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+
+.apt-card{
+  min-width:0;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:var(--r);
+  padding:15px 14px;
+  box-shadow:0 4px 16px rgba(25,32,44,.04);
+  scroll-margin-top:12px;
+}
+.apt-card.rank-1{border-color:var(--gold-line);box-shadow:0 8px 24px rgba(183,118,8,.10)}
+.apt-card.rank-2{border-color:#BFC9DA}
+.apt-card.rank-3{border-color:#DFB798}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.place-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:800;
+  padding:3.5px 10px;
+  border-radius:99px;
+  background:var(--blue-soft);
+  color:var(--blue);
+}
+.rank-1 .place-pill{background:var(--gold-bg);color:#8A5600;border:1px solid var(--gold-line)}
+.rank-2 .place-pill{background:#F1F4F9;color:#334155;border:1px solid #CBD5E1}
+.rank-3 .place-pill{background:#FDF3EB;color:#9A4E1C;border:1px solid #E7C3A8}
+
+.keys-pill{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted);
+  background:#F4F6FA;
+  padding:3px 9px;
+  border-radius:99px;
+}
+.keys-pill.ready{
+  background:var(--good-bg);
+  color:var(--good);
+  font-weight:800;
+}
+
+.card-title{
+  font-size:19px;
+  font-weight:800;
+  line-height:1.2;
+  margin-top:8px;
+  letter-spacing:-.015em;
+}
+.card-loc{
+  font-size:12.8px;
+  color:var(--muted);
+  margin-top:3px;
+  line-height:1.35;
+}
+
+/* Полоса цены */
+.price-box{
+  margin-top:11px;
+  background:#F8FAFE;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:10px 12px;
+}
+.price-row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 10px;
+}
+.price-main{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.price-now{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.price-old{
+  font-size:13.5px;
+  color:#8A94A6;
+  text-decoration:line-through;
+  font-weight:600;
+}
+.save-badge{
+  background:var(--good);
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  padding:3px 9px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+.apt-params{
+  margin-top:6px;
+  padding-top:6px;
+  border-top:1px solid #E6ECF5;
+  font-size:12.8px;
+  font-weight:700;
+  color:#2B3648;
+  line-height:1.35;
+}
+
+/* СУПЕР-ХУК (главный акцент карточки) */
+.hook-box{
+  margin-top:11px;
+  background:linear-gradient(135deg,#FFF8E6 0%,#FFFDF8 100%);
+  border:1.5px solid #EED28A;
+  border-left:4px solid #D98A0B;
+  border-radius:13px;
+  padding:10px 12px;
+}
+.hook-label{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:#9A5E00;
+  margin-bottom:3px;
+}
+.hook-text{
+  font-size:14.2px;
+  font-weight:700;
+  line-height:1.38;
+  color:#271D07;
+}
+
+/* ВСЕ ПЛЮСЫ ОТДЕЛЬНО (считываются с телефона за 3 секунды) */
+.pluses-box{
+  margin-top:11px;
+  background:#F7FCF9;
+  border:1px solid #CFE7DA;
+  border-radius:13px;
+  padding:10px 12px;
+}
+.pluses-title{
+  font-size:11.5px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--good);
+  margin-bottom:7px;
+}
+.pluses-list{
+  list-style:none;
+  display:grid;
+  gap:6px;
+}
+.pluses-list li{
+  position:relative;
+  padding-left:23px;
+  font-size:13.5px;
+  line-height:1.36;
+  font-weight:600;
+  color:#1E293B;
+}
+.pluses-list li:before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  top:1px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:#16803C;
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Условия оплаты и важная деталь */
+.terms-line{
+  margin-top:9px;
+  font-size:12.5px;
+  line-height:1.4;
+  color:#475569;
+  background:#F8FAFC;
+  border:1px solid #E5EAF2;
+  border-radius:11px;
+  padding:8px 10px;
+}
+.terms-line b{color:var(--ink)}
+
+/* Служебный блок партнёрской проверки (только при ?office=1) */
+.office-box{
+  display:none;
+  margin-top:9px;
+  background:#EFF6FF;
+  border:1px solid #BFDBFE;
+  border-radius:11px;
+  padding:8px 10px;
+  font-size:12.3px;
+  line-height:1.38;
+  color:#1E3A8A;
+}
+body.office-mode .office-box{display:block}
+
+/* Кнопки карточки */
+.card-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 11px;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:800;
+  text-decoration:none;
+  cursor:pointer;
+  border:1.5px solid transparent;
+  text-align:center;
+  transition:.15s;
+}
+.btn-pdf{
+  background:var(--blue);
+  color:#fff;
+}
+.btn-pdf:hover{background:var(--blue2)}
+.btn-plan{
+  background:#fff;
+  color:var(--blue);
+  border-color:#C3D0E8;
+}
+.btn-pick{
+  grid-column:1/-1;
+  background:#F8FAFE;
+  color:#334155;
+  border-color:var(--line);
+  padding:8px 11px;
+  font-size:12.5px;
+}
+.btn-pick.on{
+  background:var(--good-bg);
+  color:var(--good);
+  border-color:var(--good-line);
+}
+
+/* Раскрываемая планировка и фасад внутри карточки */
+.media-drawer{
+  display:none;
+  margin-top:11px;
+  padding-top:11px;
+  border-top:1px dashed var(--line);
+  gap:10px;
+}
+.media-drawer.open{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+.media-item{
+  background:#FAFBFD;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px;
+  text-align:center;
+}
+.media-item span{
+  display:block;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+.media-item img{
+  width:100%;
+  height:165px;
+  object-fit:contain;
+  border-radius:8px;
+  cursor:zoom-in;
+  background:#fff;
+}
+.media-item.facade img{object-fit:cover}
+
+/* Компактная сводная таблица 5 вариантов */
+.table-sec{margin-top:20px;min-width:0}
+.tbl-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:13px 12px;
+  overflow-x:auto;
+  max-width:100%;
+  -webkit-overflow-scrolling:touch;
+}
+table{width:100%;border-collapse:collapse;font-size:12.2px}
+th,td{text-align:left;padding:8px 7px;border-bottom:1px solid #EAEEF5;vertical-align:top}
+th{font-size:11.2px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800}
+tr:last-child td{border-bottom:0}
+.td-save{color:var(--good);font-weight:800;white-space:nowrap}
+.td-price{font-weight:800;white-space:nowrap}
+
+/* Свёрнутый блок 2 непубличных стартов */
+details.starts{
+  margin-top:14px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:13px 14px;
+}
+details.starts summary{
+  cursor:pointer;
+  font-weight:800;
+  font-size:14.2px;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+details.starts summary::-webkit-details-marker{display:none}
+details.starts summary:after{content:"＋";color:var(--blue);font-size:17px;font-weight:800}
+details.starts[open] summary:after{content:"－"}
+.starts-grid{display:grid;gap:9px;margin-top:11px}
+.start-item{
+  background:#F8FAFE;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:13px;
+  line-height:1.4;
+}
+.start-item b{display:block;font-size:13.8px;color:var(--ink);margin-bottom:3px}
+
+/* Финальный блок шорт-листа */
+.cta{
+  margin-top:18px;
+  background:linear-gradient(135deg,var(--blue) 0%,#183069 100%);
+  color:#fff;
+  border-radius:var(--r);
+  padding:18px 16px;
+}
+.cta h2{font-size:17.5px;font-weight:800;margin-bottom:5px}
+.cta p{font-size:13.2px;color:#DCE5F8;line-height:1.42;margin-bottom:12px}
+.cta-btns{display:flex;flex-wrap:wrap;gap:8px}
+.cta .btn-main{background:#fff;color:var(--blue);flex:1;min-width:210px}
+.cta .btn-tg{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)}
+.toast{display:none;margin-top:9px;font-size:12.5px;font-weight:700;color:#A7F3D0}
+
+footer{
+  margin-top:18px;
+  text-align:center;
+  font-size:11.5px;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* Lightbox */
+.lb{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.86);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  z-index:200;
+}
+.lb.on{display:flex}
+.lb-box{
+  background:#fff;
+  border-radius:16px;
+  max-width:820px;
+  width:100%;
+  padding:12px;
+  position:relative;
+}
+.lb-box img{width:100%;max-height:76vh;object-fit:contain;display:block;border-radius:8px}
+.lb-cap{margin-top:8px;font-size:13px;font-weight:700;color:#334155;text-align:center}
+.lb-x{
+  position:absolute;
+  right:10px;
+  top:10px;
+  border:0;
+  background:var(--blue);
+  color:#fff;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  font-size:18px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+@media (max-width:480px){
+  .wrap{padding:0 11px}
+  h1{font-size:19.5px}
+  .kpis{gap:6px}
+  .kpi{padding:7px 7px}
+  .kpi b{font-size:14px}
+  .kpi span{font-size:10.3px}
+  .podium-box{padding:10px 7px 9px}
+  .podium-stage{gap:5px}
+  .pod-top{padding:8px 4px 7px}
+  .pod-name{font-size:11px}
+  .pod-1 .pod-name{font-size:12.2px}
+  .pod-price{font-size:10.6px}
+  .pod-save{font-size:9.8px}
+  .runners{grid-template-columns:1fr}
+  .card-actions{grid-template-columns:1fr}
+  .media-drawer.open{grid-template-columns:1fr}
+  th,td{padding:7px 4px;font-size:11.2px}
+  .td-save,.td-price{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<div class="office-bar">
+  <div class="wrap">
+    <span>🔒 <b>Служебный режим проверки (16.12.2026):</b> все 5 квартир свободны в партнёрских базах, комиссия подтверждена.</span>
+    <a href="./">Открыть чистый клиентский вид →</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span>Адвекс Пушкин (Юнит) · Денис Тарасов</span>
+      <span class="brand-badge">Сверено 16.12.2026</span>
+    </div>
+    <h1>Рейтинг 5 квартир со скидками декабря до 40%</h1>
+    <p class="hero-sub">Петроградская сторона и исторический центр · только жилые квартиры до 37 млн руб. · прямые условия для всех без семейной ипотеки.</p>
+
+    <div class="kpis">
+      <div class="kpi kpi-hot">
+        <b>до −24,3 млн</b>
+        <span>скидка 15,8–40% от базовой цены</span>
+      </div>
+      <div class="kpi">
+        <b>26,4–36,7 млн</b>
+        <span>все 5 квартир свободны сегодня</span>
+      </div>
+      <div class="kpi">
+        <b>Сдан — 2029</b>
+        <span>от готового дома до клубных строек</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ПОДИУМ ТОП-3 + МЕСТА 4 И 5 -->
+  <section class="podium-sec">
+    <div class="sec-head">
+      <h2>Подиум ТОП-3 и пятёрка лидеров</h2>
+      <span>Нажми на место — переход к разбору</span>
+    </div>
+
+    <div class="podium-box">
+      <div class="podium-stage">
+        <!-- 2 МЕСТО -->
+        <a class="pod-col pod-2" href="#card-2">
+          <div class="pod-top">
+            <div class="pod-medal">🥈</div>
+            <span class="pod-disc">−32%</span>
+            <span class="pod-name">Мариинка Делюкс</span>
+            <span class="pod-price">36,65 млн руб.</span>
+            <span class="pod-save">−17,25 млн руб.</span>
+          </div>
+          <div class="pod-step">2</div>
+        </a>
+
+        <!-- 1 МЕСТО -->
+        <a class="pod-col pod-1" href="#card-1">
+          <div class="pod-top">
+            <div class="pod-medal">🥇</div>
+            <span class="pod-disc">−40%</span>
+            <span class="pod-name">ЖК «ЛДМ»</span>
+            <span class="pod-price">36,42 млн руб.</span>
+            <span class="pod-save">−24,28 млн руб.</span>
+          </div>
+          <div class="pod-step">1</div>
+        </a>
+
+        <!-- 3 МЕСТО -->
+        <a class="pod-col pod-3" href="#card-3">
+          <div class="pod-top">
+            <div class="pod-medal">🥉</div>
+            <span class="pod-disc">−27%</span>
+            <span class="pod-name">Сампсониевский<br>дом 32</span>
+            <span class="pod-price">30,11 млн руб.</span>
+            <span class="pod-save">−11,14 млн · Сдан</span>
+          </div>
+          <div class="pod-step">3</div>
+        </a>
+      </div>
+
+      <div class="runners">
+        <a class="run-link" href="#card-4">
+          <span class="run-num">4</span>
+          <div class="run-txt">
+            <b>Фонтанка 130 · 30,99 млн руб.</b>
+            <span>−5,80 млн руб. (сохраняется в рассрочку)</span>
+          </div>
+        </a>
+        <a class="run-link" href="#card-5">
+          <span class="run-num">5</span>
+          <div class="run-txt">
+            <b>ID Petrogradskaya · 26,36 млн руб.</b>
+            <span>−5,40 млн руб. либо взнос от 5% цены</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВСЕ 5 КАРТОЧЕК С СУПЕР-ХУКАМИ И ОТДЕЛЬНЫМИ ПЛЮСАМИ -->
+  <section class="cards-sec">
+    <div class="sec-head">
+      <h2>Супер-хуки и все плюсы по каждому варианту</h2>
+      <span>5 презентаций готовы</span>
+    </div>
+
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- КОМПАКТНАЯ ТАБЛИЦА СРАВНЕНИЯ -->
+  <section class="table-sec">
+    <div class="sec-head">
+      <h2>Все 5 квартир одной таблицей</h2>
+      <span>Цены на 16.12.2026</span>
+    </div>
+    <div class="tbl-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Место и дом</th>
+            <th>Квартира</th>
+            <th>Цена по акции</th>
+            <th>Экономия</th>
+            <th>Ключи</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>1 · ЖК «ЛДМ»</b><br><span style="color:var(--muted)">Петроградская ст.</span></td>
+            <td>№ 368 · 50,3 кв. м<br>пятый этаж из девяти</td>
+            <td class="td-price">36,42 млн руб.<br><span style="color:var(--muted);font-weight:500">724 тыс./кв. м</span></td>
+            <td class="td-save">−24,28 млн руб.<br>(−40% от базы)</td>
+            <td>3 кв. 2028</td>
+          </tr>
+          <tr>
+            <td><b>2 · Мариинка Делюкс</b><br><span style="color:var(--muted)">У Мариинского театра</span></td>
+            <td>№ 68 · 47,8 кв. м<br>пятый этаж из девяти</td>
+            <td class="td-price">36,65 млн руб.<br><span style="color:var(--muted);font-weight:500">767 тыс./кв. м</span></td>
+            <td class="td-save">−17,25 млн руб.<br>(−32% от базы)</td>
+            <td>2 кв. 2028</td>
+          </tr>
+          <tr>
+            <td><b>3 · Сампсониевский, 32</b><br><span style="color:var(--muted)">5 мин до Петроградки</span></td>
+            <td>№ 219 · 58,7 кв. м<br>седьмой этаж · 2 спальни</td>
+            <td class="td-price">30,11 млн руб.<br><span style="color:var(--muted);font-weight:500">513 тыс./кв. м</span></td>
+            <td class="td-save">−11,14 млн руб.<br>(−27% до 30.12)</td>
+            <td><b>Дом сдан</b></td>
+          </tr>
+          <tr>
+            <td><b>4 · Фонтанка 130</b><br><span style="color:var(--muted)">Наб. реки Фонтанки</span></td>
+            <td>№ 96 · 43,4 кв. м<br>четвёртый этаж из шести</td>
+            <td class="td-price">30,99 млн руб.<br><span style="color:var(--muted);font-weight:500">714 тыс./кв. м</span></td>
+            <td class="td-save">−5,80 млн руб.<br>(и в рассрочку)</td>
+            <td>4 кв. 2029</td>
+          </tr>
+          <tr>
+            <td><b>5 · ID Petrogradskaya</b><br><span style="color:var(--muted)">У наб. Карповки</span></td>
+            <td>№ 553 · 41,8 кв. м<br>шестой этаж из шести</td>
+            <td class="td-price">26,36 млн руб.<br><span style="color:var(--muted);font-weight:500">631 тыс./кв. м</span></td>
+            <td class="td-save">−5,40 млн руб.<br>(или взнос 5%)</td>
+            <td>3 кв. 2030</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="starts">
+      <summary>Дополнительно: 2 закрытых жилых старта в Центре (1 квартал 2027, цены по запросу)</summary>
+      <div class="starts-grid">
+        <div class="start-item">
+          <b>1. Клубный дом «Дом на 9-й Советской» (ГК «Еврострой», Центральный район)</b>
+          15–18 минут пешком до площади Восстания и будущего терминала высокоскоростной магистрали Москва — Петербург (запуск в 2028 году). В закрытую базу загружена 71 квартира площадью от 38,9 до 175,1 кв. м со статусом «Цена по запросу» — для входа по стартовому листу до выхода в открытую рекламу.
+        </div>
+        <div class="start-item">
+          <b>2. Жилой комплекс «Шпалерная, 51» (ГК «Лидер Групп», Центральный район)</b>
+          Пять восьмиэтажных корпусов с фасадами из натурального камня рядом с Таврическим садом и набережной Невы (ввод — 4 квартал 2029 года). Интересен более низким порогом входа за квадратный метр на закрытом старте в локации с дефицитом нового жилья.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- CTA ШОРТ-ЛИСТ -->
+  <section class="cta">
+    <h2>Выбери 1–2 квартиры для точного расчёта</h2>
+    <p>Нажми «В шорт-лист» на понравившихся карточках — запрошу индивидуальный график платежей у застройщика и зафиксирую декабрьскую цену (сопровождение без комиссии).</p>
+    <div class="cta-btns">
+      <button class="btn btn-main" type="button" onclick="copyPicked()">Скопировать выбор для Telegram →</button>
+      <a class="btn btn-tg" href="https://t.me/TarasovDenis_spb" target="_blank" rel="noopener">Открыть @TarasovDenis_spb</a>
+    </div>
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <footer>
+    Агентство недвижимости «Адвекс Пушкин (Юнит)» · Тарасов Денис Викторович · +7 (965) 071-10-01 · Актуально на 16.12.2026
+  </footer>
+</main>
+
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <div class="lb-box">
+    <button class="lb-x" type="button" onclick="closeLb()">×</button>
+    <img id="lbimg" src="" alt="Изображение">
+    <div class="lb-cap" id="lbcap"></div>
+  </div>
+</div>
+
+<script>
+if (new URLSearchParams(location.search).get("office") === "1") {
+  document.body.classList.add("office-mode");
+}
+
+const ITEMS = [
+  {
+    rank: 1,
+    medal: "🥇 1 место · Подиум",
+    name: "ЖК «ЛДМ»",
+    loc: "Петроградская сторона, ул. Профессора Попова, 47 · Девелопер «Аурикс» (Группа «Эталон»)",
+    keys: "Ключи: 3 кв. 2028",
+    ready: false,
+    price: "36,42 млн руб.",
+    oldPrice: "60,70 млн руб.",
+    saveBadge: "−40% · экономия 24,28 млн руб.",
+    params: "Квартира № 368 · 50,30 кв. м · угловая кухня-гостиная 23 кв. м · пятый этаж из девяти · 724 тыс. руб./кв. м",
+    hook: "Скидка 24,28 млн руб. на первой береговой линии Малой Невки напротив Каменного острова — вход по 724 тыс. руб. за кв. м вместо базовых 1,21 млн руб. за кв. м.",
+    pluses: [
+      "Рекордная экономия декабря на Петроградской стороне — минус 24,28 млн руб. от базовой цены",
+      "Первая линия Малой Невки напротив парков Каменного острова, свой закрытый парк и набережная",
+      "Пятый этаж из девяти и три увеличенных окна гостиной во внутренний парк к воде (без шума улиц)",
+      "В доме нет ни одной студии: 463 квартиры и подземный паркинг на 470 мест (коэффициент 1,02)",
+      "Потолки высотой 3,0 м и свободная планировка без несущих стен внутри квартиры"
+    ],
+    terms: "<b>Условия оплаты:</b> специальная цена 36 419 816 руб. действует при полной оплате или рыночной ипотеке. В рассрочку до марта 2028 года размер сезонной скидки согласовывается с застройщиком под график.",
+    office: "<b>Проверка партнёрских баз (16.12):</b> статус «Свободная (акция)», прямая продажа от застройщика «Аурикс». Есть в TrendAgent и Нмаркет.ПРО. Вознаграждение агентства: <b>4,80% (~1,75 млн руб.)</b> при полной оплате и ипотеке (авансирование за 4 часа в TrendAgent), 4,60% при рассрочке.",
+    planImg: "img/top-1-ldm_plan.png",
+    facadeImg: "img/top-1-ldm_facade.jpg",
+    pdfUrl: "pdf/01-ldm-kv368-36.42m.pdf"
+  },
+  {
+    rank: 2,
+    medal: "🥈 2 место · Подиум",
+    name: "Клубный дом «Мариинка Делюкс»",
+    loc: "Адмиралтейский район, наб. реки Пряжки / Матисов пер. · Девелопер «Аурикс» (Группа «Эталон»)",
+    keys: "Ключи: 2 кв. 2028",
+    ready: false,
+    price: "36,65 млн руб.",
+    oldPrice: "53,90 млн руб.",
+    saveBadge: "−32% · экономия 17,25 млн руб.",
+    params: "Квартира № 68 · 47,80 кв. м · кухня-столовая 19,2 + спальня 20,1 кв. м · пятый этаж из девяти · 767 тыс. руб./кв. м",
+    hook: "Скидка 17,25 млн руб. в камерном доме всего на 94 квартиры у Мариинского театра и Новой Голландии — спеццена сохраняется даже при оплате двумя частями по 50% от цены.",
+    pluses: [
+      "Прямая экономия 17,25 млн руб. к базовой цене (767 тыс. руб. за кв. м вместо 1,13 млн руб.)",
+      "Акционная цена работает не только при полной оплате, а ещё и в рассрочку двумя платежами по 50%",
+      "Камерный клубный масштаб: всего 94 квартиры, закрытый двор-сад, фасад из камня и подземный паркинг",
+      "Набережная реки Пряжки в пешей доступности от Мариинского театра и острова «Новая Голландия»",
+      "Пятый этаж, потолки 3,02 м, окна с эркером — в доме осталось всего 2 квартиры дешевле 40 млн руб."
+    ],
+    terms: "<b>Условия оплаты:</b> 36 653 514 руб. при полной оплате или беспроцентной рассрочке двумя равными платежами по 50% от стоимости. Альтернатива на третьем этаже — квартира № 56 (48,5 кв. м) стоимостью 36,33 млн руб.",
+    office: "<b>Проверка партнёрских баз (16.12):</b> статус «Свободная (акция)», прямая продажа от застройщика «Аурикс» (в остатке 19 квартир на весь дом). Есть в TrendAgent и Нмаркет.ПРО. Вознаграждение агентства: <b>4,80% (~1,76 млн руб.)</b> при полной оплате и ипотеке (выплата 4 часа), 4,60% при рассрочке.",
+    planImg: "img/top-2-mariinka_plan.png",
+    facadeImg: "img/top-2-mariinka_facade.jpg",
+    pdfUrl: "pdf/02-mariinka-deluxe-kv68-36.65m.pdf"
+  },
+  {
+    rank: 3,
+    medal: "🥉 3 место · Подиум",
+    name: "ЖК «Сампсониевский, 32»",
+    loc: "Выборгский район, Большой Сампсониевский пр. (5 минут до Петроградской стороны и м. «Выборгская») · LEGENDA",
+    keys: "Дом сдан",
+    ready: true,
+    price: "30,11 млн руб.",
+    oldPrice: "41,25 млн руб.",
+    saveBadge: "−27% · экономия 11,14 млн руб.",
+    params: "Квартира № 219 · 58,67 кв. м · кухня-гостиная 18,8 кв. м + 2 спальни · седьмой этаж из десяти · 513 тыс. руб./кв. м",
+    hook: "Уже сданный дом бизнес-класса LEGENDA в пяти минутах от Петроградской стороны со скидкой 11,14 млн руб. до 30 декабря — 513 тыс. руб. за кв. м с предчистовой отделкой.",
+    pluses: [
+      "Готовый сданный дом без ожидания стройки — быстрый выход на ремонт, аренду или перепродажу",
+      "Скидка 11,14 млн руб. при полной оплате до 30 декабря и скидка 20% от базовой цены даже в рассрочку",
+      "Цена 513 тыс. руб. за кв. м с предчистовой отделкой — на 150–200 тыс. ниже строящихся соседей",
+      "Семейный формат с двумя изолированными спальнями и кухней-гостиной 18,8 кв. м на седьмом этаже во двор",
+      "Пять минут пешком до метро «Выборгская» и прямой выезд на Петроградскую сторону (в продаже осталось 20 квартир)"
+    ],
+    terms: "<b>Условия оплаты:</b> акция −27% от базовой цены действует строго до 30 декабря 2026 года при полной оплате. При покупке в рассрочку действует скидка 20% от базовой цены (также свободна квартира № 386 площадью 53,9 кв. м стоимостью 24,98 млн руб.).",
+    office: "<b>Проверка партнёрских баз (16.12):</b> статус «Свободная (акция)», прямая продажа от «LEGENDA. Санкт-Петербург». Размещена в <b>TrendAgent</b> (в Нмаркет.ПРО застройщик не представлен — бронь через TrendAgent, сделка в Терминале Адвекса). Вознаграждение агентства: <b>3,20% (~963,5 тыс. руб.)</b> при полной оплате, ипотеке и рассрочке.",
+    planImg: "img/top-3-sampsonievsky_plan.png",
+    facadeImg: "img/top-3-sampsonievsky_facade.jpg",
+    pdfUrl: "pdf/03-sampsonievsky32-kv219-30.11m.pdf"
+  },
+  {
+    rank: 4,
+    medal: "4 место",
+    name: "Клубный дом «Фонтанка 130»",
+    loc: "Исторический центр, набережная реки Фонтанки, 130 · ГК «Еврострой» (бюро «Интерколумниум»)",
+    keys: "Ключи: 4 кв. 2029",
+    ready: false,
+    price: "30,99 млн руб.",
+    oldPrice: "36,79 млн руб.",
+    saveBadge: "−15,8% · −5,80 млн руб. и в рассрочку",
+    params: "Квартира № 96 · 43,43 кв. м · свободная планировка · четвёртый этаж из шести · потолки 3,0 м · 714 тыс. руб./кв. м",
+    hook: "Клубный дом на набережной реки Фонтанки со скидкой 5,80 млн руб. по новогоднему Адвент-календарю — сниженная цена 30,99 млн руб. сохраняется даже при покупке в рассрочку.",
+    pluses: [
+      "Скидка 5,80 млн руб. не сгорает при рассрочке — редкое сочетание дисконта и отсрочки платежей",
+      "Престижный адрес на набережной Фонтанки у Троице-Измайловского собора (10 минут пешком до метро)",
+      "Подземный паркинг с коэффициентом 0,90 — 95–99 машино-мест всего на 110 квартир клубного дома",
+      "Фасады из натурального камня в стиле ар-деко, парадное лобби 185 кв. м и гостиничный консьерж-сервис",
+      "Есть второй акционный вариант на шестом этаже: однокомнатная № 57 (39,6 кв. м, панорамные окна) стоимостью 32,99 млн руб."
+    ],
+    terms: "<b>Условия оплаты:</b> 30 990 000 руб. при полной оплате и при программах рассрочки застройщика. Важная деталь: окно фиксации цены на каждую квартиру «Адвент-календаря» открывается на 5 календарных дней.",
+    office: "<b>Проверка партнёрских баз (16.12):</b> квартиры № 96 (30,99 млн руб.) и № 57 (32,99 млн руб.) свободны, прямая продажа от ГК «Еврострой». Есть в TrendAgent и Нмаркет.ПРО. Вознаграждение агентства: <b>4,50% (~1,39–1,48 млн руб.)</b>, выплата за 4 часа в TrendAgent.",
+    planImg: "img/top-4-fontanka130_plan.png",
+    facadeImg: "img/top-4-fontanka130_facade.jpg",
+    pdfUrl: "pdf/04-fontanka130-kv96-30.99m.pdf"
+  },
+  {
+    rank: 5,
+    medal: "5 место",
+    name: "ЖК «ID Petrogradskaya»",
+    loc: "Петроградская сторона, ул. Профессора Попова (10 минут пешком до м. «Петроградская» и наб. Карповки) · «Евроинвест»",
+    keys: "Ключи: 3 кв. 2030",
+    ready: false,
+    price: "26,36 млн руб.",
+    oldPrice: "31,76 млн руб.",
+    saveBadge: "−17% · −5,40 млн руб. или взнос 5%",
+    params: "Квартира № 553 · 41,79 кв. м · кухня-гостиная 17,8 кв. м + спальня · шестой этаж из шести · 631 тыс. руб./кв. м",
+    hook: "Минимальный чек входа на Петроградскую сторону в 10 минутах пешком от метро «Петроградская»: 26,36 млн руб. со скидкой 5,40 млн руб. либо рассрочка до конца 2029 года с первым взносом от 5% цены.",
+    pluses: [
+      "Самый низкий бюджет покупки на Петроградской стороне в подборке — экономия 10 млн руб. к лидерам списка",
+      "10 минут пешком до метро «Петроградская», набережной реки Карповки и Ботанического сада",
+      "Верхний шестой этаж камерного корпуса, панорамные окна в тихий двор и потолки высотой 3,0 м",
+      "Возможность зайти в рассрочку до конца 2029 года с минимальным первым взносом от 5% стоимости квартиры",
+      "Дополнительная скидка при рассрочке при сделке до 25 декабря (с января объявлено повышение цен)"
+    ],
+    terms: "<b>Условия оплаты:</b> 26 361 132 руб. при полной оплате. Под рассрочку с первым взносом от 5% стоимости доступны прямые квартиры застройщика: № 453 (40,5 кв. м) стоимостью 26,33 млн руб. и № 533 (41,8 кв. м) стоимостью 29,25 млн руб.",
+    office: "<b>Проверка партнёрских баз (16.12):</b> есть в TrendAgent и Нмаркет.ПРО. Нюанс по комиссии: № 553 проходит как уступка юрлица застройщика (вознаграждение <b>2,0–3,0% = 527–791 тыс. руб.</b>), а прямые квартиры по договору застройщика № 453 (26,33 млн руб.), № 533 (29,25 млн руб.) и № 473 (63,7 кв. м, 39,49 млн руб.) дают полные <b>4,00% (1,05–1,58 млн руб.)</b> с быстрой выплатой за 4 часа.",
+    planImg: "img/top-5-id-petrogradskaya_plan.png",
+    facadeImg: "img/top-5-id-petrogradskaya_facade.jpg",
+    pdfUrl: "pdf/05-id-petrogradskaya-kv553-26.36m.pdf"
+  }
+];
+
+const picked = new Set();
+
+function renderCards() {
+  const root = document.getElementById("cards");
+  root.innerHTML = ITEMS.map(it => {
+    const plusHtml = it.pluses.map(p => `<li>${p}</li>`).join("");
+    return `
+      <article class="apt-card rank-${it.rank}" id="card-${it.rank}">
+        <div class="card-top">
+          <span class="place-pill">${it.medal}</span>
+          <span class="keys-pill ${it.ready ? "ready" : ""}">${it.keys}</span>
+        </div>
+        <h3 class="card-title">${it.name}</h3>
+        <div class="card-loc">${it.loc}</div>
+
+        <div class="price-box">
+          <div class="price-row">
+            <div class="price-main">
+              <span class="price-now">${it.price}</span>
+              <span class="price-old">${it.oldPrice}</span>
+            </div>
+            <span class="save-badge">${it.saveBadge}</span>
+          </div>
+          <div class="apt-params">${it.params}</div>
+        </div>
+
+        <div class="hook-box">
+          <div class="hook-label">🔥 Супер-хук · почему выбран вариант</div>
+          <div class="hook-text">${it.hook}</div>
+        </div>
+
+        <div class="pluses-box">
+          <div class="pluses-title">Ключевые плюсы отдельно</div>
+          <ul class="pluses-list">${plusHtml}</ul>
+        </div>
+
+        <div class="terms-line">${it.terms}</div>
+        <div class="office-box">${it.office}</div>
+
+        <div class="card-actions">
+          <button class="btn btn-plan" type="button" onclick="toggleMedia(${it.rank}, this)">📐 Планировка и дом</button>
+          <a class="btn btn-pdf" href="${encodeURI(it.pdfUrl)}" target="_blank" rel="noopener">📄 Презентация PDF</a>
+          <button class="btn btn-pick" id="pick-${it.rank}" type="button" onclick="togglePick(${it.rank})">☆ Отметить в шорт-лист для расчёта</button>
+        </div>
+
+        <div class="media-drawer" id="media-${it.rank}">
+          <div class="media-item">
+            <span>Планировка (нажми для увеличения)</span>
+            <img src="${it.planImg}" alt="Планировка ${it.name}" loading="lazy" onclick="openLb('${it.planImg}', '${it.name} · ${it.params}')">
+          </div>
+          <div class="media-item facade">
+            <span>Архитектура комплекса</span>
+            <img src="${it.facadeImg}" alt="Архитектура ${it.name}" loading="lazy" onclick="openLb('${it.facadeImg}', '${it.name} · Архитектура')">
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function toggleMedia(rank, btn) {
+  const el = document.getElementById("media-" + rank);
+  const open = el.classList.toggle("open");
+  btn.textContent = open ? "✕ Скрыть планировку" : "📐 Планировка и дом";
+}
+
+function togglePick(rank) {
+  const btn = document.getElementById("pick-" + rank);
+  if (picked.has(rank)) {
+    picked.delete(rank);
+    btn.classList.remove("on");
+    btn.textContent = "☆ Отметить в шорт-лист для расчёта";
+  } else {
+    picked.add(rank);
+    btn.classList.add("on");
+    btn.textContent = "✓ В шорт-листе (нажми, чтобы убрать)";
+  }
+}
+
+function copyPicked() {
+  const list = ITEMS.filter(x => picked.has(x.rank));
+  const chosen = list.length ? list : ITEMS.slice(0, 3);
+  const lines = chosen.map(x => `${x.rank}. ${x.name} — ${x.price} (${x.saveBadge})`).join("\n");
+  const text = `Денис, привет! Интересны для расчёта и проверки условий:\n${lines}`;
+  navigator.clipboard.writeText(text).catch(() => {});
+  const t = document.getElementById("toast");
+  t.style.display = "block";
+  t.textContent = list.length
+    ? "✓ Выбранные варианты скопированы — отправь сообщение в Telegram @TarasovDenis_spb."
+    : "✓ Скопирован ТОП-3 подиума (можно отметить конкретные карточки кнопкой «В шорт-лист»).";
+}
+
+function openLb(src, cap) {
+  document.getElementById("lbimg").src = src;
+  document.getElementById("lbcap").textContent = cap;
+  document.getElementById("lb").classList.add("on");
+}
+
+function closeLb() {
+  document.getElementById("lb").classList.remove("on");
+}
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+renderCards();
+</script>
+</body>
+</html>
