@@ -312,6 +312,21 @@ h1{
   border-radius:99px;
   white-space:nowrap;
 }
+
+.deadline-bar{
+  margin-top:8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:#FEF2F2;
+  border:1px solid #FECACA;
+  color:#991B1B;
+  border-radius:10px;
+  padding:6px 10px;
+  font-size:12.2px;
+  font-weight:800;
+  line-height:1.3;
+}
 .apt-params{
   margin-top:6px;
   padding-top:6px;
@@ -832,6 +847,7 @@ const IMG_PREFIX = location.hostname.includes("tarasov-advecs-unit5.ru") || loca
 const ITEMS = [
   {
     rank: 1,
+    deadline: "⏳ Декабрьская скидка 10% в рассрочке действует до 31 декабря 2026",
     medal: "🥇 1 место · Подиум",
     name: "Жилой квартал «Нева Арт»",
     loc: "Центральный район, Синопская набережная (первая линия Невы у Смольного) · Группа ЛСР",
@@ -881,6 +897,7 @@ const ITEMS = [
   },
   {
     rank: 2,
+    deadline: "⏳ Скидка 10% и предчистовая отделка в подарок действуют до 31 декабря 2026",
     medal: "🥈 2 место · Подиум",
     name: "Видовой ЖК «Бульвар Грина»",
     loc: "Василеостровский район, бульвар Александра Грина (первая линия у залива) · Группа ЛСР",
@@ -918,6 +935,7 @@ const ITEMS = [
   },
   {
     rank: 3,
+    deadline: "⏳ Скидки −8% и −1% действуют до 31 декабря 2026 · программа с взносом 15% лимитирована",
     medal: "🥉 3 место · Подиум",
     name: "ЖК «BASHNI ELEMENT»",
     loc: "Василеостровский район, пр. Крузенштерна (первая линия у залива) · ELEMENT",
@@ -964,6 +982,7 @@ const ITEMS = [
   },
   {
     rank: 4,
+    deadline: "⏳ Декабрьские условия до 31 декабря 2026 (по квартирам Адвент-календаря — окно брони 5 дней)",
     medal: "4 место",
     name: "Клубный дом «Фонтанка 130»",
     loc: "Исторический центр, набережная реки Фонтанки, 130 · ГК «Еврострой»",
@@ -1070,6 +1089,7 @@ function renderCards() {
             <span class="save-badge">${it.saveBadge}</span>
           </div>
           <div class="apt-params">${it.params}</div>
+          ${it.deadline ? `<div class="deadline-bar">${it.deadline}</div>` : ""}
         </div>
 
         <div class="summary-box">${it.summary}</div>
